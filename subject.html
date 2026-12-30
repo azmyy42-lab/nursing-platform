@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#076973">
+<title data-i18n="subjects_title">المادة</title>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" data-i18n="brand_mark">ت</span>
+    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
+  </a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" class="lang-btn on" data-lang-btn="ar" aria-pressed="true">AR</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+  </div>
+  <nav class="nav"><a href="index.html" data-i18n="nav_home">الرئيسية</a><a href="courses.html" data-i18n="nav_courses">الكورسات</a><a href="videos.html" data-i18n="nav_videos">الفيديوهات</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="index.html" data-i18n="nav_home">الرئيسية</a> <span class="sep">‹</span> <a id="cr-back" href="courses.html" data-i18n="nav_courses">الكورسات</a> <span class="sep">‹</span> <span class="en" id="cr-name"></span></div>
+  <div class="course-head">
+    <h1 class="en" id="subj-name"></h1>
+    <div class="chips">
+      <span class="chip teal"><b class="en-inline" id="subj-code"></b></span>
+      <span class="chip" id="subj-sem"></span>
+      <span class="chip" data-i18n="chip_free">مجاني</span>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="sec-head"><h2><span class="ico">▶</span> <span data-i18n="lectures_title">المحاضرات</span></h2></div>
+    <div class="rows" id="rows-lecture"><div class="empty" data-i18n="loading">بيحمّل…</div></div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="sec-head"><h2><span class="ico">▤</span> <span data-i18n="notes_title">الملازم</span></h2></div>
+    <div class="rows" id="rows-handout"></div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="sec-head"><h2><span class="ico">✎</span> <span data-i18n="exams_title">الامتحانات</span></h2></div>
+    <div class="rows" id="rows-exam"></div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="brand">
+    <span class="brand-mark" data-i18n="brand_mark">ت</span>
+    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
+  </div>
+  <p data-i18n="footer_desc">محاضرات وملازم وامتحانات التمريض في مكان واحد، مفتوحة من الموبايل أو من الملف على الكمبيوتر.</p>
+  <div class="free" data-i18n="footer_free">✓ مجانية بالكامل، مفيش اشتراك ولا دفع</div>
+  <div class="foot-links">
+    <a href="index.html" data-i18n="nav_home">الرئيسية</a>
+    <a href="courses.html" data-i18n="nav_courses">الكورسات</a>
+    <a href="videos.html" data-i18n="nav_videos">الفيديوهات</a>
+    <a href="https://www.youtube.com/@AlTamreedBasata" target="_blank" rel="noopener" data-i18n="footer_youtube">يوتيوب</a>
+  </div>
+  <div class="foot-bottom" data-i18n="footer_bottom">كل الملفات من محتوى الكلية، ومجمّعة للمذاكرة بس.</div>
+</div></footer>
+<script src="assets/sb.js"></script>
+<script>
+(function(){
+  var SLUG = (location.search.match(/[?&]slug=([^&]+)/) || [])[1];
+  if (SLUG) SLUG = decodeURIComponent(SLUG);
+  var SUBJ = null, ITEMS = [];
+  var DOC = { lecture: "vid", handout: "pdf", exam: "quiz" };
+  function render(){
+    if (!SUBJ) return;
+    document.title = SUBJ.name;
+    document.getElementById("subj-name").textContent = SUBJ.name;
+    document.getElementById("subj-code").textContent = SUBJ.code;
+    document.getElementById("cr-name").textContent = SUBJ.name;
+    document.getElementById("subj-sem").textContent = t("sem" + SUBJ.semester, "Semester " + SUBJ.semester);
+    var back = document.getElementById("cr-back");
+    back.textContent = t("nav_courses", "Courses");
+    back.setAttribute("href", "semester.html?s=" + SUBJ.semester);
+    ["lecture","handout","exam"].forEach(function(kind){
+      var box = document.getElementById("rows-" + kind);
+      var list = ITEMS.filter(function(x){ return x.kind === kind; });
+      if (!list.length) { box.innerHTML = '<div class="empty">' + t("no_items","…") + '</div>'; return; }
+      box.innerHTML = list.map(function(it){
+        var href = it.url ? it.url : (it.file_path ? sbFileUrl(it.file_path) : null);
+        var ext = it.file_path ? (it.file_path.split(".").pop() || "").toLowerCase() : "";
+        var badge = (ext === "pdf") ? "PDF" : (ext ? ext.toUpperCase().slice(0,4) : (kind === "exam" ? "✎" : "▤"));
+        var tag = href ? "a" : "div";
+        var attrs = href ? ' href="' + href + '" target="_blank" rel="noopener"' : ' class="row locked"';
+        var cls = href ? "row" : "row locked";
+        return '<' + tag + ' class="' + cls + '"' + (href ? ' href="' + href + '" target="_blank" rel="noopener"' : '') + '>' +
+               '<span class="doc ' + (DOC[kind] || "note") + '">' + badge + '</span>' +
+               '<span class="grow"><span class="t">' + it.title + '</span><span class="s">' + t("kind_" + kind, kind) + '</span></span>' +
+               '<span class="go">' + (href ? "‹" : "") + '</span></' + tag + '>';
+      }).join("");
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    document.querySelectorAll("[data-lang-btn]").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(render, 0); }); });
+    SBReady(function(c){
+      if (!c || !SLUG) return;
+      sbGetSubject(SLUG).then(function(s){
+        SUBJ = s;
+        if (!s) { document.getElementById("subj-name").textContent = t("no_results","Not found"); return; }
+        return sbGetItems(s.id).then(function(items){ ITEMS = items; render(); });
+      }).catch(function(e){ console.error(e); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

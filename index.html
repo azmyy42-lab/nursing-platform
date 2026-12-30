@@ -17,7 +17,7 @@
   <div class="lang" role="group" aria-label="Language">
     <button type="button" class="lang-btn on" data-lang-btn="ar" aria-pressed="true">AR</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
   </div>
-  <nav class="nav"><a href="index.html" class="on" data-i18n="nav_home">الرئيسية</a><a href="courses.html" class="" data-i18n="nav_courses">الكورسات</a><a href="videos.html" class="" data-i18n="nav_videos">الفيديوهات</a></nav>
+  <nav class="nav"><a href="index.html" data-i18n="nav_home">الرئيسية</a><a href="courses.html" data-i18n="nav_courses">الكورسات</a><a href="videos.html" data-i18n="nav_videos">الفيديوهات</a></nav>
 </div></header>
 
 <section class="hero"><div class="hero-in">
@@ -30,7 +30,7 @@
   <section class="sec">
     <div class="sec-head"><h2><span class="ico">▤</span> <span data-i18n="sec_courses">الكورسات</span></h2>
       <a class="link-more" href="courses.html" data-i18n="link_all_courses">كل الكورسات</a></div>
-    <a class="course-row" href="semester-4.html"><div class="body"><h3 data-i18n="sem4">السيمستر الرابع</h3><div class="meta"><span data-i18n="subjects_count" data-i18n-n="6">٦ مواد</span></div></div><span class="cover"><span class="cv-in"><span class="cv-title">S4</span><span class="cv-bar"></span></span></span></a><a class="course-row" href="semester-5.html"><div class="body"><h3 data-i18n="sem5">السيمستر الخامس</h3><div class="meta"><span data-i18n="subjects_count" data-i18n-n="7">٧ مواد</span></div></div><span class="cover"><span class="cv-in"><span class="cv-title">S5</span><span class="cv-bar"></span></span></span></a><a class="course-row" href="semester-6.html"><div class="body"><h3 data-i18n="sem6">السيمستر السادس</h3><div class="meta"><span data-i18n="subjects_count" data-i18n-n="7">٧ مواد</span></div></div><span class="cover"><span class="cv-in"><span class="cv-title">S6</span><span class="cv-bar"></span></span></span></a><a class="course-row" href="semester-7.html"><div class="body"><h3 data-i18n="sem7">السيمستر السابع</h3><div class="meta"><span data-i18n="subjects_count" data-i18n-n="7">٧ مواد</span></div></div><span class="cover"><span class="cv-in"><span class="cv-title">S7</span><span class="cv-bar"></span></span></span></a><a class="course-row" href="semester-8.html"><div class="body"><h3 data-i18n="sem8">السيمستر الثامن</h3><div class="meta"><span data-i18n="subjects_count" data-i18n-n="6">٦ مواد</span></div></div><span class="cover"><span class="cv-in"><span class="cv-title">S8</span><span class="cv-bar"></span></span></span></a>
+    <div class="rows" id="sem-rows"><div class="empty" data-i18n="loading">بيحمّل…</div></div>
     <div class="btn-row"><a class="btn" href="courses.html"><span class="bi">▤</span> <span data-i18n="btn_all_courses">كل الكورسات</span></a></div>
   </section>
   <section class="sec">
@@ -61,5 +61,31 @@
   </div>
   <div class="foot-bottom" data-i18n="footer_bottom">كل الملفات من محتوى الكلية، ومجمّعة للمذاكرة بس.</div>
 </div></footer>
+<script src="assets/sb.js"></script>
+<script>
+(function(){
+  var SUBJ = [];
+  function render(){
+    var box = document.getElementById("sem-rows");
+    if (!box) return;
+    if (!SUBJ.length) { box.innerHTML = '<div class="empty">' + t("loading","…") + '</div>'; return; }
+    var out = "";
+    for (var s = 4; s <= 8; s++) {
+      var n = SUBJ.filter(function(x){ return x.semester === s; }).length;
+      out += '<a class="course-row" href="semester.html?s=' + s + '"><div class="body"><h3>' + t("sem" + s, "Semester " + s) +
+             '</h3><div class="meta"><span>' + t("subjects_count","{n} subjects").replace("{n}", toArDigits(n)) + '</span></div></div>' +
+             '<span class="cover"><span class="cv-in"><span class="cv-title">S' + s + '</span><span class="cv-bar"></span></span></span></a>';
+    }
+    box.innerHTML = out;
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    document.querySelectorAll("[data-lang-btn]").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(render, 0); }); });
+    SBReady(function(c){
+      if (!c) { render(); return; }
+      sbGetSubjects().then(function(d){ SUBJ = d; render(); }).catch(function(){ render(); });
+    });
+  });
+})();
+</script>
 </body>
 </html>

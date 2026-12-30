@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#076973">
+<title data-i18n="admin_title">لوحة التحكم</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="admin.css">
+<script src="../assets/i18n.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" data-i18n="brand_mark">ت</span>
+    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
+  </a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" class="lang-btn on" data-lang-btn="ar" aria-pressed="true">AR</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+  </div>
+  <nav class="nav"><a href="../index.html" data-i18n="nav_home">الرئيسية</a><a href="../courses.html" data-i18n="nav_courses">الكورسات</a></nav>
+</div></header>
+
+<main class="wrap" id="app">
+  <div class="empty" data-i18n="loading">بيحمّل…</div>
+</main>
+
+<script src="../assets/sb.js"></script>
+<script>
+(function(){
+  var APP = document.getElementById("app");
+  var state = { user: null, subjects: [], items: [], view: "semesters", sem: 4, subject: null, msg: null, msgType: "" };
+  var KINDS = ["lecture","handout","exam"];
+
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+  function flash(kind, text){ state.msg = text; state.msgType = kind; }
+  function slugify(code){
+    return String(code).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || ("subject-" + Date.now());
+  }
+
+  /* ---------- auth ---------- */
+  async function boot(){
+    var c = await new Promise(function(res){ SBReady(res); });
+    if (!c) { APP.innerHTML = '<div class="empty">' + esc(t("admin_error","Error")) + '</div>'; return; }
+    var s = await c.auth.getSession();
+    state.user = (s && s.data && s.data.session) ? s.data.session.user : null;
+    c.auth.onAuthStateChange(function(_e, sess){ state.user = sess ? sess.user : null; render(); });
+    render();
+  }
+
+  /* ---------- data ---------- */
+  async function loadAll(){
+    var c = window.SB;
+    var s = await c.from("subjects").select("id,semester,code,name,slug,position").order("semester").order("position");
+    state.subjects = s.data || [];
+    if (state.subject) {
+      var it = await c.from("content_items").select("id,subject_id,kind,title,url,file_path,position").eq("subject_id", state.subject.id).order("position");
+      state.items = it.data || [];
+    }
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var msg = state.msg ? '<div class="msg ' + state.msgType + '">' + esc(state.msg) + '</div>' : "";
+    if (!state.user) { APP.innerHTML = signInView(); bindSignIn(); return; }
+    if (state.view === "semesters") APP.innerHTML = msg + semestersView();
+    else if (state.view === "subjects") APP.innerHTML = msg + subjectsView();
+    else APP.innerHTML = msg + itemsView();
+    bind();
+  }
+
+  function signInView(){
+    return '<div class="adm-head"><h1>' + esc(t("admin_title","Admin")) + '</h1></div>' +
+      '<div class="card"><h2>' + esc(t("admin_signin","Sign in")) + '</h2>' +
+      '<label class="field"><span>' + esc(t("admin_email","Email")) + '</span><input id="em" type="email" autocomplete="username" inputmode="email"></label>' +
+      '<label class="field"><span>' + esc(t("admin_password","Password")) + '</span><input id="pw" type="password" autocomplete="current-password"></label>' +
+      '<button class="btn" id="go">' + esc(t("admin_signin_btn","Sign in")) + '</button>' +
+      '<p class="muted" style="margin-top:10px">' + esc(t("admin_owner_note","")) + '</p></div>';
+  }
+  function bindSignIn(){
+    var go = document.getElementById("go");
+    go.addEventListener("click", async function(){
+      var em = document.getElementById("em").value.trim(), pw = document.getElementById("pw").value;
+      go.disabled = true;
+      var r = await window.SB.auth.signInWithPassword({ email: em, password: pw });
+      go.disabled = false;
+      if (r.error) { flash("err", t("admin_wrong","Wrong email or password.")); render(); return; }
+      state.user = r.data.user; state.msg = null; state.view = "semesters"; await loadAll(); render();
+    });
+  }
+
+  function semestersView(){
+    var out = '<div class="adm-head"><h1>' + esc(t("admin_title","Admin")) + '</h1>' +
+      '<button class="btn sm ghost2" id="out">' + esc(t("admin_signout","Sign out")) + '</button></div>' +
+      '<p class="muted" style="margin:-6px 0 12px">' + esc(t("admin_signed_as","")) + ' ' + esc(state.user.email) + '</p>';
+    out += '<div class="card"><h2>' + esc(t("admin_pick_semester","Pick a semester")) + '</h2>';
+    for (var s = 4; s <= 8; s++) {
+      var n = state.subjects.filter(function(x){ return x.semester === s; }).length;
+      out += '<a class="item" href="#" data-sem="' + s + '"><span class="chip small code">S' + s + '</span><span class="grow"><span class="t">' +
+             esc(t("sem" + s, "Semester " + s)) + '</span><span class="s">' + esc(t("subjects_count","{n}").replace("{n}", toArDigits(n))) + '</span></span><span class="go">‹</span></a>';
+    }
+    out += '</div>';
+    return out;
+  }
+
+  function subjectsView(){
+    var list = state.subjects.filter(function(x){ return x.semester === state.sem; });
+    var out = '<div class="adm-head"><h1>' + esc(t("sem" + state.sem, "Semester " + state.sem)) + '</h1>' +
+      '<button class="btn sm ghost2" id="back">' + esc(t("admin_back","Back")) + '</button></div>';
+    out += '<div class="card"><h2>' + esc(t("admin_subjects","Subjects")) + '</h2>';
+    list.forEach(function(s){
+      out += '<div class="item" data-sid="' + s.id + '"><span class="chip small code">' + esc(s.code) + '</span>' +
+        '<span class="grow"><span class="t">' + esc(s.name) + '</span><span class="s">' + esc(s.slug) + '</span></span>' +
+        '<span class="acts"><button class="btn xs ghost2" data-open="' + s.id + '">' + esc(t("admin_items","Content")) + '</button>' +
+        '<button class="btn xs ghost2" data-edit="' + s.id + '">' + esc(t("admin_edit","Edit")) + '</button>' +
+        '<button class="btn xs danger" data-del="' + s.id + '">' + esc(t("admin_delete","Delete")) + '</button></span></div>';
+    });
+    out += '</div>';
+    out += '<div class="card"><h2>' + esc(t("admin_new_subject","New subject")) + '</h2>' +
+      '<label class="field"><span>' + esc(t("admin_code","Code")) + '</span><input id="nc" placeholder="NUR 203"></label>' +
+      '<label class="field"><span>' + esc(t("admin_name","Name")) + '</span><input id="nn" placeholder="Nursing Concept"></label>' +
+      '<button class="btn" id="addsubj">' + esc(t("admin_add","Add")) + '</button></div>';
+    return out;
+  }
+
+  function itemsView(){
+    var s = state.subject;
+    var out = '<div class="adm-head"><h1>' + esc(s.name) + '</h1>' +
+      '<button class="btn sm ghost2" id="back">' + esc(t("admin_back","Back")) + '</button></div>' +
+      '<div class="pill-row"><span class="chip teal"><b>' + esc(s.code) + '</b></span><span class="chip">' + esc(t("sem" + s.semester, "")) + '</span></div>';
+    KINDS.forEach(function(kind){
+      var list = state.items.filter(function(x){ return x.kind === kind; });
+      out += '<div class="card"><h2>' + esc(t("kind_" + kind, kind)) + ' · ' + toArDigits(list.length) + '</h2>';
+      list.forEach(function(it, i){
+        var link = it.url || (it.file_path ? sbFileUrl(it.file_path) : "");
+        out += '<div class="item"><span class="grow"><span class="t">' + esc(it.title) + '</span>' +
+          '<span class="s">' + esc(it.file_path || it.url || "") + '</span></span><span class="acts">' +
+          (link ? '<a class="btn xs ghost2" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(t("open_link","Open")) + '</a>' : '') +
+          '<button class="btn xs ghost2" data-iup="' + it.id + '" data-dir="-1">▲</button>' +
+          '<button class="btn xs ghost2" data-iup="' + it.id + '" data-dir="1">▼</button>' +
+          '<button class="btn xs ghost2" data-iedit="' + it.id + '">' + esc(t("admin_edit","Edit")) + '</button>' +
+          '<button class="btn xs danger" data-idel="' + it.id + '">' + esc(t("admin_delete","Delete")) + '</button>' +
+          '</span></div>';
+      });
+      out += '</div>';
+    });
+    out += '<div class="card"><h2>' + esc(t("admin_new_item","Add item")) + '</h2>' +
+      '<label class="field"><span>' + esc(t("admin_kind","Kind")) + '</span><select id="ik">' +
+      KINDS.map(function(k){ return '<option value="' + k + '">' + esc(t("kind_" + k, k)) + '</option>'; }).join("") + '</select></label>' +
+      '<label class="field"><span>' + esc(t("admin_item_title","Title")) + '</span><input id="it" placeholder="' + esc(t("admin_item_title","Title")) + '"></label>' +
+      '<label class="field"><span>' + esc(t("admin_link","Link")) + '</span><input id="iu" type="url" inputmode="url" placeholder="https://…"></label>' +
+      '<label class="field"><span>' + esc(t("admin_file","File")) + '</span><input id="if" type="file"></label>' +
+      '<button class="btn" id="additem">' + esc(t("admin_add","Add")) + '</button>' +
+      '<p class="muted" style="margin-top:8px">' + esc(t("admin_or","or")) + '</p></div>';
+    return out;
+  }
+
+  /* ---------- bindings ---------- */
+  function bind(){
+    var out = document.getElementById("out");
+    if (out) out.addEventListener("click", async function(){ await window.SB.auth.signOut(); state.user = null; state.view = "semesters"; render(); });
+    document.querySelectorAll("[data-sem]").forEach(function(el){
+      el.addEventListener("click", async function(e){ e.preventDefault(); state.sem = parseInt(el.getAttribute("data-sem"),10); state.view = "subjects"; await loadAll(); render(); });
+    });
+    var back = document.getElementById("back");
+    if (back) back.addEventListener("click", async function(){
+      if (state.view === "items") { state.view = "subjects"; state.subject = null; state.items = []; render(); }
+      else { state.view = "semesters"; render(); }
+    });
+    document.querySelectorAll("[data-open]").forEach(function(el){
+      el.addEventListener("click", async function(){
+        state.subject = state.subjects.filter(function(s){ return s.id === el.getAttribute("data-open"); })[0];
+        state.view = "items"; await loadAll(); render();
+      });
+    });
+    document.querySelectorAll("[data-edit]").forEach(function(el){
+      el.addEventListener("click", async function(){
+        var s = state.subjects.filter(function(x){ return x.id === el.getAttribute("data-edit"); })[0];
+        var code = prompt(t("admin_code","Code"), s.code); if (code === null) return;
+        var name = prompt(t("admin_name","Name"), s.name); if (name === null) return;
+        var r = await window.SB.from("subjects").update({ code: code.trim(), name: name.trim() }).eq("id", s.id);
+        if (r.error) { flash("err", r.error.message); } else { flash("ok", t("admin_saved","Saved")); }
+        await loadAll(); render();
+      });
+    });
+    document.querySelectorAll("[data-del]").forEach(function(el){
+      el.addEventListener("click", async function(){
+        if (!confirm(t("admin_confirm_delete","Delete?"))) return;
+        var r = await window.SB.from("subjects").delete().eq("id", el.getAttribute("data-del"));
+        if (r.error) flash("err", r.error.message); else flash("ok", t("admin_saved","Saved"));
+        await loadAll(); render();
+      });
+    });
+    var addsubj = document.getElementById("addsubj");
+    if (addsubj) addsubj.addEventListener("click", async function(){
+      var code = document.getElementById("nc").value.trim(), name = document.getElementById("nn").value.trim();
+      if (!code || !name) return;
+      var base = slugify(code), slug = base, n = 1;
+      while (state.subjects.some(function(s){ return s.slug === slug; })) { slug = base + "-" + (++n); }
+      var pos = state.subjects.filter(function(s){ return s.semester === state.sem; }).length;
+      var r = await window.SB.from("subjects").insert({ semester: state.sem, code: code, name: name, slug: slug, position: pos });
+      if (r.error) flash("err", r.error.message); else flash("ok", t("admin_saved","Saved"));
+      await loadAll(); render();
+    });
+    document.querySelectorAll("[data-idel]").forEach(function(el){
+      el.addEventListener("click", async function(){
+        if (!confirm(t("admin_confirm_delete","Delete?"))) return;
+        var r = await window.SB.from("content_items").delete().eq("id", el.getAttribute("data-idel"));
+        if (r.error) flash("err", r.error.message); else flash("ok", t("admin_saved","Saved"));
+        await loadAll(); render();
+      });
+    });
+    document.querySelectorAll("[data-iedit]").forEach(function(el){
+      el.addEventListener("click", async function(){
+        var it = state.items.filter(function(x){ return x.id === el.getAttribute("data-iedit"); })[0];
+        var title = prompt(t("admin_item_title","Title"), it.title); if (title === null) return;
+        var url = prompt(t("admin_link","Link"), it.url || ""); if (url === null) return;
+        var r = await window.SB.from("content_items").update({ title: title.trim(), url: url.trim() || null }).eq("id", it.id);
+        if (r.error) flash("err", r.error.message); else flash("ok", t("admin_saved","Saved"));
+        await loadAll(); render();
+      });
+    });
+    document.querySelectorAll("[data-iup]").forEach(function(el){
+      el.addEventListener("click", async function(){
+        var dir = parseInt(el.getAttribute("data-dir"),10);
+        var id = el.getAttribute("data-iup");
+        var it = state.items.filter(function(x){ return x.id === id; })[0];
+        var same = state.items.filter(function(x){ return x.kind === it.kind; }).sort(function(a,b){ return a.position - b.position; });
+        var idx = same.findIndex(function(x){ return x.id === id; });
+        var swap = same[idx + dir];
+        if (!swap) return;
+        await window.SB.from("content_items").update({ position: swap.position }).eq("id", it.id);
+        await window.SB.from("content_items").update({ position: it.position }).eq("id", swap.id);
+        await loadAll(); render();
+      });
+    });
+    var additem = document.getElementById("additem");
+    if (additem) additem.addEventListener("click", async function(){
+      var kind = document.getElementById("ik").value;
+      var title = document.getElementById("it").value.trim();
+      var url = document.getElementById("iu").value.trim();
+      var fileEl = document.getElementById("if");
+      if (!title) return;
+      additem.disabled = true; additem.textContent = t("admin_uploading","…");
+      var file_path = null;
+      try {
+        if (fileEl.files && fileEl.files[0]) {
+          var f = fileEl.files[0];
+          var safe = f.name.replace(/[^A-Za-z0-9._-]+/g, "_");
+          file_path = state.subject.slug + "/" + Date.now() + "-" + safe;
+          var up = await window.SB.storage.from("files").upload(file_path, f, { upsert: false });
+          if (up.error) throw up.error;
+        }
+        var pos = state.items.filter(function(x){ return x.kind === kind; }).length;
+        var r = await window.SB.from("content_items").insert({ subject_id: state.subject.id, kind: kind, title: title, url: url || null, file_path: file_path, position: pos });
+        if (r.error) throw r.error;
+        flash("ok", t("admin_saved","Saved"));
+      } catch (e) { flash("err", (e && e.message) ? e.message : t("admin_error","Error")); }
+      additem.disabled = false;
+      await loadAll(); render();
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function(){
+    document.querySelectorAll("[data-lang-btn]").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(render, 0); }); });
+    boot();
+  });
+})();
+</script>
+</body>
+</html>

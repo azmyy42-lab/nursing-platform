@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#076973">
-<title data-i18n="sem6">السيمستر السادس</title>
+<title data-i18n="subjects_title">المواد</title>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/i18n.js"></script>
 </head>
@@ -17,19 +17,19 @@
   <div class="lang" role="group" aria-label="Language">
     <button type="button" class="lang-btn on" data-lang-btn="ar" aria-pressed="true">AR</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
   </div>
-  <nav class="nav"><a href="index.html" class="" data-i18n="nav_home">الرئيسية</a><a href="courses.html" class="on" data-i18n="nav_courses">الكورسات</a><a href="videos.html" class="" data-i18n="nav_videos">الفيديوهات</a></nav>
+  <nav class="nav"><a href="index.html" data-i18n="nav_home">الرئيسية</a><a href="courses.html" data-i18n="nav_courses">الكورسات</a><a href="videos.html" data-i18n="nav_videos">الفيديوهات</a></nav>
 </div></header>
 
 <main class="wrap">
-  <div class="crumbs"><a href="index.html" data-i18n="nav_home">الرئيسية</a> <span class="sep">‹</span> <a href="courses.html" data-i18n="nav_courses">الكورسات</a> <span class="sep">‹</span> <span data-i18n="sem6">السيمستر السادس</span></div>
-  <h1 style="margin:4px 0 2px" data-i18n="sem6">السيمستر السادس</h1>
+  <div class="crumbs"><a href="index.html" data-i18n="nav_home">الرئيسية</a> <span class="sep">‹</span> <a href="courses.html" data-i18n="nav_courses">الكورسات</a> <span class="sep">‹</span> <span id="cr-sem" data-i18n="sem4">السيمستر الرابع</span></div>
+  <h1 style="margin:4px 0 2px" id="h-sem" data-i18n="sem4">السيمستر الرابع</h1>
   <div class="chips">
-    <span class="chip" data-i18n="subjects_count" data-i18n-n="7">٧ مواد</span>
+    <span class="chip" id="chip-count" data-i18n="subjects_count" data-i18n-n="0">٠ مواد</span>
     <span class="chip" data-i18n="chip_free">مجاني</span>
   </div>
   <section class="sec" style="padding-top:18px">
     <div class="sec-head"><h2><span class="ico">▤</span> <span data-i18n="subjects_title">المواد</span></h2></div>
-    <div class="rows"><a class="row subj" href="subject-nur-304.html"><span class="chip small code">NUR 304</span><span class="grow"><span class="t en">Maternity & Gynecological Nursing</span></span><span class="go">‹</span></a><a class="row subj" href="subject-nur-304p.html"><span class="chip small code">NUR 304P</span><span class="grow"><span class="t en">Clinical Practice Maternity & Gynecological Nursing</span></span><span class="go">‹</span></a><a class="row subj" href="subject-nur-305.html"><span class="chip small code">NUR 305</span><span class="grow"><span class="t en">Pediatric Nursing</span></span><span class="go">‹</span></a><a class="row subj" href="subject-nur-305p.html"><span class="chip small code">NUR 305P</span><span class="grow"><span class="t en">Clinical Practice Pediatric Nursing</span></span><span class="go">‹</span></a><a class="row subj" href="subject-nur-306.html"><span class="chip small code">NUR 306</span><span class="grow"><span class="t en">Life Span Growth & Development</span></span><span class="go">‹</span></a><a class="row subj" href="subject-biost-302.html"><span class="chip small code">BIOST-302</span><span class="grow"><span class="t en">Biostatistics</span></span><span class="go">‹</span></a><a class="row subj" href="subject-hs-302.html"><span class="chip small code">HS-302</span><span class="grow"><span class="t en">Health Information Management System</span></span><span class="go">‹</span></a></div>
+    <div class="rows" id="subj-rows"><div class="empty" data-i18n="loading">بيحمّل…</div></div>
   </section>
 </main>
 
@@ -48,5 +48,30 @@
   </div>
   <div class="foot-bottom" data-i18n="footer_bottom">كل الملفات من محتوى الكلية، ومجمّعة للمذاكرة بس.</div>
 </div></footer>
+<script src="assets/sb.js"></script>
+<script>
+(function(){
+  var SEM = parseInt((location.search.match(/[?&]s=(\d+)/) || [])[1] || "4", 10);
+  if (SEM < 4 || SEM > 8) SEM = 4;
+  var ALL = [];
+  function render(){
+    var label = t("sem" + SEM, "Semester " + SEM);
+    var h = document.getElementById("h-sem"); if (h) h.textContent = label;
+    var c = document.getElementById("cr-sem"); if (c) c.textContent = label;
+    var list = ALL.filter(function(x){ return x.semester === SEM; });
+    var chip = document.getElementById("chip-count");
+    if (chip) chip.textContent = t("subjects_count","{n} subjects").replace("{n}", toArDigits(list.length));
+    var box = document.getElementById("subj-rows");
+    if (!list.length) { box.innerHTML = '<div class="empty">' + t("no_items","…") + '</div>'; return; }
+    box.innerHTML = list.map(function(s){
+      return '<a class="row subj" href="subject.html?slug=' + encodeURIComponent(s.slug) + '"><span class="chip small code">' + s.code + '</span><span class="grow"><span class="t en">' + s.name + '</span></span><span class="go">‹</span></a>';
+    }).join("");
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    document.querySelectorAll("[data-lang-btn]").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(render, 0); }); });
+    SBReady(function(c){ if (!c) return; sbGetSubjects().then(function(d){ ALL = d; render(); }).catch(function(){ render(); }); });
+  });
+})();
+</script>
 </body>
 </html>
