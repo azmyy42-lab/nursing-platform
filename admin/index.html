@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#076973">
 <title data-i18n="admin_title">لوحة التحكم</title>
-<link rel="stylesheet" href="../assets/site.css?v=4">
+<link rel="stylesheet" href="../assets/site.css?v=5">
 <link rel="stylesheet" href="admin.css">
-<script src="../assets/i18n.js?v=4"></script>
+<script src="../assets/i18n.js?v=5"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -25,7 +25,7 @@
   <div class="empty" data-i18n="loading">بيحمّل…</div>
 </main>
 
-<script src="../assets/sb.js?v=4"></script>
+<script src="../assets/sb.js?v=5"></script>
 <script>
 (function(){
   var APP = document.getElementById("app");
@@ -43,7 +43,12 @@
     var c = await new Promise(function(res){ SBReady(res); });
     if (!c) { APP.innerHTML = '<div class="empty">' + esc(t("admin_error","Error")) + '</div>'; return; }
     var s = await c.auth.getSession();
-    state.user = (s && s.data && s.data.session) ? s.data.session.user : null;
+    var sess = (s && s.data) ? s.data.session : null;
+    if (sess) {
+      var u = await c.auth.getUser();
+      if (u.error || !u.data || !u.data.user) { await c.auth.signOut(); sess = null; }
+    }
+    state.user = sess ? sess.user : null;
     c.auth.onAuthStateChange(function(_e, sess){ state.user = sess ? sess.user : null; render(); });
     render();
   }
@@ -52,6 +57,7 @@
   async function loadAll(){
     var c = window.SB;
     var s = await c.from("subjects").select("id,semester,code,name,slug,position").order("semester").order("position");
+    if (s.error) { flash("err", s.error.message); state.subjects = []; return; }
     state.subjects = s.data || [];
     if (state.subject) {
       var it = await c.from("content_items").select("id,subject_id,kind,title,url,file_path,position").eq("subject_id", state.subject.id).order("position");
