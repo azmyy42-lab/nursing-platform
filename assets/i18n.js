@@ -1,0 +1,206 @@
+(function(){
+  var DICT = {
+    ar: {
+      brand_mark: "ت",
+      brand_name: "التمريض ببساطة",
+      brand_sub: "منصة المذاكرة",
+      nav_home: "الرئيسية",
+      nav_courses: "الكورسات",
+      nav_videos: "الفيديوهات",
+      hero_pill: "منصة مجانية · من غير تسجيل",
+      hero_title: 'مذاكرة <span class="accent">التمريض</span><br>بقت أسهل',
+      hero_sub: "المحاضرات وملازمها والامتحانات، مرتبة محاضرة محاضرة.",
+      sec_courses: "الكورسات",
+      link_all_courses: "كل الكورسات",
+      btn_all_courses: "كل الكورسات",
+      sec_videos: "فيديوهات",
+      link_all_videos: "كل الفيديوهات",
+      videos_row_t: "فيديوهات القناة",
+      videos_row_s: "٢٦ فيديو قصير، بالترتيب من الأقدم للأحدث",
+      sec_ready: "ملفات وامتحانات جاهزة",
+      ready_row_t: "ملفات وامتحانات جاهزة",
+      ready_row_s: "٤ امتحانات تفاعلية و٤ صفحات مذاكرة، في مكان واحد",
+      band_text: "المذاكرة مش حفظ… نفهم الأول، وبعدين نحفظ.",
+      footer_desc: "محاضرات وملازم وامتحانات التمريض في مكان واحد، مفتوحة من الموبايل أو من الملف على الكمبيوتر.",
+      footer_free: "✓ مجانية بالكامل، مفيش اشتراك ولا دفع",
+      footer_youtube: "يوتيوب",
+      footer_bottom: "كل الملفات من محتوى الكلية، ومجمّعة للمذاكرة بس.",
+      subjects_count: "{n} مواد",
+      semester_label: "Semester {n}",
+      sem4: "السيمستر الرابع",
+      sem5: "السيمستر الخامس",
+      sem6: "السيمستر السادس",
+      sem7: "السيمستر السابع",
+      sem8: "السيمستر الثامن",
+      subjects_title: "المواد",
+      lectures_title: "المحاضرات",
+      notes_title: "الملازم",
+      exams_title: "الامتحانات",
+      empty_none: "لسه مفيش حاجة مضافة هنا.",
+      chip_free: "مجاني",
+      search_ph: "ابحث باسم المادة أو الكود…",
+      no_results: "مفيش مادة بالاسم ده.",
+      ready_title: "ملفات وامتحانات جاهزة",
+      ready_note: "الامتحانات التفاعلية وصفحات المذاكرة اللي اتعملت، كلها هنا.",
+      ready_exams: "امتحانات تفاعلية",
+      ready_notes: "صفحات مذاكرة",
+      videos_title: "فيديوهات القناة",
+      videos_note: '٢٦ فيديو قصير على قناة <a href="https://www.youtube.com/@AlTamreedBasata" target="_blank" rel="noopener" style="color:#076973;font-weight:700">التمريض ببساطة</a>، بالترتيب من الأقدم للأحدث. اللي لسه مش نازل مكتوب جنبه تاريخه.',
+      v_avail: "متاح الآن · افتح على يوتيوب",
+      v_soon: "قريبًا · {d}",
+      badge_quiz: "اختبار",
+      badge_page: "صفحة",
+      badge_vid: "فيديو",
+      q1t: "امتحان التسع محاضرات",
+      q1s: "٩ أجزاء أسئلة على محاضرات التمريض الباطني والجراحي",
+      q2t: "VIP Final — أسئلة الامتحان النهائي",
+      q2s: "أسئلة الامتحان النهائي على الكورس",
+      q3t: "بنك أسئلة Fundamentals",
+      q3s: "بنك أسئلة قابل للتعديل",
+      q4t: "Joint by Joint — أسئلة الحركات",
+      q4s: "أسئلة على الحركات ومفاصل الجسم",
+      n1t: "ملخص آخر ليلة",
+      n1s: "أهم النقاط قبل الامتحان",
+      n2t: "الأفكار اللي ورا ١٦٢ سؤال",
+      n2s: "الفكرة ورا كل سؤال في بنك الأسئلة",
+      n3t: "شرح السوائل والأملاح والحمضية",
+      n3s: "ملزمة · صفحة تفتح في المتصفح",
+      n4t: "جملة واحدة على كل جزء",
+      n4s: "ملزمة · صفحة تفتح في المتصفح"
+    },
+    en: {
+      brand_mark: "N",
+      brand_name: "Nursing, Simply",
+      brand_sub: "Study platform",
+      nav_home: "Home",
+      nav_courses: "Courses",
+      nav_videos: "Videos",
+      hero_pill: "Free · no sign-up",
+      hero_title: 'Studying <span class="accent">nursing</span><br>just got easier',
+      hero_sub: "Lectures, their notes and exams, arranged lecture by lecture.",
+      sec_courses: "Courses",
+      link_all_courses: "All courses",
+      btn_all_courses: "All courses",
+      sec_videos: "Videos",
+      link_all_videos: "All videos",
+      videos_row_t: "Channel videos",
+      videos_row_s: "26 short videos, oldest first",
+      sec_ready: "Ready files and exams",
+      ready_row_t: "Ready files and exams",
+      ready_row_s: "4 interactive exams and 4 study pages, all in one place",
+      band_text: "Studying isn't memorising… understand first, then memorise.",
+      footer_desc: "Nursing lectures, notes and exams in one place, open on your phone or from the file on your computer.",
+      footer_free: "✓ Completely free, no subscription, no payment",
+      footer_youtube: "YouTube",
+      footer_bottom: "All files are the college's own material, gathered for study only.",
+      subjects_count: "{n} subjects",
+      semester_label: "Semester {n}",
+      sem4: "Semester 4",
+      sem5: "Semester 5",
+      sem6: "Semester 6",
+      sem7: "Semester 7",
+      sem8: "Semester 8",
+      subjects_title: "Subjects",
+      lectures_title: "Lectures",
+      notes_title: "Notes",
+      exams_title: "Exams",
+      empty_none: "Nothing added here yet.",
+      chip_free: "Free",
+      search_ph: "Search by subject name or code…",
+      no_results: "No subject with that name.",
+      ready_title: "Ready files and exams",
+      ready_note: "The interactive exams and study pages made so far, all here.",
+      ready_exams: "Interactive exams",
+      ready_notes: "Study pages",
+      videos_title: "Channel videos",
+      videos_note: '26 short videos on the <a href="https://www.youtube.com/@AlTamreedBasata" target="_blank" rel="noopener" style="color:#076973;font-weight:700">Nursing, Simply</a> channel, oldest first. Anything not out yet shows its date.',
+      v_avail: "Out now · open on YouTube",
+      v_soon: "Soon · {d}",
+      badge_quiz: "Quiz",
+      badge_page: "Page",
+      badge_vid: "Video",
+      q1t: "The nine-lecture exam",
+      q1s: "9 parts of questions on the medical-surgical lectures",
+      q2t: "VIP Final — final exam questions",
+      q2s: "Final exam questions on the course",
+      q3t: "Fundamentals question bank",
+      q3s: "An editable question bank",
+      q4t: "Joint by Joint — movement questions",
+      q4s: "Questions on movement and the body's joints",
+      n1t: "Last-night summary",
+      n1s: "The key points before the exam",
+      n2t: "The ideas behind 162 questions",
+      n2s: "The idea behind every question in the bank",
+      n3t: "Fluids, electrolytes and acid-base explained",
+      n3s: "Notes · opens in the browser",
+      n4t: "One sentence per part",
+      n4s: "Notes · opens in the browser"
+    }
+  };
+  var ARD = "٠١٢٣٤٥٦٧٨٩";
+  function toAr(s){ return String(s).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+  function get(k, lang){
+    var d = DICT[lang] || {}, v = d[k];
+    if (v === undefined) v = DICT.ar[k];
+    return v === undefined ? null : v;
+  }
+  function fmt(s, lang, el){
+    var n = el.getAttribute("data-i18n-n");
+    if (n !== null) s = s.replace(/\{n\}/g, lang === "ar" ? toAr(n) : n);
+    var d = el.getAttribute("data-i18n-d");
+    if (d !== null) {
+      var p = d.split("|"), dv = (lang === "en" && p[1]) ? p[1] : p[0];
+      s = s.replace(/\{d\}/g, dv);
+    }
+    return s;
+  }
+  function apply(lang){
+    var root = document.documentElement;
+    root.setAttribute("lang", lang);
+    root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    if (lang === "en") { if (root.className.indexOf("lang-en") < 0) root.className = (root.className + " lang-en").trim(); }
+    else root.className = root.className.replace(/\blang-en\b/g, "").trim();
+    var els = document.querySelectorAll("[data-i18n]"), i, el, v;
+    for (i = 0; i < els.length; i++) {
+      el = els[i];
+      v = get(el.getAttribute("data-i18n"), lang);
+      if (v === null) continue;
+      v = fmt(v, lang, el);
+      if (el.hasAttribute("data-i18n-html")) el.innerHTML = v;
+      else el.textContent = v;
+    }
+    var ph = document.querySelectorAll("[data-i18n-ph]");
+    for (i = 0; i < ph.length; i++) {
+      v = get(ph[i].getAttribute("data-i18n-ph"), lang);
+      if (v !== null) ph[i].setAttribute("placeholder", v);
+    }
+    var btns = document.querySelectorAll("[data-lang-btn]");
+    for (i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-lang-btn") === lang;
+      btns[i].className = "lang-btn" + (on ? " on" : "");
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  var cur = "ar";
+  try { var saved = localStorage.getItem("tbs.lang"); if (saved === "en" || saved === "ar") cur = saved; } catch (e) {}
+  var qm = (location.search || "").match(/[?&]lang=(en|ar)(?:&|$)/);
+  if (qm) { cur = qm[1]; try { localStorage.setItem("tbs.lang", cur); } catch (e) {} }
+  document.documentElement.setAttribute("lang", cur);
+  document.documentElement.setAttribute("dir", cur === "ar" ? "rtl" : "ltr");
+  if (cur === "en") document.documentElement.className = (document.documentElement.className + " lang-en").trim();
+  function set(lang){
+    cur = lang;
+    try { localStorage.setItem("tbs.lang", lang); } catch (e) {}
+    apply(lang);
+  }
+  function boot(){
+    apply(cur);
+    var btns = document.querySelectorAll("[data-lang-btn]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function(){ set(this.getAttribute("data-lang-btn")); });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  window.tbsSetLang = set;
+})();

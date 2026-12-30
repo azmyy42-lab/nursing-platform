@@ -276,3 +276,28 @@ p{margin:0}
 .row.subj .grow .t{font-size:14px}
 .sem-group{margin-bottom:20px}
 .sem-group .series-head{margin-top:0}
+.sep{display:inline-block}
+
+/* ---------- language switch ---------- */
+.top-in{flex-wrap:wrap;gap:8px 10px}
+.nav{order:3;width:100%;justify-content:center;padding-top:2px}
+.lang{
+  order:2;display:inline-flex;align-items:stretch;flex:0 0 auto;
+  border:1px solid var(--border);border-radius:999px;overflow:hidden;background:#fff;
+}
+.lang-btn{
+  border:0;background:transparent;font-family:inherit;font-size:11px;font-weight:700;
+  letter-spacing:.4px;color:var(--muted);padding:5px 9px;line-height:1.4;cursor:pointer;
+}
+.lang-btn.on{background:var(--teal);color:#fff}
+@media (min-width:520px){
+  .top-in{flex-wrap:nowrap}
+  .nav{order:2;width:auto;justify-content:flex-start;padding-top:0}
+  .lang{order:3}
+}
+html.lang-en body{
+  font-family:"IBM Plex Sans Arabic","Cairo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+html.lang-en .en{text-align:left}
+html.lang-en .row .go,
+html.lang-en .sep{display:inline-block;transform:scaleX(-1)}

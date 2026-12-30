@@ -4,45 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#076973">
-<title>السيمستر السابع — التمريض ببساطة</title>
+<title data-i18n="sem7">السيمستر السابع</title>
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/i18n.js"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="index.html">
-    <span class="brand-mark">ت</span>
-    <span class="brand-txt"><b>التمريض ببساطة</b><span>منصة المذاكرة</span></span>
+    <span class="brand-mark" data-i18n="brand_mark">ت</span>
+    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
   </a>
-  <nav class="nav"><a href="index.html" class="">الرئيسية</a><a href="courses.html" class="on">الكورسات</a><a href="videos.html" class="">الفيديوهات</a></nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" class="lang-btn on" data-lang-btn="ar" aria-pressed="true">AR</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+  </div>
+  <nav class="nav"><a href="index.html" class="" data-i18n="nav_home">الرئيسية</a><a href="courses.html" class="on" data-i18n="nav_courses">الكورسات</a><a href="videos.html" class="" data-i18n="nav_videos">الفيديوهات</a></nav>
 </div></header>
 
 <main class="wrap">
-  <div class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="courses.html">الكورسات</a> ‹ السيمستر السابع</div>
-  <h1 style="margin:4px 0 2px">السيمستر السابع</h1>
+  <div class="crumbs"><a href="index.html" data-i18n="nav_home">الرئيسية</a> <span class="sep">‹</span> <a href="courses.html" data-i18n="nav_courses">الكورسات</a> <span class="sep">‹</span> <span data-i18n="sem7">السيمستر السابع</span></div>
+  <h1 style="margin:4px 0 2px" data-i18n="sem7">السيمستر السابع</h1>
   <div class="chips">
-    <span class="chip"><b>Semester 7</b></span>
-    <span class="chip">٧ مواد</span>
+    <span class="chip" data-i18n="subjects_count" data-i18n-n="7">٧ مواد</span>
+    <span class="chip" data-i18n="chip_free">مجاني</span>
   </div>
   <section class="sec" style="padding-top:18px">
-    <div class="sec-head"><h2><span class="ico">▤</span> المواد</h2></div>
+    <div class="sec-head"><h2><span class="ico">▤</span> <span data-i18n="subjects_title">المواد</span></h2></div>
     <div class="rows"><a class="row subj" href="subject-nur-401.html"><span class="chip small code">NUR 401</span><span class="grow"><span class="t en">Community Health Nursing</span></span><span class="go">‹</span></a><a class="row subj" href="subject-nur-401p.html"><span class="chip small code">NUR 401P</span><span class="grow"><span class="t en">Clinical Practice Community Health Nursing</span></span><span class="go">‹</span></a><a class="row subj" href="subject-nur-402.html"><span class="chip small code">NUR 402</span><span class="grow"><span class="t en">Psych. Nursing & Mental Health</span></span><span class="go">‹</span></a><a class="row subj" href="subject-nur-402p.html"><span class="chip small code">NUR 402P</span><span class="grow"><span class="t en">Clinical Practice Psych. Nursing & Mental Health</span></span><span class="go">‹</span></a><a class="row subj" href="subject-hs-403.html"><span class="chip small code">HS-403</span><span class="grow"><span class="t en">Research Methodology</span></span><span class="go">‹</span></a><a class="row subj" href="subject-bioph-401.html"><span class="chip small code">BIOPH-401</span><span class="grow"><span class="t en">Biophysics / Biomedical Tech.</span></span><span class="go">‹</span></a><a class="row subj" href="subject-liberal-art-i.html"><span class="chip small code">E</span><span class="grow"><span class="t en">Liberal Art I Elective Course</span></span><span class="go">‹</span></a></div>
   </section>
 </main>
 
 <footer class="foot"><div class="wrap">
   <div class="brand">
-    <span class="brand-mark">ت</span>
-    <span class="brand-txt"><b>التمريض ببساطة</b><span>منصة المذاكرة</span></span>
+    <span class="brand-mark" data-i18n="brand_mark">ت</span>
+    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
   </div>
-  <p>محاضرات وملازم وامتحانات التمريض في مكان واحد، مفتوحة من الموبايل أو من الملف على الكمبيوتر.</p>
-  <div class="free">✓ مجانية بالكامل، مفيش اشتراك ولا دفع</div>
+  <p data-i18n="footer_desc">محاضرات وملازم وامتحانات التمريض في مكان واحد، مفتوحة من الموبايل أو من الملف على الكمبيوتر.</p>
+  <div class="free" data-i18n="footer_free">✓ مجانية بالكامل، مفيش اشتراك ولا دفع</div>
   <div class="foot-links">
-    <a href="index.html">الرئيسية</a>
-    <a href="courses.html">الكورسات</a>
-    <a href="videos.html">الفيديوهات</a>
-    <a href="https://www.youtube.com/@AlTamreedBasata" target="_blank" rel="noopener">يوتيوب</a>
+    <a href="index.html" data-i18n="nav_home">الرئيسية</a>
+    <a href="courses.html" data-i18n="nav_courses">الكورسات</a>
+    <a href="videos.html" data-i18n="nav_videos">الفيديوهات</a>
+    <a href="https://www.youtube.com/@AlTamreedBasata" target="_blank" rel="noopener" data-i18n="footer_youtube">يوتيوب</a>
   </div>
-  <div class="foot-bottom">كل الملفات من محتوى الكلية، ومجمّعة للمذاكرة بس.</div>
+  <div class="foot-bottom" data-i18n="footer_bottom">كل الملفات من محتوى الكلية، ومجمّعة للمذاكرة بس.</div>
 </div></footer>
 </body>
 </html>
