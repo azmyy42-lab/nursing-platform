@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<title>Medical Surgical — VIP Final Exam Quiz</title>
+<style>
+:root{
+  --bg:#f2f5fb; --card:#ffffff; --ink:#152238; --muted:#5d6c86; --line:#e3eaf6;
+  --blue:#3b5bdb; --blue-soft:#eaeffc;
+  --green:#1f8a4c; --green-soft:#e6f8ee; --green-line:#9ad9b4;
+  --red:#b73434; --red-soft:#fdeaea; --red-line:#f0b3b3;
+  --gold:#8a6a12; --gold-soft:#fff8e6; --gold-line:#f0dfa6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.5;
+}
+.wrap{max-width:720px;margin:0 auto;padding:14px 13px 108px}
+.top{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.top .ttl{flex:1;min-width:0}
+.top h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.2px}
+.top .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.iconbtn{border:none;background:#fff;color:var(--ink);border:1px solid var(--line);
+  border-radius:12px;height:40px;min-width:40px;padding:0 12px;font-size:15px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.iconbtn:active{transform:scale(.97)}
+.hero{background:linear-gradient(135deg,#2f49b8,#4b6ae0);color:#fff;border-radius:20px;
+  padding:16px 16px 15px;margin-bottom:14px;box-shadow:0 8px 22px rgba(47,73,184,.22)}
+.hero h2{margin:0 0 4px;font-size:18px;font-weight:800}
+.hero p{margin:0;font-size:13px;opacity:.92;line-height:1.55}
+.hero .stats{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;
+  margin-bottom:11px;box-shadow:0 2px 10px rgba(20,40,80,.05);cursor:pointer;display:block;width:100%;text-align:left}
+.pcard:active{transform:scale(.995)}
+.pcard .row{display:flex;align-items:center;gap:11px}
+.emo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+.pcard .nm{flex:1;min-width:0}
+.pcard .en{font-size:15px;font-weight:750;direction:ltr;text-align:left;line-height:1.35}
+.pcard .cnt{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.bar{height:6px;border-radius:99px;background:#eaeff8;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width .25s}
+.pmeta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px;font-weight:600}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 14px;
+  box-shadow:0 3px 14px rgba(20,40,80,.06)}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.badge{background:var(--blue-soft);color:#2f49b8;border-radius:9px;padding:3px 9px;font-size:12px;font-weight:800}
+.tag{background:#f0f3fa;color:#5d6c86;border-radius:9px;padding:3px 9px;font-size:11.5px;font-weight:700}
+.qen{font-size:16.5px;font-weight:700;line-height:1.45;direction:ltr;text-align:left;margin:0}
+.choices{margin-top:13px}
+.choice{display:flex;gap:10px;width:100%;direction:ltr;text-align:left;background:#f8faff;border:1.6px solid var(--line);
+  border-radius:14px;padding:11px 12px;margin-top:9px;font-size:15px;color:var(--ink);
+  font-family:inherit;cursor:pointer;align-items:flex-start;transition:background .15s,border-color .15s}
+.choice .k{width:26px;height:26px;border-radius:9px;background:#e8eefb;color:#3a4f7a;display:grid;
+  place-items:center;font-weight:800;font-size:13px;flex:0 0 auto;margin-top:1px}
+.choice .tx{flex:1;min-width:0;display:block}
+.choice .en{display:block;direction:ltr;text-align:left;font-weight:600;line-height:1.4}
+.choice.correct{background:var(--green-soft);border-color:var(--green-line)}
+.choice.correct .k{background:#c9eed9;color:var(--green)}
+.choice.wrong{background:var(--red-soft);border-color:var(--red-line)}
+.choice.wrong .k{background:#f8d3d3;color:var(--red)}
+.choice.locked{cursor:default}
+.choice.dim{opacity:.62}
+.mark{font-weight:900;font-size:15px;margin-top:1px}
+.why{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:14px;padding:11px 12px;
+  margin-top:13px;font-size:14px;line-height:1.65}
+.why b{display:block;font-size:12.5px;color:var(--gold);margin-bottom:3px;font-weight:800}
+.ansbox{background:#f4f8ff;border:1px solid #d7e3fa;border-radius:14px;padding:11px 12px;margin-top:13px}
+.ansbox b{display:block;font-size:12.5px;color:#2f49b8;margin-bottom:6px;font-weight:800}
+.ansbox ol{margin:0;padding:0;list-style:none}
+.ansbox li{font-size:14px;margin-bottom:7px;line-height:1.55}
+.ansbox li .e{display:block;direction:ltr;text-align:left;font-weight:650}
+.bar-bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);
+  border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  display:flex;gap:8px;align-items:center;justify-content:space-between;backdrop-filter:blur(8px);z-index:20}
+.btn{border:none;background:#eef2fb;color:#2c3d5c;border-radius:13px;padding:11px 15px;
+  font-size:14px;font-weight:750;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.btn.wide{flex:1;justify-content:center}
+.btn:disabled{opacity:.45}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.panel .ph span{font-size:12.5px;font-weight:800;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px}
+.num{height:40px;border-radius:11px;background:#f0f3fa;border:1px solid #e2e8f5;display:grid;
+  place-items:center;font-weight:800;font-size:13.5px;color:#41536f;font-family:inherit;cursor:pointer}
+.num.ok{background:var(--green-soft);border-color:var(--green-line);color:var(--green)}
+.num.no{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}
+.num.cur{box-shadow:0 0 0 2px var(--blue) inset;color:var(--blue)}
+.num.wr{background:#f2eefc;border-color:#cfc2f2;color:#5b3fa8}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:9px;font-weight:600}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+.endcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center;
+  box-shadow:0 3px 14px rgba(20,40,80,.06);margin-bottom:13px}
+.score{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1.1;direction:ltr;unicode-bidi:isolate}
+.score small{font-size:16px;font-weight:700;color:var(--muted)}
+.endcard .lbl{color:var(--muted);font-size:13px;margin-top:4px}
+.wronghead{font-size:14px;font-weight:800;margin:16px 2px 9px;display:flex;align-items:center;gap:7px}
+.wq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
+.wq .n{font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.wq .qq{font-size:14.5px;font-weight:700;direction:ltr;text-align:left;line-height:1.45}
+.wq .ln{display:flex;gap:8px;font-size:13.5px;padding:7px 9px;border-radius:10px;margin-top:6px;align-items:flex-start}
+.wq .ln.c{background:var(--green-soft);border:1px solid var(--green-line)}
+.wq .ln.w{background:var(--red-soft);border:1px solid var(--red-line)}
+.wq .ln .kk{font-weight:800;flex:0 0 auto}
+.wq .ln .tt{direction:ltr;text-align:left;flex:1}
+.wq .why{margin-top:9px;font-size:13px}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0;line-height:1.6}
+.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:22px 10px}
+.timerbar{height:3px;background:transparent;margin-top:12px;border-radius:99px;overflow:hidden}
+.timerbar i{display:block;height:100%;background:#c9d6f5;width:100%;transform-origin:right center}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="bar-bottom hidden" id="bottombar"></div>
+<script>
+const DATA = [{"id":"L1","num":1,"title":"Vital Signs","emoji":"🌡️","pages":"1–7","items":[{"t":"mcq","q":"The duration of measuring body temperature rectally is:","o":["3 min","5 min","1 min","Half min"],"a":"C","w":"Rectal: one minute only. Oral 3 minutes, and axillary about 3 minutes. It is the fastest route to core temperature."},{"t":"mcq","q":"When the pulse rate is below 60 b/m, it refers to:","o":["Tachycardia","Bradycardia","Tachypnea","Bradypnea"],"a":"B","w":"Below 60 = bradycardia. Above 100 = tachycardia. Both are about the pulse; breathing has its own numbers."},{"t":"mcq","q":"A difference between a peripheral pulse rate and apical pulse rate refers to:","o":["Pulse deficit","Bounding pulse","Pulse Pressure","Blood pressure"],"a":"A","w":"Pulse deficit = the apical count is higher than the beats that reach the limb. A sign of weak pumping, as in AF."},{"t":"mcq","q":"When a nurse measures a patient's body temperature and finds it is 43°C, it refers to:","o":["Pyrexia","Fever","Hyperthermia / Hyperpyrexia","Hypothermia"],"a":"C","w":"43 degrees is above the usual fever range, so it is hyperthermia / hyperpyrexia, an emergency. Hypothermia is below 35."},{"t":"mcq","q":"The normal respiratory rate of an adult ranges from:","o":["8 to 16/min","10 to 18/min","14 to 20/min","12 to 20/min"],"a":"D","w":"An adult breathes 12 to 20 times a minute. Below 12 is bradypnea, above 20 is tachypnea."},{"t":"mcq","q":"When measuring respiration, one respiration cycle consists of:","o":["One inhalation and two exhalations","One exhalation and two inhalations","One inhalation and one exhalation","One inhalation and one pause"],"a":"C","w":"A cycle = inspiration + expiration. It counts once, and the pause is not part of the cycle."},{"t":"mcq","q":"All of the following are signs of an elevated body temperature EXCEPT:","o":["Flushed skin","Thirst","Decreased pulse rate","Dryness of lips"],"a":"C","w":"A high temperature raises the pulse (about 10 beats per degree), it does not lower it. A pulse that drops with a high temperature is a warning sign."},{"t":"mcq","q":"Blood pressure refers to the force of blood pushing against:","o":["The heart","Artery wall","The brain","Capillaries"],"a":"B","w":"Blood pressure = the force of blood against the artery wall; the higher number is systolic, the lower is diastolic."},{"t":"mcq","q":"The heat regulation center in the body is:","o":["Hypothalamus","Adrenal cortex","Pituitary gland","Adrenal glands"],"a":"A","w":"The hypothalamus is the thermometer and the thermostat: it senses the heat and orders sweating or shivering."},{"t":"mcq","q":"Which of the following is NOT a component of vital signs?","o":["Temperature","Mental status","Respiration","Blood pressure"],"a":"B","w":"Vital signs: temperature, pulse, respiration, blood pressure, and pain as the fifth. Mental status is assessed but is not one of them."},{"t":"mcq","q":"Which of the following patients is contraindicated for taking an oral temperature?","o":["50-year-old with open heart surgery","22-year-old in deep coma","34-year-old with pneumonia","16-year-old with appendectomy"],"a":"B","w":"Coma: he cannot close his mouth or swallow, so the oral route is dangerous (choking plus a wrong reading). Use another route."},{"t":"mcq","q":"The first measure of vital signs that you obtain is called:","o":["Actual vital signs","Original vital signs","Baseline vital signs","Real vital signs"],"a":"C","w":"Baseline = the first measurement that every later one is compared with, to know whether he is improving or getting worse."},{"t":"mcq","q":"Clients with apnea experience:","o":["Regular respiratory rhythm","Decreased rate and depth","A temporary cessation of breathing","Increased rate and depth"],"a":"C","w":"Apnea = a temporary stop in breathing. A long pause is dangerous, and sleep apnea is the well-known example."},{"t":"mcq","q":"Factors such as pain, anxiety, fear, smoking, and exercise enhance the sympathetic nervous system and cause:","o":["Blood pressure to decrease","BP decrease and pulse increase","Blood pressure to increase","BP and pulse to decrease"],"a":"C","w":"The sympathetic system = fight or flight: it raises the pulse and the force of contraction and narrows the vessels, so the pressure goes up."},{"t":"mcq","q":"To assess body temperature for an alert patient with dehydration secondary to vomiting and diarrhea, the best route is:","o":["Axillary","Tympanic","Rectal","Oral"],"a":"B","w":"Oral is out (dehydration) and rectal is out (diarrhea). Tympanic is best and axillary is an acceptable alternative. The key says B (or A)."},{"t":"mcq","q":"The amount of blood ejected from the ventricle with each heartbeat is referred to as:","o":["Cardiac output","Circulating volume","Perfusion volume","Stroke volume"],"a":"D","w":"Stroke volume = the blood in one beat. Cardiac output = stroke volume x pulse (per minute)."},{"t":"mcq","q":"The amount of blood ejected from the left ventricle in one minute is referred to as:","o":["Perfusion volume","Cardiac output","Stroke volume","Circulating volume"],"a":"B","w":"Cardiac output = HR x SV, about 4 to 8 L/min in an adult."},{"t":"mcq","q":"Pulse pressure is the difference between:","o":["Heart rate and stroke volume","Radial and apical pulse","Systolic and diastolic pressures","Left and right arm pressure"],"a":"C","w":"Pulse pressure = systolic minus diastolic. Normal is about 30 to 50 mmHg."},{"t":"mcq","q":"An apical pulse is located at which of the following sites?","o":["Right midclavicular line, 5th ICS","Left midclavicular line, 5th ICS","Left midclavicular line, 4th ICS","Right midclavicular line, 4th ICS"],"a":"B","w":"The apex is on the left at the 5th intercostal space on the midclavicular line (the mitral area)."},{"t":"mcq","q":"An incorrectly narrow cuff size during BP measurement leads to:","o":["Falsely low readings","Accurate readings","Falsely high readings","No change in measurement"],"a":"C","w":"A narrow cuff presses harder than it should, so it takes a higher pressure to close the artery = a falsely high reading. A wide cuff does the opposite."},{"t":"mcq","q":"During BP measurement, crossed legs can lead to:","o":["No change","Lower systolic pressure","Reduce diastolic pressure","Increase systolic pressure by 2-8 mmHg"],"a":"D","w":"Crossed legs raise peripheral resistance, so the reading goes up by 2 to 8 mmHg. The patient must sit relaxed with the legs uncrossed."},{"t":"mcq","q":"Heat loss through air movement is called:","o":["Radiation","Conduction","Convection","Evaporation"],"a":"C","w":"Convection = moving air or a draught. Radiation = heat given off, conduction = direct contact, evaporation = sweat turning to vapour."},{"t":"mcq","q":"Heat loss through liquid conversion to vapor is:","o":["Radiation","Conduction","Vaporization / Evaporation","Convection"],"a":"C","w":"Sweat evaporates and carries heat with it = evaporation, the most important way the body loses heat."},{"t":"mcq","q":"The oral site for temperature is located:","o":["Under the tongue anteriorly","In the posterior sublingual pocket","In the buccal cavity","Near the soft palate"],"a":"B","w":"The posterior sublingual pocket has a vessel under the tongue and a good blood supply, so it gives the most accurate oral reading."},{"t":"mcq","q":"The nurse should assess respiration:","o":["Before checking pulse","After asking client to breathe deeply","Immediately after taking the pulse, without telling the client","While the patient is walking"],"a":"C","w":"The patient must not know that we are counting his breathing, or he will control it. Count while you are still holding the pulse."},{"t":"mcq","q":"Hypoventilation is characterized by:","o":["Rapid breathing","Deep breathing","Slow and shallow breathing","No breathing"],"a":"C","w":"Slow and shallow = CO2 builds up, giving respiratory acidosis. Fast breathing is hyperventilation when it is deep."},{"t":"mcq","q":"Which factor decreases respiratory rate?","o":["High temperature","Exercise and stress","Increased intracranial pressure","Emotional excitement"],"a":"C","w":"Raised pressure inside the skull presses on the respiratory centre, so breathing slows and becomes a dangerous sign (Cheyne-Stokes)."},{"t":"tf","q":"Normal body temperature is 99.6°F when measured rectally.","a":"T","w":"37.6 C = 99.6 F rectally, and oral is 37 C (98.6 F). Rectal is a little higher because it is core temperature."},{"t":"tf","q":"The nurse should always tell the patient that they are now ready to assess respirations.","a":"F","w":"The opposite: do not tell him, because a patient who knows controls his breathing and the reading comes out wrong."},{"t":"tf","q":"The radial pulse is taken for one full minute (especially if irregular).","a":"T","w":"If the pulse is irregular or weak, count a full minute; otherwise half a minute x 2 is enough."},{"t":"tf","q":"Axillary temperature measures 0.5 degree lower than oral temperature.","a":"T","w":"Axillary is 0.5 C below oral, and rectal is 0.5 C above oral."},{"t":"tf","q":"Core temperature is maintained when heat production equals heat loss.","a":"T","w":"The balance between heat production (food, metabolism, muscles) and heat loss (skin, breathing, excretion) is what holds the temperature."},{"t":"tf","q":"An apical pulse should be obtained using the diaphragm of the stethoscope.","a":"T","w":"The diaphragm is for high frequencies such as heartbeats. The bell is for low sounds such as murmurs."},{"t":"tf","q":"The pulse rate increases when the body temperature is elevated.","a":"T","w":"Each extra degree Celsius adds about 10 beats to the pulse, because metabolism rises."},{"t":"tf","q":"A blood pressure determined by palpation is less accurate than if determined by auscultation.","a":"T","w":"Palpation gives only the systolic and is not accurate; auscultation is the accepted method for both numbers."},{"t":"tf","q":"Elderly people tend to have a slightly higher body temperature than adults.","a":"F","w":"The opposite: older people run a little cooler (weaker heat regulation), so their fever can show late."},{"t":"tf","q":"Orthostatic hypotension is defined as the blood pressure falling when the client stands suddenly.","a":"T","w":"A fall of 20 or more systolic, or 10 or more diastolic, within 3 minutes of standing. It causes dizziness and falls."},{"t":"tf","q":"Pulse deficit of 10 or more typically signals a problem, such as atrial fibrillation.","a":"T","w":"A gap between the apex and the limb means some beats never reach the limb, which is classic in AF."},{"t":"tf","q":"Pain assessment is considered a 5th vital sign.","a":"T","w":"Temperature, pulse, respiration and pressure are the four, and pain is the fifth, scored from 0 to 10."}]},{"id":"L2","num":2,"title":"Medication Administration","emoji":"💊","pages":"8–11","items":[{"t":"mcq","q":"Which of the following is NOT an appropriate action if the patient refuses to take their medication?","o":["Notify the ordering physician","Document the refusal and education","Explain consequences","Force the patient to take it anyway"],"a":"D","w":"Forcing him is assault/battery. He has the right to refuse. Right action: find the reason, explain, tell the doctor and document."},{"t":"mcq","q":"Which method is used to minimize skin irritation by sealing medication in muscle tissue?","o":["Any right drug","Z-track method","Drugs combined with steroids","Prepared drug"],"a":"B","w":"Z-track: pull the skin to one side, inject, then let go, so the track closes and the drug cannot leak back into the subcutaneous tissue (especially iron)."},{"t":"mcq","q":"Which method of injection is used to administer Insulin?","o":["Intravenous","Subcutaneous","Intramuscular","Intradermal"],"a":"B","w":"Insulin is subcutaneous (90 or 45 degrees) in the abdomen, arm or thigh, and the site is rotated to prevent lipohypertrophy."},{"t":"mcq","q":"The presence of inflammation in the vein is defined as:","o":["Phlebitis","Infiltration","Thrombophlebitis","Hemorrhage"],"a":"A","w":"Phlebitis = redness, warmth and pain along the vein. Remove the cannula at once and apply compresses."},{"t":"mcq","q":"The method of placing a drug between the gum and cheek until dissolved is known as:","o":["Sublingual","Subcutaneous","Buccal","Topical"],"a":"C","w":"Buccal = between the gum and the cheek. Sublingual = under the tongue. Both absorb fast because the veins lead straight to the blood."},{"t":"mcq","q":"While preparing medications, the nurse notes an unusually large dose. What is the most appropriate action?","o":["Calling the prescribing physician","Asking another nurse to give it","Notifying nursing supervisor","Giving as ordered"],"a":"A","w":"Any dose that does not make sense is checked with the prescribing doctor before it is given. Giving it as written is a possibly fatal medication error."},{"t":"mcq","q":"Mandatory elements of a valid drug order include patient name, date/time, drug name, dosage, route, and:","o":["Legal abbreviation","Amount to measure","Signature of prescribing physician","Conversion factor"],"a":"C","w":"Without the doctor's signature the order is void. Abbreviations are banned anyway (like U and QD) because they get misread."},{"t":"mcq","q":"The easiest and most desirable way to administer medication is:","o":["Oral","Intramuscular","Subcutaneous","Intravenous"],"a":"A","w":"Oral is the easiest, cheapest and safest if the patient can swallow and there is no contraindication."},{"t":"mcq","q":"A physician ordered a medication to be given 't.i.d. a.c.'. This means:","o":["Every 3 hours, after meals","Three times a day, after meals","Three times a day, before meals","Every 3 hours, before meals"],"a":"C","w":"t.i.d = three times a day, and a.c = before meals (ante cibum). p.c means after meals."},{"t":"mcq","q":"A PRN order means the drug is to be:","o":["Given immediately once","Given at regular intervals","Given only after meals","Given as needed"],"a":"D","w":"PRN = pro re nata = when needed, like painkillers. The need, the maximum dose and the interval must all be specified."},{"t":"mcq","q":"A medication order of 'BID' stands for:","o":["Before meals","After meals","Three times a day","Twice a day"],"a":"D","w":"BID = twice a day (every 12 hours), TID three times, QID four times, QD once."},{"t":"mcq","q":"Which medication route is suitable for the most rapid action?","o":["Oral","Topical","Intravenous","Subcutaneous"],"a":"C","w":"Intravenous is the fastest route (no absorption, the drug is in the blood at once) and is used in emergencies."},{"t":"mcq","q":"To prevent medication errors, the nurse must:","o":["Accept all verbal orders","Skip double-checking labels","Administer unfamiliar drugs","Compare the label with the order three times"],"a":"D","w":"Compare the label with the order 3 times (before, during and after preparation), and at least 3 times with high-alert drugs."},{"t":"mcq","q":"The antagonistic effect of drugs is defined as:","o":["Both drugs have equal action","Both enhance the same action","Each drug reduces the effect of the other","Only one remains active"],"a":"C","w":"Antagonism = each drug weakens the other. Its opposite, synergism, means the two together are stronger than their sum."},{"t":"mcq","q":"Which medication must be shaken before administration?","o":["Syrup","Suspension","Emulsion","Elixir"],"a":"B","w":"In a suspension the drug particles settle at the bottom, so shake it hard before drawing up so the dose is even."},{"t":"mcq","q":"The movement of a drug in the body (absorption, distribution, metabolism, excretion) is called:","o":["Pharmacodynamics","Pharmacokinetics","Pharmacotherapeutics","Toxicology"],"a":"B","w":"Pharmacokinetics = what the body does to the drug (ADME). Pharmacodynamics = what the drug does to the body."},{"t":"tf","q":"The rights of medication administration prevent medication errors.","a":"T","w":"The rights: right patient, right drug, right dose, right route, right time and right documentation. They cut errors sharply."},{"t":"tf","q":"Intramuscular injection is introduced between the dermis and epidermis at an angle of 10°–15°.","a":"F","w":"That describes an intradermal injection at 10 to 15 degrees. Intramuscular goes 90 degrees into the muscle."},{"t":"tf","q":"Standing order is defined as medication given immediately and only once.","a":"F","w":"That is the definition of stat (at once, and once only). A standing order is written by the doctor as a fixed order for a situation, carried out under its conditions."},{"t":"tf","q":"Medication absorption is most rapid when given orally.","a":"F","w":"Intravenous is the fastest (there is no absorption at all). Oral is the slowest route because it goes through the gut and the liver first."},{"t":"tf","q":"An increase in body fat (in an obese person) causes slower drug distribution.","a":"T","w":"Fat-soluble drugs are stored in fat tissue, so distribution and reaching the target are slower."},{"t":"tf","q":"Nurses have the right and responsibility to stop administering a medication if they feel it affects client safety.","a":"T","w":"Patient safety first: stop, tell the doctor and document why. You must not carry out a dangerous order."},{"t":"tf","q":"Placing the pill under the tongue and allowing it to dissolve is called buccal medication.","a":"F","w":"Under the tongue = sublingual. Buccal is between the gum and the cheek."},{"t":"tf","q":"Therapeutic effect of medication is the best desired effect of medication.","a":"T","w":"Therapeutic effect = the effect the drug is meant to have. Its opposite is a side effect or a toxic effect."},{"t":"tf","q":"The nurse must respect a patient's right to refuse medication.","a":"T","w":"Refusing is the patient's right. We explain, inform, document, and never force."},{"t":"tf","q":"Synergistic effect is the greater effect of two combined drugs than when given separately.","a":"T","w":"Synergism = 1+1 is more than 2. That is dangerous with drugs that affect breathing or the heart, like sedatives."},{"t":"match","q":"Intradermal injection (ID)","o":[["A","Total body effect; absorbed into bloodstream and distributed to distant sites"],["C","Injection into muscles at a 90° angle"],["D","Injections for testing sensitivity to allergens (allergy test)"]],"a":"D","w":"ID goes at 10 to 15 degrees into the inner forearm, like the TB test (Mantoux) and allergy testing."},{"t":"match","q":"Systemic effect","o":[["A","Total body effect; absorbed into bloodstream and distributed to distant sites"],["C","Injection into muscles at a 90° angle"],["D","Injections for testing sensitivity to allergens (allergy test)"]],"a":"A","w":"Systemic = the drug enters the blood and reaches the whole body. The opposite is a local effect."},{"t":"match","q":"Intramuscular injection (IM)","o":[["A","Total body effect; absorbed into bloodstream and distributed to distant sites"],["C","Injection into muscles at a 90° angle"],["D","Injections for testing sensitivity to allergens (allergy test)"]],"a":"C","w":"IM goes at 90 degrees into the muscle (ventrogluteal or deltoid), and the site must be away from nerves and vessels."}]},{"id":"L3","num":3,"title":"Health and Wellness","emoji":"🌱","pages":"12–14","items":[{"t":"mcq","q":"Early diagnosis of disease and prompt treatment is defined as:","o":["Primary prevention","Secondary prevention","Tertiary prevention","Diagnosis stage"],"a":"B","w":"Secondary prevention = early detection and prompt treatment (screening tests). Primary = preventing the disease at all, tertiary = rehabilitation and preventing complications."},{"t":"mcq","q":"All of the following are criteria to determine illness (according to Bauman) EXCEPT:","o":["Presence of symptoms","Perception of how they feel","Ability to carry out daily activities","Spiritual functioning"],"a":"D","w":"Bauman's criteria: the presence of symptoms, the person's own sense of being ill, and the ability to carry out daily activities. Spiritual is not one of them."},{"t":"mcq","q":"A state of complete physical, mental, and social well-being and not merely the absence of disease is called:","o":["Health","Illness","Wellness","Disease"],"a":"A","w":"That is the WHO definition of health. Wellness is wider: practising daily healthy habits to reach the best state."},{"t":"mcq","q":"The act of practicing healthy habits on a daily basis to attain better physical and mental health outcomes is defined as:","o":["Health","Illness","Wellness","Disease"],"a":"C","w":"Wellness = daily behaviour and habits, not just a state. Health is the state, and wellness is what you do to reach it."},{"t":"mcq","q":"The 'scale' that shows how our health is always changing is called the:","o":["Sick-Healthy Scale","Wellness-Sickness Scale","Illness-Wellness Continuum","Illness-Healthfulness Continuum"],"a":"C","w":"The Illness-Wellness Continuum: a person moves along it in both directions. Movement toward wellness = awareness, education, growth."},{"t":"mcq","q":"The stages of illness experience include all of the following EXCEPT:","o":["Assumption of the sick role","Symptoms experience","Recovery and rehabilitation","Signs experience"],"a":"D","w":"The stages: symptom experience, then assumption of sick role, then dependent client role, then recovery/rehabilitation. There is no stage called signs experience."},{"t":"mcq","q":"Internal variables that influence health beliefs include all of the following EXCEPT:","o":["Age and developmental stage","Heredity/genetics","Physical environment","Sex"],"a":"C","w":"The physical environment is an external variable. Internal: age, heredity, gender, growth, experiences, personality."},{"t":"mcq","q":"Which dimension of wellness focuses on mental health and emotional stability?","o":["Physical","Social","Environmental","Emotional wellness"],"a":"D","w":"Emotional wellness = managing feelings, stress and stability. Social = relationships, physical = activity and nutrition."},{"t":"mcq","q":"What distinguishes disease from illness?","o":["Disease is temporary","Disease has symptoms","Disease needs intervention","Disease is a medical/pathological condition, while illness is a personal experience"],"a":"D","w":"Disease = a pathological change in structure or function (a medical diagnosis). Illness = the person's own feeling and experience of it."},{"t":"mcq","q":"How is acute illness generally characterized compared to chronic illness?","o":["Severe symptoms but short duration","Immediate intervention only","Lasts longer than chronic","Managed without intervention"],"a":"A","w":"Acute: starts suddenly, severe symptoms, and goes quickly. Chronic: long, and affects the lifestyle."},{"t":"mcq","q":"Disease is primarily defined as:","o":["Pathological change in structure or function","Environmental imbalance","Temporary condition","Lack of physical activity"],"a":"A","w":"Disease = a pathological change in structure or function, diagnosed by the doctor through objective signs."},{"t":"mcq","q":"During which stage does the individual depend on healthcare professionals to relieve symptoms?","o":["Dependent client role","Assuming sick role","Symptom experience","Recovery phase"],"a":"A","w":"The third stage (dependent client role): the patient hands himself to the medical team to relieve the symptoms and take the responsibility off him."},{"t":"tf","q":"Chronic illness results in a state of recovery comparable to the previous wellness level.","a":"F","w":"Acute illness is the one that returns to the previous level of wellness. Chronic leaves an effect and disability, and full recovery is not the rule."},{"t":"tf","q":"Acute illness is characterized by severe symptoms that appear abruptly, are intense, and subside quickly.","a":"T","w":"That is exactly the definition of acute: sudden onset, intensity, and short duration."},{"t":"tf","q":"Assumption of the sick role is the second stage of illness experience.","a":"T","w":"1) symptom experience 2) assumption of sick role 3) dependent client role 4) recovery/rehabilitation."},{"t":"tf","q":"Genetic factor is a variable affecting health status.","a":"T","w":"Heredity is one of the internal variables that set susceptibility to disease, like hypertension and diabetes."}]},{"id":"L4","num":4,"title":"Basic Human Needs","emoji":"🪜","pages":"15","items":[{"t":"mcq","q":"Maslow's hierarchy of needs includes all of the following EXCEPT:","o":["Physiological needs","Safety and self-esteem needs","Self-actualization needs","Get information needs"],"a":"D","w":"The pyramid: physiological, then safety, then love and belonging, then self-esteem, then self-actualization. Getting information is not one of its levels."},{"t":"mcq","q":"Which basic need is the most essential for survival?","o":["Self-actualization","Physiologic need","Love and belonging","Safety and security"],"a":"B","w":"Physiological is the base (food, air, water, sleep); if it is not met we do not reach the levels above."},{"t":"mcq","q":"In Maslow's hierarchy of needs, the human physiologic need of greatest priority is:","o":["Sleep","Oxygen","Nutrition","Elimination"],"a":"B","w":"Oxygen is first priority: a person lives minutes without it. Then fluids, then food, sleep and elimination."},{"t":"mcq","q":"According to Maslow's hierarchy of human needs, the highest level is:","o":["Physiologic needs","Safety and security","Esteem and self-respect","Self-actualization"],"a":"D","w":"Self-actualization is the top of the pyramid: developing abilities and reaching full potential."},{"t":"mcq","q":"A change in body image such as loss of a body part may affect which type of human needs?","o":["Love and belonging","Safety and security","Self-actualization","Self-esteem needs"],"a":"D","w":"Losing a body part hits the sense of worth and self-image = self-esteem. It also affects psychological safety and belonging, but the key is D."}]},{"id":"L5","num":5,"title":"Documentation","emoji":"📝","pages":"16","items":[{"t":"mcq","q":"Which one of the following is NOT included under the purposes of confidentiality documentation?","o":["Protect the health care team and the patient","Meet professional and legal standards","Provide rationale for care given","Respect the patient's rights"],"a":"C","w":"Purposes of confidentiality documentation: protecting the team and the patient, meeting professional and legal standards, and respecting the patient's rights. Giving the justification for care is a purpose of documentation in general, not of confidentiality."}]},{"id":"L6","num":6,"title":"Mobility, Immobility, Body Mechanics & ROM","emoji":"🦴","pages":"17–20","items":[{"t":"mcq","q":"Body alignment refers to:","o":["The position of joints, tendons, ligaments, and muscles","Center of gravity balance","Coordinated body use","Gravity line through narrow base"],"a":"A","w":"Alignment = the correct arrangement of joints, tendons, ligaments and muscles. Balance is something else, and body mechanics is the coordinated use of the body."},{"t":"mcq","q":"Dehydration which often accompanies immobility may lead to:","o":["Hypercoagulability of the blood","Increased heart rate","Bone demineralization","Stasis of secretions"],"a":"A","w":"Dehydration thickens the blood, causing hypercoagulability and clots (DVT). Immobility alone also causes the same thing (venous stasis)."},{"t":"mcq","q":"Exercises that a client is able to perform independently are called:","o":["Passive exercise","Active exercise","Isokinetic exercise","Active assisted exercise"],"a":"B","w":"Active = the patient does the movement with his own muscles. Passive = the nurse moves the patient. Active assisted = between the two."},{"t":"mcq","q":"One of the following is a relative contraindication for range of motion (ROM) exercises:","o":["Unstable fractures","Joint dislocation","Severe pain","Acute infection"],"a":"C","w":"Severe pain = relatively contraindicated (stop until it improves). An unstable fracture, a dislocation and acute infection are absolute contraindications."},{"t":"mcq","q":"What is the best practice when lifting heavy objects?","o":["Lift with one hand","Ask for assistance when the load is heavy","Use only back muscles","Twist at the waist"],"a":"B","w":"The rule: ask for help or use a device. Do not use your back muscles, and turn with the feet, not the waist."},{"t":"mcq","q":"Which of the following is NOT a recommended practice when carrying objects?","o":["Keep objects close to your body","Use a cart","Carry with both hands","Twist body while lifting"],"a":"D","w":"Twisting the body while lifting is the most dangerous movement for the vertebrae. Turn with the feet while keeping the spine straight."},{"t":"mcq","q":"What is the primary benefit of maintaining good body mechanics?","o":["Enhances weight lifted","Less coordination","Faster movements","Reduces fatigue and the risk of injury"],"a":"D","w":"The aim: reduce strain and injury (especially to the back) for the nurse and the patient, not to lift more weight."},{"t":"mcq","q":"When pivoting while lifting, what is the correct method?","o":["Keep hands free","Bend knees excessively","Twist at the waist","Pivot with your feet to avoid strain"],"a":"D","w":"Pivoting with the feet keeps the spine in a straight line and prevents muscle strain."},{"t":"mcq","q":"In the context of joint range of motion, what does it refer to?","o":["Minimum movement","Frequency of exercises","Maximum movement possible without causing pain","Strength of muscles"],"a":"C","w":"ROM = the furthest a joint can move in its natural direction without pain. If there is pain we stop."},{"t":"mcq","q":"What is the center of gravity primarily associated with in the human body?","o":["The feet","The head","The shoulders","The pelvis"],"a":"D","w":"The centre of gravity is in the pelvis (about the second sacral vertebra). That is why we bend the knees and bring the load close to the body."},{"t":"mcq","q":"Which of the following is a common effect of immobility?","o":["Bronchial airway constriction","Greater lung expansion","Increased appetite","Thrombus formation and embolism"],"a":"D","w":"Immobility gives venous stasis plus hypercoagulability, so a DVT can break off and become a pulmonary embolism. It also reduces lung expansion and appetite."},{"t":"mcq","q":"Thrombus formation from immobilization is caused by:","o":["Venous stasis","Hypercoagulability","External pressure on veins","All of the above"],"a":"D","w":"Virchow's triad: stasis, hypercoagulability, and injury or pressure on the vessel wall. All three are present in immobility."},{"t":"mcq","q":"Osteoporosis is defined as:","o":["Decreased stress over bones","Escape of calcium","Bones become fragile and porous","Loss of bone function"],"a":"C","w":"Osteoporosis = loss of bone density, so the bone becomes porous and brittle and breaks easily. In immobility the cause is less load on the bone, so calcium is drawn out."},{"t":"mcq","q":"Pressure sores (decubitus ulcers) occur because of:","o":["Muscle wasting","Multiple fractures","Pressure on bony prominence","Loss of fluids"],"a":"C","w":"Constant pressure on a bony prominence cuts the blood supply to the skin and causes necrosis. Prevention: turn every two hours and care for the skin."},{"t":"mcq","q":"Urinary tract infection from immobilization may be prevented by:","o":["Increased fluid intake","Diet that acidifies urine","Avoid bedpan","All of the above"],"a":"D","w":"Plenty of fluids, acidic urine and less use of the bedpan = less urine stasis and infection. All three are correct."},{"t":"tf","q":"The sacrum is an example of synostotic joints.","a":"T","w":"Synostosis is complete bony union (like the sacrum and coccyx), so there is no movement at all."},{"t":"tf","q":"Turning the joint downward is called pronation.","a":"T","w":"Pronation = turning the forearm so the palm faces down. Supination = palm up."},{"t":"tf","q":"Moving a body part away from the midline of the body is known as extension.","a":"F","w":"Moving away from the midline = abduction. Extension = straightening or increasing the joint angle. They are different directions."},{"t":"tf","q":"Immobilization for a paraplegic patient is referred to as a therapeutic reason.","a":"F","w":"In paraplegia the immobilisation is not therapeutic but a forced result (pathologic). Therapeutic immobilisation is like fixing a fracture so it heals."},{"t":"match","q":"Inversion","o":[["B","Turning the sole of the foot towards the midline"],["F","Turning the sole of the foot away from the midline"]],"a":"B","w":"Inversion = the sole of the foot inward. Eversion = outward. The lecture's answer page has B and F, and the difference is clear from the definitions themselves."},{"t":"match","q":"Eversion","o":[["B","Turning the sole of the foot towards the midline"],["F","Turning the sole of the foot away from the midline"]],"a":"F","w":"Eversion = the sole of the foot outward. It stretches the lateral ankle ligament, the commonest cause of a sprain."},{"t":"written","q":"List Causes of Immobility (at least 4 points) [Important ★]","ans":["Congenital problem","Neuromuscular deficits","Musculoskeletal deficits","Low back pain","Trauma like fracture or head injury","Uncontrolled depression"],"w":"Answer from the lecture key. If it comes in the exam write at least 4, and the easiest to remember: congenital, neuromuscular, musculoskeletal, low back pain, trauma, depression."}]},{"id":"L7","num":7,"title":"Fluids, Electrolytes & Acid-Base Balance","emoji":"💧","pages":"21–24","items":[{"t":"mcq","q":"Major cell protein buffer is:","o":["Plasma protein buffer","Hemoglobin buffer system","Phosphate buffer","Bicarbonate-carbonic acid buffer"],"a":"B","w":"Inside red blood cells haemoglobin is the main protein buffer (it takes H+ and gives back oxygen). Bicarbonate is the main ECF buffer."},{"t":"mcq","q":"When serum potassium is lower than 3.5 mEq/L, this indicates:","o":["Hyperkalemia","Hypokalemia","Hypernatremia","Hyponatremia"],"a":"B","w":"Normal potassium is 3.5 to 5.0. Lower = hypokalemia, higher = hyperkalemia. Both cause arrhythmias."},{"t":"mcq","q":"The condition exhibiting low pH (<7.35) and high PCO2 (>45) is:","o":["Respiratory acidosis","Respiratory alkalosis","Metabolic acidosis","Metabolic alkalosis"],"a":"A","w":"High PCO2 means the problem is respiratory (CO2 retention), which acidifies the blood. If the problem is metabolic, PCO2 is compensated or low."},{"t":"mcq","q":"A normal arterial blood pH value is:","o":["7.45-7.55","7.35-7.45","6.45-6.55","6.35-6.45"],"a":"B","w":"Blood pH is 7.35 to 7.45. Below 7.35 is acidosis, above 7.45 is alkalosis."},{"t":"mcq","q":"Osmosis is the movement of water through a semipermeable membrane from:","o":["Lower solute concentration to higher solute concentration","Higher solute to lower solute","Lower water to higher water","In response to fluid pressure"],"a":"A","w":"Water moves toward the higher concentration (toward the salt) to equalise. Hydrostatic pressure pushes fluid, not osmosis."},{"t":"mcq","q":"The exchange of Oxygen and Carbon Dioxide at the alveoli is an example of:","o":["Diffusion","Osmosis","Filtration","Transport"],"a":"A","w":"Diffusion = a gas moving from higher to lower concentration, the mechanism of gas exchange in the alveoli and capillaries."},{"t":"mcq","q":"The normal range of Sodium (Na+) is:","o":["120-125 mEq/L","125-130 mEq/L","135-145 mEq/L","155-165 mEq/L"],"a":"C","w":"Sodium is 135 to 145 mEq/L; it is the main cation of the ECF and controls fluid volume and osmolality."},{"t":"mcq","q":"Trousseau's sign is a marked indicator of:","o":["Hyponatremia","Hyperkalemia","Hypernatremia","Hypocalcemia"],"a":"D","w":"Low calcium increases muscle excitability: Trousseau (hand spasm when the cuff is inflated) and Chvostek (tapping the facial nerve)."},{"t":"mcq","q":"The major buffer in extracellular fluid (ECF) is:","o":["Potassium buffer","Calcium buffer","Phosphate buffer","Bicarbonate buffer"],"a":"D","w":"Bicarbonate/carbonic acid is the most important ECF buffer, controlled by the respiratory system (CO2) and the kidneys (HCO3)."},{"t":"mcq","q":"Metabolic alkalosis occurs when there is:","o":["Excess amount of bicarbonate","Decreased bicarbonate","Reduced bicarbonate","Diminished bicarbonate"],"a":"A","w":"Metabolic alkalosis = excess bicarbonate (from repeated vomiting, diuretics or antacids), so pH rises above 7.45."},{"t":"mcq","q":"Hyperventilation (excessive exhaling of CO2) always causes:","o":["Respiratory alkalosis","Respiratory acidosis","Metabolic alkalosis","Metabolic acidosis"],"a":"A","w":"CO2 is blown off excessively, so PCO2 falls and the blood becomes alkaline = respiratory alkalosis, as in anxiety, crying and pain."},{"t":"mcq","q":"One of the following is considered a major cation:","o":["Bicarbonate","Sodium","Chloride","Phosphate"],"a":"B","w":"Main cations: sodium (ECF) and potassium (ICF). Bicarbonate, chloride and phosphate are anions."},{"t":"mcq","q":"Which solution is used for patients suffering from dehydration or diabetic ketoacidosis?","o":["Hypertonic","Isotonic","Hypotonic","Hydratonic"],"a":"C","w":"A hypotonic solution (like 0.45% NS) enters the cell and replaces cellular dehydration; the lecture's key is C."},{"t":"mcq","q":"Which is an immeasurable (insensible) source of body fluid loss?","o":["Vomitus","Evaporation","Urination","Wound discharge"],"a":"B","w":"Insensible: evaporation from the skin and breathing, about 600 to 900 mL a day. Everything else is measurable."},{"t":"mcq","q":"Arrhythmia and irritability are common manifestations of:","o":["Hyperkalemia","Hypernatremia","Hypercalcemia","Hyperphosphatemia"],"a":"A","w":"High potassium stops the heart: irregular rhythm, then slowing, then arrest. That is why it is called the silent killer."},{"t":"mcq","q":"Which patient has the greatest risk for developing hypokalemia?","o":["Intestinal obstruction","Renal failure","Excessive use of diuretics","Decreased alcohol intake"],"a":"C","w":"Diuretics (especially loop and thiazide) excrete potassium in the urine, causing hypokalemia. Renal failure is the opposite (hyperkalemia)."},{"t":"mcq","q":"The process maintaining the difference in Na+ and K+ concentration in ECF and ICF is:","o":["Osmosis","Active Transport (Na-K pump)","Filtration","Diffusion"],"a":"B","w":"The Na-K pump needs ATP to push 3 sodium out and 2 potassium in against the concentration difference = active transport."},{"t":"mcq","q":"All of the following are causes of Fluid Volume Overload EXCEPT:","o":["Excess sodium intake","Excess fluid intake","Renal failure","Excess vomiting"],"a":"D","w":"Vomiting loses fluid, so it causes fluid volume deficit, not overload. Excess sodium, excess fluids and renal failure all retain fluid."},{"t":"tf","q":"One third of body fluid is located in the intracellular fluid (ICF).","a":"F","w":"The split: two thirds inside the cells (ICF) and one third outside (ECF). The question says the reverse."},{"t":"tf","q":"Body fluid works as a shock absorber and lubricant.","a":"T","w":"CSF and amniotic fluid absorb shocks, and synovial fluid prevents friction in joints."},{"t":"tf","q":"Younger people have a lower percentage of body fluid than older people.","a":"F","w":"The opposite: children and adolescents have a higher fluid percentage. Age lowers the water percentage and raises fat, so older people are more prone to dehydration."},{"t":"tf","q":"Interstitial fluid constitutes 80% of ECF.","a":"T","w":"ECF = interstitial fluid (about three quarters to 80%) + plasma (20%) + transcellular fluid."},{"t":"tf","q":"Chemical buffer system is the third line of defense against pH shift.","a":"F","w":"It is the first line of defence and acts in seconds. The second is the respiratory system (minutes), the third the kidneys (hours to days)."},{"t":"tf","q":"Respiratory system is the second line of defense of blood pH and acts within 1-15 minutes.","a":"T","w":"Breathing adjusts CO2 so it corrects pH within minutes, but it cannot fix everything alone."},{"t":"tf","q":"Airway obstruction is a risk factor for respiratory alkalosis.","a":"F","w":"Obstruction traps CO2, causing respiratory acidosis. Respiratory alkalosis comes from hyperventilation."},{"t":"tf","q":"Metabolic acidosis is characterized by a higher pH and lower bicarbonate concentration.","a":"F","w":"Acidosis = a lower pH (not higher) with a lower bicarbonate."},{"t":"tf","q":"Ringer's and normal saline 0.9% are common examples of isotonic solutions.","a":"T","w":"Isotonic solutions like 0.9% NS and Lactated Ringer's stay in the ECF and replace volume."},{"t":"tf","q":"Kidneys are the major regulatory organ of fluid balance.","a":"T","w":"The kidneys regulate volume and composition through ADH and aldosterone, and they are the third and strongest line of pH defence."},{"t":"tf","q":"Excessive sweating is one cause of electrolyte imbalances.","a":"T","w":"Sweat contains sodium, potassium and chloride, so heavy sweating loses them and causes their deficiency."},{"t":"tf","q":"Severe hemorrhage is the only cause of fluid volume deficit.","a":"F","w":"Many causes: vomiting, diarrhea, burns, high fever, diuretics, bleeding. The word only makes it false."},{"t":"written","q":"List Nursing Diagnoses of Fluid & Electrolyte Imbalances [Important ★]","ans":["Excess Fluid Volume related to excess fluid & sodium intake","Deficient Fluid Volume related to active fluid loss or failure of regulatory mechanisms","Imbalanced nutrition: less than body requirements","Imbalanced nutrition: more than body requirements","Diarrhea"],"w":"Five diagnoses from the lecture key. The first two matter most; the rest are written if the question asks for the full list."}]},{"id":"L8","num":8,"title":"Nursing Process","emoji":"🧭","pages":"25–27","items":[{"t":"mcq","q":"The systematic problem-solving approach towards providing individualized nursing care is:","o":["Nursing care plan","Nursing process","Nurse practice act","Nursing method"],"a":"B","w":"The nursing process is the organised framework of 5 steps that guides individualised patient care."},{"t":"mcq","q":"The end result of data analysis during the assessment process is:","o":["Actualization of plan","Determination of responses","Collection of data","Identification of actual or potential health problems"],"a":"D","w":"Collect data, analyse it, then identify actual or potential health problems. These are what later become a nursing diagnosis."},{"t":"mcq","q":"Data communicated by the client, family members, or significant others is called:","o":["Subjective data","Impartial data","Objective data","Neutral data"],"a":"A","w":"Subjective = what the patient says and feels (pain, nausea). Objective = what we observe and measure (temperature, pressure)."},{"t":"mcq","q":"Observable and measurable information is known as:","o":["Objective data","Subjective data","Visible data","Obscured data"],"a":"A","w":"Objective data = signs we see or measure with instruments, like 38.5 degrees or a pulse of 110."},{"t":"mcq","q":"The nursing process is characterized by all of the following EXCEPT:","o":["Dynamic","Inflexible","Planned","Cyclical"],"a":"B","w":"The nursing process is flexible, it changes with the patient's condition, not inflexible. It is dynamic, planned, cyclic and patient-centred."},{"t":"mcq","q":"A nursing history interview is considered an example of:","o":["Initial assessment","Focus assessment","Ongoing assessment","Continuous assessment"],"a":"A","w":"The nursing history is collected on admission = initial/comprehensive assessment. A focus assessment is for a specific urgent condition."},{"t":"mcq","q":"Name the stage where you determine if the patient has achieved the expected outcomes:","o":["Implementation","Evaluation","Assessment","Diagnosis"],"a":"B","w":"Evaluation = comparing the actual result with the goal. If the goal is not met we adjust the plan."},{"t":"mcq","q":"This step begins after the care plan is made, where the nurse performs interventions to achieve goals:","o":["Planning","Assessment","Diagnosis","Implementation"],"a":"D","w":"Implementation = carrying out the plan. Before it comes planning, which is writing the goals and interventions."},{"t":"mcq","q":"Which nursing diagnosis has the highest priority for a patient diagnosed with DVT?","o":["Impaired gas exchange","Fluid volume excess","Risk of injury from edema","Altered peripheral tissue perfusion related to venous congestion"],"a":"D","w":"The core problem in DVT is poor perfusion of the limb from the congestion. We must also watch for signs of pulmonary embolism (shortness of breath and chest pain) at once."},{"t":"mcq","q":"Name the association established to develop and refine nursing diagnostic terminology:","o":["North American Nursing Diagnosis Association International (NANDA-I)","ANA","Ethical Nursing Association","Humane Nursing Association"],"a":"A","w":"NANDA-I is the reference for nursing diagnosis terminology recognised worldwide."},{"t":"mcq","q":"What is the step of the nursing process where you use the PES format (Problem, Etiology, Signs/Symptoms)?","o":["Planning","Assessment","Implementation","Diagnosis"],"a":"D","w":"PES = Problem + Etiology (related to) + Signs/Symptoms (as evidenced by), the format for writing a nursing diagnosis."},{"t":"mcq","q":"A ......... assessment is performed to identify a life-threatening problem (e.g., choking, heart attack):","o":["Initial","Emergency","Focus","Critical"],"a":"B","w":"Emergency assessment happens in a life-threatening situation (ABCs) so we act at once. Initial is comprehensive, focus is for a specific condition."},{"t":"match","q":"Assessment","o":[["a","Problem identification"],["b","Carry out plan of care"],["c","Determine extent to which goals were achieved"],["d","Collecting and validating data"],["e","Write care plan to meet goals"]],"a":"d","w":"Assessment = collecting and verifying data (interview, examination, observation)."},{"t":"match","q":"Nursing diagnosis","o":[["a","Problem identification"],["b","Carry out plan of care"],["c","Determine extent to which goals were achieved"],["d","Collecting and validating data"],["e","Write care plan to meet goals"]],"a":"a","w":"Nursing diagnosis = identifying the problem in PES format."},{"t":"match","q":"Planning","o":[["a","Problem identification"],["b","Carry out plan of care"],["c","Determine extent to which goals were achieved"],["d","Collecting and validating data"],["e","Write care plan to meet goals"]],"a":"e","w":"Planning = writing the care plan with goals and interventions, with the patient's participation."},{"t":"match","q":"Implementation","o":[["a","Problem identification"],["b","Carry out plan of care"],["c","Determine extent to which goals were achieved"],["d","Collecting and validating data"],["e","Write care plan to meet goals"]],"a":"b","w":"Implementation = actually carrying out the plan of care."},{"t":"match","q":"Evaluation","o":[["a","Problem identification"],["b","Carry out plan of care"],["c","Determine extent to which goals were achieved"],["d","Collecting and validating data"],["e","Write care plan to meet goals"]],"a":"c","w":"Evaluation = judging how far the goals were met, and if not, adjusting the plan and starting the cycle again."},{"t":"written","q":"List the Steps of the Nursing Process [Important ★]","ans":["Assessment","Nursing Diagnosis","Planning","Implementation","Evaluation"],"w":"Five steps in order, an almost guaranteed question. Memorise them in order: ADPIE."},{"t":"written","q":"List Sources of Data (with brief definition)","ans":["Primary source: the patient","Secondary source: family members, health care team, records, labs","Tertiary source: textbooks and journals"],"w":"Three sources from the lecture key. The patient first, then family and records, and finally references."}]}];
+const KEY = "medsurg_vip_quiz_v1";
+const LETTERS = ["A","B","C","D","E","F","G"];
+
+let S = {a:{}, i:{}, best:{}, auto:true, last:null};
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw){ const p = JSON.parse(raw); if(p && typeof p === "object"){ S = Object.assign(S, p); } }
+}catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+const $ = (s)=>document.querySelector(s);
+const app = $("#app"), bottombar = $("#bottombar");
+
+function optsOf(it){
+  if(it.t === "tf") return [["T","True"],["F","False"]];
+  if(it.t === "match") return it.o.map(o=>[o[0],o[1]]);
+  return it.o.map((o,i)=>[LETTERS[i], o]);
+}
+function isCorrect(it, v){
+  if(v === undefined || v === null) return false;
+  return String(v).toLowerCase() === String(it.a).toLowerCase();
+}
+function scoredOf(p){ return p.items.map((it,idx)=>({it,idx})).filter(x=>x.it.t !== "written"); }
+function statsOf(p){
+  const sc = scoredOf(p); const ans = S.a[p.id] || {};
+  let done=0, ok=0;
+  sc.forEach(({it,idx})=>{ const v = ans[idx]; if(v!==undefined && v!==null){ done++; if(isCorrect(it,v)) ok++; } });
+  return {total:sc.length, done, ok};
+}
+function pct(n,d){ return d ? Math.round(n*100/d) : 0; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  let tot=0, done=0, ok=0;
+  DATA.forEach(p=>{ const s=statsOf(p); tot+=s.total; done+=s.done; ok+=s.ok; });
+  let h = "";
+  h += '<div class="top"><div class="ttl"><h1>Medical Surgical — VIP</h1>'
+     + '<div class="sub">Final exam questions — 8 lectures · the same questions as the PDF</div></div>'
+     + '<button class="iconbtn" id="autobtn" title="Auto advance">' + (S.auto?"⏩":"✋") + '</button></div>';
+  h += '<div class="hero"><h2>Study by questions, one after another</h2>'
+     + '<p>Tap a choice and you see the right answer and why, then it moves on by itself. Each part keeps its score, and you can go back to any question at any time.</p>'
+     + '<div class="stats"><span class="chip">' + 158 + ' questions</span>'
+     + '<span class="chip">' + 4 + ' essay questions</span>'
+     + '<span class="chip">Solved ' + done + ' of ' + tot + '</span>'
+     + (ok?'<span class="chip">Correct ' + ok + '</span>':'')
+     + '</div></div>';
+
+  if(S.last){
+    const lp = DATA.find(p=>p.id===S.last);
+    if(lp){
+      const s = statsOf(lp);
+      const label = s.done >= s.total ? "Review the part where you stopped" : "Continue where you stopped";
+      h += '<button class="btn primary wide" style="margin-bottom:13px" onclick="openPart(\'' + lp.id + '\')">▶ ' + label + ' — ' + esc(lp.title) + '</button>';
+    }
+  }
+
+  const accents = ["#e8f0ff","#eafaf1","#fff3e6","#f1ecff","#e9f6fb","#fdeff2","#eef7e6","#f0f0fb"];
+  DATA.forEach((p,pi)=>{
+    const s = statsOf(p);
+    const w = s.total ? pct(s.done, s.total) : 0;
+    const col = accents[pi % accents.length];
+    const scoreTxt = s.done ? ("Correct " + s.ok + "/" + s.total) : ("0/" + s.total);
+    const best = S.best[p.id];
+    h += '<button class="pcard" onclick="openPart(\'' + p.id + '\')">'
+       +   '<div class="row">'
+       +     '<div class="emo" style="background:' + col + '">' + p.emoji + '</div>'
+       +     '<div class="nm"><div class="en">' + esc(p.title) + '</div>'
+       +     '</div>'
+       +     '<div class="cnt">' + scoreTxt + (best!==undefined?' · best '+best+'%':'') + '</div>'
+       +   '</div>'
+       +   '<div class="bar"><i style="width:' + w + '%;background:' + (s.done && s.ok===s.done ? "#1f8a4c" : "#3b5bdb") + '"></i></div>'
+       +   '<div class="pmeta"><span>Part ' + p.num + ' · pages ' + p.pages + '</span><span>Solved ' + s.done + ' of ' + s.total + '</span></div>'
+       + '</button>';
+  });
+  h += '<p class="hint">Answers come from the PDF answer key itself. Where a choice has more than one acceptable answer, the explanation says so.</p>';
+  app.innerHTML = h;
+  bottombar.classList.add("hidden"); bottombar.innerHTML = "";
+  const ab = $("#autobtn");
+  if(ab) ab.onclick = ()=>{ S.auto = !S.auto; save(); renderHome(); };
+}
+
+/* ---------- PART ---------- */
+let cur = null; // {pid, qi, showPanel}
+let advanceTimer = null;
+
+function openPart(pid){
+  const p = DATA.find(x=>x.id===pid); if(!p) return;
+  S.last = pid;
+  let qi = S.i[pid];
+  if(qi === undefined || qi === null || qi < 0 || qi >= p.items.length) qi = 0;
+  cur = {pid, qi, showPanel:false};
+  S.i[pid] = qi;
+  save();
+  renderPart();
+}
+
+function partOf(){ return DATA.find(x=>x.id===cur.pid); }
+
+function renderPart(){
+  if(advanceTimer){ clearTimeout(advanceTimer); advanceTimer = null; }
+  const p = partOf();
+  const it = p.items[cur.qi];
+  const s = statsOf(p);
+  const ans = S.a[p.id] || {};
+  const v = ans[cur.qi];
+  const answered = (v !== undefined && v !== null) || it.t === "written";
+
+  let h = "";
+  h += '<div class="top">'
+     +   '<button class="iconbtn" onclick="renderHome()">← Parts</button>'
+     +   '<div class="ttl"><h1 style="font-size:15px">' + esc(p.title) + '</h1>'
+     +     '<div class="sub">Part ' + p.num + '</div></div>'
+     + '</div>';
+
+  h += '<div class="bar" style="margin:0 0 12px"><i style="width:' + (s.total?pct(s.done,s.total):0) + '%;background:#3b5bdb"></i></div>';
+  h += '<div class="pmeta" style="margin:-8px 2px 12px"><span>Question ' + (cur.qi+1) + ' of ' + p.items.length + '</span>'
+     + '<span>Correct ' + s.ok + ' · Wrong ' + (s.done - s.ok) + ' · Left ' + (s.total - s.done) + '</span></div>';
+
+  if(cur.showPanel){
+    h += '<div class="panel"><div class="ph"><span>Choose a question</span>'
+       + '<button class="btn ghost" onclick="togglePanel()">Close</button></div><div class="nums">';
+    p.items.forEach((item, i)=>{
+      const av = ans[i];
+      let cls = "num";
+      if(av !== undefined && av !== null) cls += isCorrect(item, av) ? " ok" : " no";
+      else if(item.t === "written") cls += " wr";
+      if(i === cur.qi) cls += " cur";
+      h += '<button class="' + cls + '" onclick="goto(' + i + ')">' + (i+1) + '</button>';
+    });
+    h += '</div><div class="legend"><span><i style="background:#e6f8ee;border:1px solid #9ad9b4"></i>Correct</span>'
+       + '<span><i style="background:#fdeaea;border:1px solid #f0b3b3"></i>Wrong</span>'
+       + '<span><i style="background:#f2eefc;border:1px solid #cfc2f2"></i>Essay</span></div></div>';
+  }
+
+  h += '<div class="qcard">';
+  h += '<div class="qhead"><span class="badge">Question ' + (cur.qi+1) + '</span>'
+     + '<span class="tag">' + (it.t==="tf" ? "True / False" : it.t==="match" ? "Matching" : it.t==="written" ? "Essay" : "Multiple choice") + '</span>'
+     + '<span style="flex:1"></span>'
+     + (answered ? '<button class="btn ghost" style="padding:6px 10px;font-size:12px" onclick="resetQuestion()">↺ Reset question</button>' : '')
+     + '</div>';
+  h += '<p class="qen">' + esc(it.q) + '</p>';
+
+  if(it.t === "written"){
+    h += '<div style="margin-top:12px"><button class="btn primary wide" id="revbtn">👁 Show the model answer</button></div>';
+    h += '<div id="ansbox"></div>';
+    if(v === "seen"){
+      h += '<div class="ansbox"><b>Answer from the lecture key</b><ol>'
+         + it.ans.map(function(a, i){
+             var parts = String(a).split(' — ');
+             if(parts.length > 1){
+               return '<li><span class="e">' + (i+1) + '. ' + esc(parts[0]) + '</span><span class="a2">' + esc(parts.slice(1).join(' — ')) + '</span></li>';
+             }
+             return '<li><span class="e">' + (i+1) + '. ' + esc(a) + '</span></li>';
+           }).join('')
+         + '</ol></div>';
+      if(it.w) h += '<div class="why"><b>Why, and when to choose it</b>' + esc(it.w) + '</div>';
+    }
+  } else {
+    const opts = optsOf(it);
+    h += '<div class="choices" id="choices">';
+    opts.forEach(([k,en])=>{
+      let cls = "choice";
+      if(answered){
+        cls += " locked";
+        if(String(k).toLowerCase() === String(it.a).toLowerCase()) cls += " correct";
+        else if(String(k).toLowerCase() === String(v).toLowerCase()) cls += " wrong";
+        else cls += " dim";
+      }
+      h += '<button class="' + cls + '" data-k="' + esc(k) + '" onclick="choose(\'' + esc(k) + '\')">'
+         +   '<span class="k">' + esc(k) + '</span>'
+         +   '<span class="tx"><span class="en">' + esc(en) + '</span>'
+         +     '</span>'
+         +   (answered && String(k).toLowerCase() === String(v).toLowerCase()
+                ? '<span class="mark">' + (isCorrect(it,v) ? "✓" : "✗") + '</span>' : '')
+         + '</button>';
+    });
+    h += '</div>';
+    if(answered){
+      const good = isCorrect(it, v);
+      h += '<div class="why" style="' + (good?'background:#eefaf3;border-color:#b6e3c9':'') + '">'
+         +   '<b>' + (good ? "Correct ✓ — " : "Wrong ✗ — ") + 'The correct answer: ' + esc(String(it.a).toUpperCase()) + '</b>'
+         +   esc(it.w) + '</div>';
+    }
+  }
+  h += '</div>';
+
+  if(answered && S.auto && it.t !== "written"){
+    h += '<div class="timerbar"><i id="tb"></i></div>';
+  }
+  h += '<p class="hint">' + (it.t==="written" ? "Tap show answer, then Next." : (answered ? "Moving on by itself… or tap Next." : "Pick an answer above.")) + '</p>';
+
+  app.innerHTML = h;
+  window.scrollTo({top:0, behavior:"instant"});
+
+  /* bottom bar */
+  const s2 = statsOf(p);
+  bottombar.classList.remove("hidden");
+  bottombar.innerHTML =
+      '<button class="btn" onclick="prevQ()" ' + (cur.qi===0?'disabled':'') + '>← Back</button>'
+    + '<button class="btn" onclick="togglePanel()">' + (cur.qi+1) + '/' + p.items.length + ' · Numbers</button>'
+    + (s2.done >= s2.total
+        ? '<button class="btn primary" onclick="renderEnd()">Score</button>'
+        : '<button class="btn primary" onclick="nextQ()">Next →</button>');
+
+  const rb = $("#revbtn");
+  if(rb) rb.onclick = ()=>{ S.a[p.id] = S.a[p.id] || {}; S.a[p.id][cur.qi] = "seen"; save(); renderPart(); };
+
+  if(answered && S.auto && it.t !== "written"){
+    const delay = isCorrect(it, v) ? 2400 : 6500;
+    const tb = $("#tb");
+    if(tb){
+      tb.style.transition = "transform " + delay + "ms linear";
+      requestAnimationFrame(()=>{ tb.style.transform = "scaleX(0)"; });
+    }
+    advanceTimer = setTimeout(()=>{ advanceTimer = null; nextQ(true); }, delay);
+  }
+}
+
+function choose(k){
+  const p = partOf(); const it = p.items[cur.qi];
+  if(it.t === "written") return;
+  S.a[p.id] = S.a[p.id] || {};
+  if(S.a[p.id][cur.qi] !== undefined && S.a[p.id][cur.qi] !== null) return;
+  S.a[p.id][cur.qi] = k;
+  const s = statsOf(p);
+  if(s.done >= s.total){
+    const b = S.best[p.id];
+    if(b === undefined || pct(s.ok, s.total) > b) S.best[p.id] = pct(s.ok, s.total);
+  }
+  save();
+  renderPart();
+}
+
+function nextQ(auto){
+  const p = partOf();
+  if(cur.qi < p.items.length - 1){
+    cur.qi++;
+    S.i[p.id] = cur.qi; save();
+    renderPart();
+  } else {
+    S.i[p.id] = 0; save();
+    renderEnd();
+  }
+}
+function prevQ(){
+  const p = partOf();
+  if(cur.qi > 0){ cur.qi--; S.i[p.id] = cur.qi; save(); renderPart(); }
+}
+function goto(i){
+  const p = partOf();
+  cur.qi = Math.max(0, Math.min(p.items.length-1, i));
+  S.i[p.id] = cur.qi; save(); renderPart();
+}
+function togglePanel(){ cur.showPanel = !cur.showPanel; renderPart(); }
+
+/* ---------- END ---------- */
+function renderEnd(){
+  if(advanceTimer){ clearTimeout(advanceTimer); advanceTimer = null; }
+  const p = partOf();
+  const s = statsOf(p);
+  const ans = S.a[p.id] || {};
+  const percent = pct(s.ok, s.total);
+  const b = S.best[p.id];
+  if(b === undefined || percent > b) S.best[p.id] = percent;
+  save();
+
+  let msg = "Finish the rest of the questions, there is still time.";
+  if(s.done >= s.total){
+    if(percent >= 90) msg = "Ready for the exam 💪";
+    else if(percent >= 75) msg = "Very good, review your mistakes and you are ready.";
+    else if(percent >= 50) msg = "Half way, review the mistakes again before you sleep.";
+    else msg = "Review this part from the start, too many mistakes.";
+  }
+
+  let h = "";
+  h += '<div class="top"><button class="iconbtn" onclick="renderHome()">← Parts</button>'
+     + '<div class="ttl"><h1 style="font-size:15px">' + esc(p.title) + '</h1>'
+     + '<div class="sub">Part ' + p.num + '</div></div></div>';
+  h += '<div class="endcard"><div class="score">' + s.ok + ' <small>/ ' + s.total + '</small></div>'
+     + '<div class="lbl"><span style="direction:ltr;unicode-bidi:isolate;display:inline-block">' + percent + '%</span> correct · solved ' + s.done + ' of ' + s.total
+     + (S.best[p.id]!==undefined ? ' · best score <span style="direction:ltr;unicode-bidi:isolate;display:inline-block">' + S.best[p.id] + '%</span>' : '') + '</div>'
+     + '<div class="lbl" style="margin-top:8px;font-weight:700;color:#2f49b8">' + msg + '</div></div>';
+
+  const wrong = [];
+  p.items.forEach((it,idx)=>{
+    if(it.t === "written") return;
+    const v = ans[idx];
+    if(v !== undefined && v !== null && !isCorrect(it,v)) wrong.push({it,idx,v});
+  });
+
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">';
+  if(wrong.length) h += '<button class="btn primary" onclick="retryWrong()">🔁 Retry only the wrong ones (' + wrong.length + ')</button>';
+  h += '<button class="btn" onclick="resetPart()">↺ Reset part</button>';
+  h += '<button class="btn" onclick="openPart(\'' + p.id + '\')">▶ Continue/review</button>';
+  h += '</div>';
+
+  if(wrong.length){
+    h += '<div class="wronghead">✗ Questions you got wrong (' + wrong.length + ')</div>';
+    wrong.forEach(({it,idx,v})=>{
+      const opts = optsOf(it);
+      h += '<div class="wq"><div class="n">Question ' + (idx+1) + '</div>'
+         + '<div class="qq">' + esc(it.q) + '</div>'
+      opts.forEach(([k,en])=>{
+        const isA = String(k).toLowerCase() === String(it.a).toLowerCase();
+        const isV = String(k).toLowerCase() === String(v).toLowerCase();
+        if(!isA && !isV) return;
+        h += '<div class="ln ' + (isA?'c':'w') + '"><span class="kk">' + (isA?'✓':'✗') + ' ' + esc(k) + '</span>'
+           + '<span class="tt">' + esc(en) + '</span></div>';
+      });
+      h += '<div class="why"><b>Why</b>' + esc(it.w) + '</div></div>';
+    });
+  } else if(s.done >= s.total){
+    h += '<div class="empty">No mistakes in this part 🎉</div>';
+  }
+  h += '<p class="hint">The score is saved on the phone. If you close the page and open it again you will find your work as it was.</p>';
+
+  app.innerHTML = h;
+  window.scrollTo({top:0, behavior:"instant"});
+  bottombar.classList.add("hidden"); bottombar.innerHTML = "";
+}
+
+function retryWrong(){
+  const p = partOf(); const ans = S.a[p.id] || {};
+  const wrongIdx = [];
+  p.items.forEach((it,idx)=>{
+    if(it.t === "written") return;
+    const v = ans[idx];
+    if(v !== undefined && v !== null && !isCorrect(it,v)) wrongIdx.push(idx);
+  });
+  if(!wrongIdx.length) return;
+  // clear only the wrong ones, then jump to the first
+  wrongIdx.forEach(i=>{ delete S.a[p.id][i]; });
+  save();
+  cur.qi = wrongIdx[0];
+  S.i[p.id] = cur.qi; save();
+  renderPart();
+}
+function resetPart(){
+  const p = partOf();
+  if(!confirm("Reset all the answers in this part?")) return;
+  delete S.a[p.id];
+  delete S.i[p.id];
+  delete S.best[p.id];
+  save();
+  cur.qi = 0;
+  renderHome();
+}
+function resetQuestion(){
+  const p = partOf();
+  if(S.a[p.id]) delete S.a[p.id][cur.qi];
+  save(); renderPart();
+}
+
+/* per-question reset is the button in the question header */
+
+renderHome();
+</script>
+</body>
+</html>

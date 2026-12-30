@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Fundamentals of Nursing - Question Bank</title>
+<style>
+:root{
+  --bg:#eef1f6; --card:#ffffff; --ink:#0f172a; --ink2:#334155; --muted:#64748b;
+  --line:#e2e8f0; --line2:#cbd5e1;
+  --accent:#2563eb; --accent-soft:#e6efff;
+  --ok:#15803d; --ok-bg:#e8f7ee; --ok-line:#86d3a4;
+  --no:#b91c1c; --no-bg:#fdeaea; --no-line:#f0a7a7;
+  --warn:#b45309; --warn-bg:#fdf3e3;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,23,42,.06), 0 6px 20px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.45;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; padding:0; cursor:pointer}
+input,select{font-family:inherit; font-size:16px; color:inherit}
+
+.app{max-width:560px; margin:0 auto; min-height:100vh; min-height:100dvh; position:relative}
+.screen{display:none; padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.screen.on{display:block}
+#scr-part.on{display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+#scr-part .qfoot{margin-top:auto}
+
+/* ---------- shared header ---------- */
+.bar{
+  position:sticky; top:0; z-index:30;
+  display:flex; align-items:center; gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background:rgba(238,241,246,.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar h1{font-size:15px; font-weight:650; margin:0; line-height:1.25; flex:1; min-width:0}
+.bar h1 .t{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bar .sub{font-size:11.5px; color:var(--muted); font-weight:500; display:block; margin-top:1px}
+.iconbtn{
+  width:36px; height:36px; border-radius:11px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center;
+  background:#fff; border:1px solid var(--line); font-size:17px; line-height:1;
+}
+.iconbtn:active{background:#f1f5f9}
+.chip{
+  flex:0 0 auto; display:flex; align-items:center; gap:5px;
+  height:36px; padding:0 12px; border-radius:11px;
+  background:#fff; border:1px solid var(--line);
+  font-size:13px; font-weight:600; color:var(--ink2);
+}
+.chip:active{background:#f1f5f9}
+
+/* ---------- home ---------- */
+.hero{padding:16px 16px 4px}
+.hero .eyebrow{font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent)}
+.hero h2{font-size:21px; line-height:1.2; margin:0 0 3px; letter-spacing:-.02em}
+.hero p{margin:0; color:var(--muted); font-size:13.5px}
+.overall{
+  margin:14px 16px 0; background:var(--card); border-radius:var(--radius);
+  padding:14px 15px; box-shadow:var(--shadow); border:1px solid #fff;
+}
+.overall .orow{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.overall b{font-size:22px; letter-spacing:-.02em}
+.overall span{font-size:12.5px; color:var(--muted)}
+.meter{height:8px; border-radius:99px; background:#e8edf5; margin-top:10px; overflow:hidden}
+.meter i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#2563eb,#4f8bf7); width:0}
+.meter.ok i{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.parts{padding:14px 16px 0; display:grid; gap:10px}
+.part{
+  background:var(--card); border-radius:var(--radius); padding:13px 14px;
+  box-shadow:var(--shadow); border:1px solid #fff; text-align:left; width:100%;
+  display:block;
+}
+.part:active{transform:scale(.995); background:#fbfcfe}
+.part .top{display:flex; align-items:flex-start; gap:10px}
+.part .idx{
+  flex:0 0 auto; width:30px; height:30px; border-radius:9px; background:var(--accent-soft);
+  color:var(--accent); font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;
+}
+.part .ttl{flex:1; min-width:0}
+.part .ttl b{display:block; font-size:15px; font-weight:640; line-height:1.3}
+.part .ttl small{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+.part .state{flex:0 0 auto; font-size:11.5px; font-weight:700; color:var(--muted); padding-top:3px}
+.part .state.done{color:var(--ok)}
+.part .meter{margin-top:10px}
+.part .foot{display:flex; gap:12px; margin-top:8px; font-size:11.5px; color:var(--muted)}
+.part .foot b{color:var(--ink2); font-weight:650}
+
+.footnote{padding:16px 18px 0; font-size:11.5px; color:#8a94a6; line-height:1.5; text-align:center}
+
+/* ---------- quiz ---------- */
+.qhead{padding:12px 16px 0}
+.qmeta{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+.qnum{font-size:12px; font-weight:700; color:var(--accent); background:var(--accent-soft);
+  padding:4px 9px; border-radius:8px}
+.qtype{font-size:11px; font-weight:650; color:var(--muted); border:1px solid var(--line2);
+  padding:3px 8px; border-radius:8px}
+.qmeta .spacer{flex:1}
+.qmeta .score{font-size:12px; font-weight:650; color:var(--muted)}
+.qtext{font-size:19px; line-height:1.42; font-weight:560; letter-spacing:-.01em; margin:0 0 16px}
+
+.opts{display:grid; gap:9px}
+.opt{
+  display:flex; align-items:flex-start; gap:11px; width:100%; text-align:left;
+  background:var(--card); border:1.5px solid var(--line); border-radius:13px;
+  padding:12px 13px; font-size:15px; line-height:1.4; color:var(--ink2);
+  transition:border-color .12s, background .12s, transform .06s;
+}
+.opt:active{transform:scale(.994)}
+.opt .k{
+  flex:0 0 auto; width:24px; height:24px; border-radius:50%; background:#eef2f7;
+  color:var(--ink2); font-weight:700; font-size:12.5px;
+  display:flex; align-items:center; justify-content:center; margin-top:1px;
+}
+.opt .t{flex:1; min-width:0}
+.opt .mark{flex:0 0 auto; font-weight:800; font-size:14px; margin-top:2px}
+.opt.picked{border-color:var(--accent); background:#f7faff}
+.opt.right{border-color:var(--ok-line); background:var(--ok-bg); color:#14532d}
+.opt.right .k{background:#cdeed9; color:#14532d}
+.opt.right .mark{color:var(--ok)}
+.opt.wrong{border-color:var(--no-line); background:var(--no-bg); color:#7f1d1d}
+.opt.wrong .k{background:#f8cfcf; color:#7f1d1d}
+.opt.wrong .mark{color:var(--no)}
+.opt.keyonly{border-color:var(--ok-line); background:var(--ok-bg); color:#14532d}
+.opt.keyonly .k{background:#cdeed9; color:#14532d}
+.opt.dim{opacity:.62}
+.opt[disabled]{cursor:default}
+
+.fb{
+  margin-top:12px; border-radius:13px; padding:11px 13px; font-size:14px; line-height:1.45;
+  border:1px solid transparent; display:flex; gap:9px; align-items:flex-start;
+}
+.fb.good{background:var(--ok-bg); border-color:var(--ok-line); color:#14532d}
+.fb.bad{background:var(--no-bg); border-color:var(--no-line); color:#7f1d1d}
+.fb .em{font-size:15px; line-height:1.3}
+.fb b{font-weight:700}
+
+.qfoot{
+  position:sticky; bottom:0; margin-top:18px;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, var(--bg) 72%, rgba(238,241,246,0));
+  display:flex; gap:9px; align-items:center;
+}
+.qfoot .nav{
+  flex:1; height:46px; border-radius:13px; background:#fff; border:1px solid var(--line);
+  font-size:14px; font-weight:650; color:var(--ink2); display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.qfoot .nav:active{background:#f1f5f9}
+.qfoot .nav[disabled]{opacity:.4}
+.qfoot .manage{
+  flex:0 0 auto; width:46px; height:46px; border-radius:13px; background:#fff;
+  border:1px solid var(--line); font-size:18px; display:flex; align-items:center; justify-content:center;
+}
+.qfoot .manage:active{background:#f1f5f9}
+
+/* ---------- result ---------- */
+.result{padding:26px 16px 0; text-align:center}
+.result .big{font-size:44px; font-weight:750; letter-spacing:-.03em; line-height:1}
+.result .lbl{color:var(--muted); font-size:13px; margin-top:6px}
+.result .bar2{display:flex; gap:8px; justify-content:center; margin-top:16px}
+.stat{background:var(--card); border-radius:12px; padding:9px 14px; box-shadow:var(--shadow); min-width:78px}
+.stat b{display:block; font-size:17px}
+.stat span{font-size:11px; color:var(--muted)}
+.wronglist{padding:18px 16px 0; text-align:left}
+.wronglist h3{font-size:13px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 10px}
+.wcard{background:var(--card); border-radius:13px; padding:12px 13px; box-shadow:var(--shadow); margin-bottom:9px; width:100%; text-align:left; display:block}
+.wcard .q{font-size:14px; line-height:1.4; margin-bottom:7px; color:var(--ink)}
+.wcard .a{font-size:12.5px; line-height:1.5}
+.wcard .a .yours{color:var(--no)}
+.wcard .a .right{color:var(--ok); font-weight:650}
+.bigbtns{padding:18px 16px 0; display:grid; gap:9px}
+.btn{
+  height:48px; border-radius:13px; font-size:15px; font-weight:650;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  background:#fff; border:1px solid var(--line); color:var(--ink2);
+}
+.btn:active{background:#f1f5f9}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:active{background:#1d4ed8}
+.btn.danger{color:var(--no); border-color:#f3c9c9; background:#fff8f8}
+
+/* ---------- panel ---------- */
+.panelbar{padding:12px 16px 0; display:grid; grid-template-columns:minmax(0,1fr); gap:9px}
+.searchwrap{position:relative}
+.searchwrap input{
+  width:100%; height:44px; border-radius:12px; border:1px solid var(--line);
+  background:#fff; padding:0 14px 0 38px; outline:none; font-size:15px;
+}
+.searchwrap input:focus{border-color:#9dbcf5; box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.searchwrap .mag{position:absolute; left:12px; top:0; height:44px; display:flex; align-items:center; font-size:15px; color:#94a3b8}
+.filters{display:flex; gap:7px; overflow-x:auto; min-width:0; padding-bottom:2px; scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{
+  flex:0 0 auto; height:32px; padding:0 11px; border-radius:99px; background:#fff;
+  border:1px solid var(--line); font-size:12.5px; font-weight:600; color:var(--ink2);
+  display:flex; align-items:center; gap:5px;
+}
+.fchip.on{background:var(--ink); border-color:var(--ink); color:#fff}
+.fchip .c{font-size:11px; opacity:.7}
+.plist{padding:12px 16px 0}
+.grp{margin-bottom:6px}
+.grp h4{
+  font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);
+  margin:14px 0 8px; font-weight:700;
+}
+.row{
+  width:100%; display:flex; gap:10px; align-items:flex-start; text-align:left;
+  background:var(--card); border:1px solid #fff; border-radius:12px;
+  padding:10px 12px; margin-bottom:7px; box-shadow:0 1px 2px rgba(15,23,42,.05);
+}
+.row:active{background:#f8fafc}
+.row .n{
+  flex:0 0 auto; min-width:26px; height:24px; padding:0 5px; border-radius:7px; background:#eef2f7;
+  font-size:11.5px; font-weight:700; color:var(--ink2); display:flex; align-items:center; justify-content:center;
+}
+.row .body{flex:1; min-width:0}
+.row .body .t{font-size:13.5px; line-height:1.35; color:var(--ink2);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.row .body .m{font-size:11px; color:var(--muted); margin-top:3px; display:flex; gap:8px; flex-wrap:wrap}
+.row .body .m .k{color:var(--accent); font-weight:650}
+.row .body .m .del{color:var(--no); font-weight:650}
+.row .body .m .chg{color:var(--warn); font-weight:650}
+.pill{flex:0 0 auto; width:22px; height:22px; border-radius:50%; font-size:12px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; margin-top:1px}
+.pill.ok{background:var(--ok-bg); color:var(--ok)}
+.pill.no{background:var(--no-bg); color:var(--no)}
+.pill.none{background:#f1f5f9; color:#94a3b8}
+.empty{padding:30px 16px; text-align:center; color:var(--muted); font-size:14px}
+.tools{padding:20px 16px 0}
+.tools h3{font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 9px}
+.tools .btn{height:44px; width:100%; font-size:14px; margin-bottom:8px; justify-content:flex-start; padding:0 14px}
+.setrow{
+  display:flex; align-items:center; gap:12px; background:var(--card); border-radius:12px;
+  padding:12px 14px; margin-bottom:8px; box-shadow:0 1px 2px rgba(15,23,42,.05);
+}
+.setrow .lab{flex:1; font-size:14px; color:var(--ink2)}
+.setrow .lab small{display:block; color:var(--muted); font-size:11.5px; margin-top:2px}
+.switch{width:46px; height:27px; border-radius:99px; background:#cbd5e1; position:relative; flex:0 0 auto; transition:background .15s}
+.switch i{position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:#fff; transition:left .15s; box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch.on{background:var(--accent)}
+.switch.on i{left:22px}
+
+/* ---------- sheet ---------- */
+.sheetwrap{position:fixed; inset:0; z-index:60; display:none}
+.sheetwrap.on{display:block}
+.sheetwrap .scrim{position:absolute; inset:0; background:rgba(15,23,42,.42)}
+.sheet{
+  position:absolute; left:0; right:0; bottom:0; max-height:88vh; max-height:88dvh;
+  background:#f7f9fc; border-radius:20px 20px 0 0; overflow-y:auto;
+  padding-bottom:calc(16px + env(safe-area-inset-bottom));
+  animation:up .18s ease-out;
+  max-width:560px; margin:0 auto;
+}
+@keyframes up{from{transform:translateY(16px); opacity:.6} to{transform:none; opacity:1}}
+.sheet .grab{width:38px; height:4px; border-radius:99px; background:#cbd5e1; margin:9px auto 0}
+.sheet .sh{padding:12px 16px 0; display:flex; align-items:flex-start; gap:10px}
+.sheet .sh .h{flex:1; min-width:0}
+.sheet .sh .h b{display:block; font-size:15px}
+.sheet .sh .h small{color:var(--muted); font-size:12px}
+.sheet .body{padding:12px 16px 0}
+.sheet .qt{font-size:15.5px; line-height:1.45; margin:0 0 12px}
+.sheet .keylist{display:grid; gap:7px; margin-bottom:14px}
+.keyopt{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+  background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:10px 11px;
+  font-size:14px; line-height:1.4; color:var(--ink2);
+}
+.keyopt .k{flex:0 0 auto; width:22px; height:22px; border-radius:50%; background:#eef2f7;
+  font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center}
+.keyopt .t{flex:1; min-width:0}
+.keyopt .tag{flex:0 0 auto; font-size:10.5px; font-weight:800; letter-spacing:.05em; color:#fff; background:var(--ok); padding:3px 7px; border-radius:6px}
+.keyopt.is-key{border-color:var(--ok-line); background:var(--ok-bg); color:#14532d}
+.keyopt.is-key .k{background:#cdeed9; color:#14532d}
+.keyopt:not(.is-key):active{background:#f1f5f9}
+.hint{font-size:12px; color:var(--muted); margin:0 0 12px; line-height:1.45}
+.deletenote{background:var(--warn-bg); border:1px solid #f2d9a8; color:#7c4a03; border-radius:11px; padding:10px 12px; font-size:12.5px; margin-bottom:12px}
+.sheetbtns{display:grid; gap:8px}
+.sheetbtns .btn{height:45px; font-size:14px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed; left:12px; right:12px; bottom:calc(14px + env(safe-area-inset-bottom));
+  max-width:520px; margin:0 auto; z-index:90;
+  background:#111827; color:#fff; border-radius:13px; padding:11px 13px;
+  display:none; align-items:center; gap:12px; box-shadow:0 8px 24px rgba(15,23,42,.3);
+  font-size:13.5px;
+}
+.toast.on{display:flex}
+.toast .msg{flex:1; min-width:0; line-height:1.35}
+.toast .undo{flex:0 0 auto; font-weight:750; color:#93c5fd; font-size:13.5px; padding:4px 6px}
+.toast .x{flex:0 0 auto; color:#9ca3af; font-size:16px; padding:2px 4px}
+
+/* small screens */
+@media (max-width:360px){
+  .qtext{font-size:17.5px}
+  .opt{font-size:14.5px; padding:11px 12px}
+  .hero h2{font-size:22px}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen on" id="scr-home">
+    <div class="bar">
+      <h1><span class="t">Fundamentals of Nursing</span><span class="sub">Question Bank &middot; 270 questions</span></h1>
+      <button class="chip" id="btn-panel">&#9881;&#65039; Manage</button>
+    </div>
+    <div id="home-body"></div>
+  </section>
+
+  <!-- ============ PART / QUIZ ============ -->
+  <section class="screen" id="scr-part">
+    <div class="bar">
+      <button class="iconbtn" id="part-back" aria-label="Back">&#8249;</button>
+      <h1><span class="t" id="part-title"></span><span class="sub" id="part-sub"></span></h1>
+    </div>
+    <div class="meter" style="height:4px;border-radius:0;background:#dbe3ee"><i id="part-meter" style="background:linear-gradient(90deg,#2563eb,#4f8bf7)"></i></div>
+    <div id="part-body" class="qhead"></div>
+    <div class="qfoot">
+      <button class="nav" id="btn-prev">&#8249; Prev</button>
+      <button class="nav" id="btn-next">Next &#8250;</button>
+      <button class="manage" id="btn-manage-q" aria-label="Question options">&#8943;</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="scr-result">
+    <div class="bar">
+      <button class="iconbtn" id="result-back" aria-label="Back">&#8249;</button>
+      <h1><span class="t">Part result</span><span class="sub">Score, then every wrong question</span></h1>
+    </div>
+    <div id="result-body"></div>
+  </section>
+
+  <!-- ============ CONTROL PANEL ============ -->
+  <section class="screen" id="scr-panel">
+    <div class="bar">
+      <button class="iconbtn" id="panel-back" aria-label="Back">&#8249;</button>
+      <h1><span class="t">Control panel</span><span class="sub" id="panel-summary"></span></h1>
+    </div>
+    <div class="panelbar">
+      <div class="searchwrap">
+        <span class="mag">&#9906;</span>
+        <input id="panel-search" type="search" placeholder="Search all 270 questions" autocomplete="off" autocorrect="off" spellcheck="false">
+      </div>
+      <div id="panel-list"></div>
+    </div>
+    <div class="tools">
+      <h3>Answering</h3>
+      <div class="setrow">
+        <div class="lab">Next question opens by itself<small>Straight after you answer. Turn off to stay on the question.</small></div>
+        <button class="switch" id="set-auto" role="switch" aria-label="Next question opens automatically"><i></i></button>
+      </div>
+      <h3 style="margin-top:18px">Nothing is permanent</h3>
+      <button class="btn" id="tool-undo">&#8634; Undo my last change</button>
+      <button class="btn" id="tool-restorekeys">Put every answer back to the PDF</button>
+      <button class="btn" id="tool-restoredeleted">Put back every removed question</button>
+      <button class="btn danger" id="tool-resetall">Reset the whole quiz</button>
+      <div class="footnote" style="padding:10px 2px 0;text-align:left">Answer-key changes, removals and answers are saved in this file on this device.</div>
+    </div>
+  </section>
+
+  <!-- ============ SHEET ============ -->
+  <div class="sheetwrap" id="sheet">
+    <div class="scrim" id="sheet-scrim"></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast">
+    <div class="msg" id="toast-msg"></div>
+    <button class="undo" id="toast-undo">Undo</button>
+    <button class="x" id="toast-x">&#10005;</button>
+  </div>
+
+</div>
+<script>
+var QUIZ = {"title":"Fundamentals of Nursing - Question Bank","chapters":[{"n":1,"title":"Medication Administration","questions":[{"id":"c1q1","n":1,"type":"mcq","text":"The study of the absorption, distribution, metabolism and excretion of drugs is called","options":[{"k":"A","text":"Pharmacokinetics"},{"k":"B","text":"Pharmacodynamics"},{"k":"C","text":"Pharmacotherapeutics"},{"k":"D","text":"Toxicology"}],"key":"A"},{"id":"c1q2","n":2,"type":"mcq","text":"Pharmacodynamics is concerned with","options":[{"k":"A","text":"Mechanisms of drug action on the living organism"},{"k":"B","text":"What the body does to the drug"},{"k":"C","text":"The naming and packaging of drugs"},{"k":"D","text":"Adverse effects of drugs only"}],"key":"A"},{"id":"c1q3","n":3,"type":"mcq","text":"The use of drugs in the prevention and treatment of disease is","options":[{"k":"A","text":"Pharmacodynamics"},{"k":"B","text":"Pharmacokinetics"},{"k":"C","text":"Pharmacotherapeutics"},{"k":"D","text":"Toxicology"}],"key":"C"},{"id":"c1q4","n":4,"type":"mcq","text":"Giving insulin to a diabetic patient is an example of which purpose?","options":[{"k":"A","text":"To diagnose a disease"},{"k":"B","text":"To prevent a disease"},{"k":"C","text":"To supply a deficient substance"},{"k":"D","text":"To relieve distress only"}],"key":"C"},{"id":"c1q5","n":5,"type":"mcq","text":"Barium given before an X-ray is used for","options":[{"k":"A","text":"Preventing disease"},{"k":"B","text":"Replacing a deficiency"},{"k":"C","text":"Diagnostic purposes"},{"k":"D","text":"Curing disease"}],"key":"C"},{"id":"c1q6","n":6,"type":"mcq","text":"Which drug form is absorbed most rapidly when taken by mouth?","options":[{"k":"A","text":"Enteric-coated tablet"},{"k":"B","text":"Liquid preparation"},{"k":"C","text":"Hard tablet"},{"k":"D","text":"Capsule of solid powder"}],"key":"B"},{"id":"c1q7","n":7,"type":"mcq","text":"Acidic drugs are well absorbed in the","options":[{"k":"A","text":"Mouth only"},{"k":"B","text":"Large intestine"},{"k":"C","text":"Stomach"},{"k":"D","text":"Rectum"}],"key":"C"},{"id":"c1q8","n":8,"type":"mcq","text":"A larger than normal dose given to a patient in acute distress is called a","options":[{"k":"A","text":"Maintenance dose"},{"k":"B","text":"Divided dose"},{"k":"C","text":"Toxic dose"},{"k":"D","text":"Loading dose"}],"key":"D"},{"id":"c1q9","n":9,"type":"mcq","text":"Which food nutrient can counteract the effect of warfarin?","options":[{"k":"A","text":"Vitamin K"},{"k":"B","text":"Calcium"},{"k":"C","text":"Vitamin C"},{"k":"D","text":"Vitamin D"}],"key":"A"},{"id":"c1q10","n":10,"type":"mcq","text":"The most commonly used, convenient and usually least expensive route is the","options":[{"k":"A","text":"Oral route"},{"k":"B","text":"Intravenous route"},{"k":"C","text":"Intramuscular route"},{"k":"D","text":"Rectal route"}],"key":"A"},{"id":"c1q11","n":11,"type":"mcq","text":"Which patient is NOT suitable for oral medication?","options":[{"k":"A","text":"A patient taking vitamins"},{"k":"B","text":"An alert elderly patient"},{"k":"C","text":"A patient with mild headache"},{"k":"D","text":"An unconscious patient"}],"key":"D"},{"id":"c1q12","n":12,"type":"mcq","text":"A sublingual drug is placed","options":[{"k":"A","text":"On the back of the throat"},{"k":"B","text":"Under the tongue"},{"k":"C","text":"Between the cheek and gum"},{"k":"D","text":"On the skin"}],"key":"B"},{"id":"c1q13","n":13,"type":"mcq","text":"Which is an advantage of the rectal route?","options":[{"k":"A","text":"It is preferred by most patients"},{"k":"B","text":"It partially bypasses first-pass metabolism"},{"k":"C","text":"It can be used for any drug"},{"k":"D","text":"Absorption is always predictable"}],"key":"B"},{"id":"c1q14","n":14,"type":"mcq","text":"Which is the most common parenteral route that provides a rapid effect?","options":[{"k":"A","text":"Intravenous"},{"k":"B","text":"Subcutaneous"},{"k":"C","text":"Intra-arterial"},{"k":"D","text":"Intradermal"}],"key":"A"},{"id":"c1q15","n":15,"type":"mcq","text":"Which muscle is an intramuscular injection site?","options":[{"k":"A","text":"Rectus abdominis"},{"k":"B","text":"Vastus lateralis"},{"k":"C","text":"Gastrocnemius"},{"k":"D","text":"Biceps brachii"}],"key":"B"},{"id":"c1q16","n":16,"type":"mcq","text":"Which condition is a contraindication for IM injection?","options":[{"k":"A","text":"Mild anxiety"},{"k":"B","text":"Controlled asthma"},{"k":"C","text":"Impaired coagulation"},{"k":"D","text":"Seasonal allergy"}],"key":"C"},{"id":"c1q17","n":17,"type":"mcq","text":"The intradermal injection is given at an angle of","options":[{"k":"A","text":"60 degrees"},{"k":"B","text":"90 degrees"},{"k":"C","text":"45 degrees"},{"k":"D","text":"10 to 15 degrees"}],"key":"D"},{"id":"c1q18","n":18,"type":"mcq","text":"When giving a subcutaneous injection in the abdomen, avoid","options":[{"k":"A","text":"The sides of the abdomen"},{"k":"B","text":"A 2-inch circle around the navel"},{"k":"C","text":"The whole lower abdomen"},{"k":"D","text":"A 6-inch circle around the navel"}],"key":"B"},{"id":"c1q19","n":19,"type":"mcq","text":"Injection into the spinal canal is called","options":[{"k":"A","text":"Intraosseous"},{"k":"B","text":"Intrathecal"},{"k":"C","text":"Intracardiac"},{"k":"D","text":"Intraperitoneal"}],"key":"B"},{"id":"c1q20","n":20,"type":"mcq","text":"Which route has the fastest onset of effect?","options":[{"k":"A","text":"Inhalation"},{"k":"B","text":"Intramuscular"},{"k":"C","text":"Sublingual"},{"k":"D","text":"Intravenous"}],"key":"D"},{"id":"c1q21","n":21,"type":"mcq","text":"A possible complication of repeated insulin injections is","options":[{"k":"A","text":"Sciatic nerve injury"},{"k":"B","text":"Thrush"},{"k":"C","text":"Nasal septum perforation"},{"k":"D","text":"Lipohypertrophy"}],"key":"D"},{"id":"c1q22","n":22,"type":"mcq","text":"Injection in the dorsogluteal site carries a risk of injury to the","options":[{"k":"A","text":"Sciatic nerve"},{"k":"B","text":"Axillary nerve"},{"k":"C","text":"Radial nerve"},{"k":"D","text":"Facial nerve"}],"key":"A"},{"id":"c1q23","n":23,"type":"mcq","text":"An order for a medication to be given immediately and only once is a","options":[{"k":"A","text":"PRN order"},{"k":"B","text":"Routine daily order"},{"k":"C","text":"Standing order"},{"k":"D","text":"Stat order"}],"key":"D"},{"id":"c1q24","n":24,"type":"mcq","text":"A PRN order means the medication is given","options":[{"k":"A","text":"When the client needs it"},{"k":"B","text":"Every day until cancelled"},{"k":"C","text":"Immediately and only once"},{"k":"D","text":"At bedtime before surgery only"}],"key":"A"},{"id":"c1q25","n":25,"type":"mcq","text":"If a medication error occurs, the nurse should first recognize it, stay calm and","options":[{"k":"A","text":"Wait to see if symptoms appear"},{"k":"B","text":"Hide it to avoid worrying the patient"},{"k":"C","text":"Report it immediately to the physician"},{"k":"D","text":"Record it only at the end of the shift"}],"key":"C"},{"id":"c1q26","n":26,"type":"tf","text":"The patient should be identified by the ID band, not only by asking the name or checking the bed number.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c1q27","n":27,"type":"tf","text":"It is acceptable to give a medication that was prepared by another person.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c1q28","n":28,"type":"tf","text":"Medication should be documented before it is administered to save time.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c1q29","n":29,"type":"tf","text":"Infiltration occurs when IV fluid enters the surrounding tissue instead of the vein.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c1q30","n":30,"type":"tf","text":"The patient has the right to refuse a medication.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"}]},{"n":2,"title":"Health and Wellness","questions":[{"id":"c2q1","n":1,"type":"mcq","text":"According to the WHO (1947), health is","options":[{"k":"A","text":"Freedom from pain only"},{"k":"B","text":"A state of complete physical, mental and social well-being"},{"k":"C","text":"The absence of disease only"},{"k":"D","text":"The ability to work every day"}],"key":"B"},{"id":"c2q2","n":2,"type":"mcq","text":"A pathological change in body structure or function is called","options":[{"k":"A","text":"Disease"},{"k":"B","text":"Wellness"},{"k":"C","text":"Risk factor"},{"k":"D","text":"Illness"}],"key":"A"},{"id":"c2q3","n":3,"type":"mcq","text":"Illness is best defined as","options":[{"k":"A","text":"A laboratory abnormality"},{"k":"B","text":"The person's response to disease"},{"k":"C","text":"A genetic defect"},{"k":"D","text":"A change in body structure"}],"key":"B"},{"id":"c2q4","n":4,"type":"mcq","text":"Which human dimension includes genetic inheritance, age, race and gender?","options":[{"k":"A","text":"Emotional"},{"k":"B","text":"Intellectual"},{"k":"C","text":"Physical"},{"k":"D","text":"Environmental"}],"key":"C"},{"id":"c2q5","n":5,"type":"mcq","text":"Housing, sanitation and air pollution belong to which dimension?","options":[{"k":"A","text":"Physical"},{"k":"B","text":"Emotional"},{"k":"C","text":"Environmental"},{"k":"D","text":"Intellectual"}],"key":"C"},{"id":"c2q6","n":6,"type":"mcq","text":"The ability to manage stress and express feelings appropriately is","options":[{"k":"A","text":"Spiritual wellness"},{"k":"B","text":"Social wellness"},{"k":"C","text":"Occupational wellness"},{"k":"D","text":"Emotional wellness"}],"key":"D"},{"id":"c2q7","n":7,"type":"mcq","text":"Achieving a balance between work and leisure time reflects the","options":[{"k":"A","text":"Physical dimension"},{"k":"B","text":"Occupational dimension"},{"k":"C","text":"Social dimension"},{"k":"D","text":"Intellectual dimension"}],"key":"B"},{"id":"c2q8","n":8,"type":"mcq","text":"The ability to interact successfully with people and the environment is the","options":[{"k":"A","text":"Emotional dimension"},{"k":"B","text":"Physical dimension"},{"k":"C","text":"Spiritual dimension"},{"k":"D","text":"Social dimension"}],"key":"D"},{"id":"c2q9","n":9,"type":"mcq","text":"The model that links a person's beliefs and attitudes to health behaviours is the","options":[{"k":"A","text":"Basic human needs model"},{"k":"B","text":"Health-illness continuum"},{"k":"C","text":"Health belief model"},{"k":"D","text":"Holistic model"}],"key":"C"},{"id":"c2q10","n":10,"type":"mcq","text":"On the health-illness continuum, health and illness are","options":[{"k":"A","text":"Fixed states that never change"},{"k":"B","text":"Opposite ends along which a person moves"},{"k":"C","text":"Unrelated to each other"},{"k":"D","text":"The same thing"}],"key":"B"},{"id":"c2q11","n":11,"type":"mcq","text":"Which is an INTERNAL variable influencing health beliefs and practices?","options":[{"k":"A","text":"Cultural background"},{"k":"B","text":"Accessibility to care"},{"k":"C","text":"Developmental stage"},{"k":"D","text":"Family practices"}],"key":"C"},{"id":"c2q12","n":12,"type":"mcq","text":"Which is an EXTERNAL variable influencing health beliefs and practices?","options":[{"k":"A","text":"Emotional factors"},{"k":"B","text":"Intellectual background"},{"k":"C","text":"Spiritual factors"},{"k":"D","text":"Socioeconomic influence"}],"key":"D"},{"id":"c2q13","n":13,"type":"mcq","text":"Smoking cessation, nutrition and exercise programmes are activities of","options":[{"k":"A","text":"The sick role"},{"k":"B","text":"Health promotion"},{"k":"C","text":"Tertiary prevention"},{"k":"D","text":"Rehabilitation only"}],"key":"B"},{"id":"c2q14","n":14,"type":"mcq","text":"Immunization is an example of","options":[{"k":"A","text":"Tertiary prevention"},{"k":"B","text":"Acute care"},{"k":"C","text":"Primary prevention"},{"k":"D","text":"Secondary prevention"}],"key":"C"},{"id":"c2q15","n":15,"type":"mcq","text":"Screening for early diagnosis belongs to","options":[{"k":"A","text":"Primary prevention"},{"k":"B","text":"Tertiary prevention"},{"k":"C","text":"Health maintenance after disability"},{"k":"D","text":"Secondary prevention"}],"key":"D"},{"id":"c2q16","n":16,"type":"mcq","text":"Helping a stroke patient reach an optimal level of functioning is","options":[{"k":"A","text":"Primary prevention"},{"k":"B","text":"Secondary prevention"},{"k":"C","text":"Health screening"},{"k":"D","text":"Tertiary prevention"}],"key":"D"},{"id":"c2q17","n":17,"type":"mcq","text":"Which is typical of acute illness?","options":[{"k":"A","text":"Rapid onset and relatively short duration"},{"k":"B","text":"Permanent change"},{"k":"C","text":"Lasting more than 3 months"},{"k":"D","text":"Slow onset with remissions"}],"key":"A"},{"id":"c2q18","n":18,"type":"mcq","text":"A chronic illness period with no symptoms is called","options":[{"k":"A","text":"Remission"},{"k":"B","text":"Convalescence"},{"k":"C","text":"Exacerbation"},{"k":"D","text":"Relapse phase"}],"key":"A"},{"id":"c2q19","n":19,"type":"mcq","text":"The acute phase of a chronic disease is called","options":[{"k":"A","text":"Remission"},{"k":"B","text":"Prevention"},{"k":"C","text":"Rehabilitation"},{"k":"D","text":"Exacerbation"}],"key":"D"},{"id":"c2q20","n":20,"type":"mcq","text":"The first stage of illness behaviour is","options":[{"k":"A","text":"Assumption of the sick role"},{"k":"B","text":"Dependent client role"},{"k":"C","text":"Medical care contact"},{"k":"D","text":"Symptom experience"}],"key":"D"},{"id":"c2q21","n":21,"type":"mcq","text":"In which stage does the client seek confirmation from family that he is ill and excused from duties?","options":[{"k":"A","text":"Symptom experience"},{"k":"B","text":"Recovery and rehabilitation"},{"k":"C","text":"Assumption of the sick role"},{"k":"D","text":"Dependent client role"}],"key":"C"},{"id":"c2q22","n":22,"type":"mcq","text":"The client seeks professional acknowledgement and explanation of the illness during","options":[{"k":"A","text":"Symptom experience"},{"k":"B","text":"Medical care contact"},{"k":"C","text":"Recovery"},{"k":"D","text":"Health promotion"}],"key":"B"},{"id":"c2q23","n":23,"type":"mcq","text":"In the dependent client role, the client","options":[{"k":"A","text":"Depends on health professionals to relieve symptoms"},{"k":"B","text":"Returns to all normal duties"},{"k":"C","text":"Refuses all care and sympathy"},{"k":"D","text":"Denies that any symptoms exist"}],"key":"A"},{"id":"c2q24","n":24,"type":"mcq","text":"Which is an impact of illness on the FAMILY?","options":[{"k":"A","text":"Task reassignments"},{"k":"B","text":"Change in body image of the client"},{"k":"C","text":"Loss of client autonomy"},{"k":"D","text":"Change in client self-concept"}],"key":"A"},{"id":"c2q25","n":25,"type":"mcq","text":"The study of the relationship between mind, nervous and immune aspects of the individual is","options":[{"k":"A","text":"Psycho-neuro-immunology"},{"k":"B","text":"Physiotherapy"},{"k":"C","text":"Epidemiology"},{"k":"D","text":"Pharmacodynamics"}],"key":"A"},{"id":"c2q26","n":26,"type":"tf","text":"Wellness is a dynamic process that is ever changing.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c2q27","n":27,"type":"tf","text":"An ill person cannot have any degree of wellness.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c2q28","n":28,"type":"tf","text":"In the holistic model, clients take some responsibility for maintaining their own health.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c2q29","n":29,"type":"tf","text":"A chronic illness usually lasts more than 3 months and needs long-term care.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c2q30","n":30,"type":"tf","text":"Primary prevention takes place after the disease has been diagnosed.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"}]},{"n":3,"title":"Basic Human Needs","questions":[{"id":"c3q1","n":1,"type":"mcq","text":"The hierarchy of basic human needs was described by","options":[{"k":"A","text":"Virginia Henderson"},{"k":"B","text":"Florence Nightingale"},{"k":"C","text":"Abraham Maslow"},{"k":"D","text":"Talcott Parsons"}],"key":"C"},{"id":"c3q2","n":2,"type":"mcq","text":"In needs theories, human needs are ranked according to","options":[{"k":"A","text":"The age of the person"},{"k":"B","text":"The cost of meeting them"},{"k":"C","text":"How essential they are for survival"},{"k":"D","text":"The person's education"}],"key":"C"},{"id":"c3q3","n":3,"type":"mcq","text":"How many levels are in Maslow's hierarchy?","options":[{"k":"A","text":"Four"},{"k":"B","text":"Seven"},{"k":"C","text":"Three"},{"k":"D","text":"Five"}],"key":"D"},{"id":"c3q4","n":4,"type":"mcq","text":"The first and lowest level of the hierarchy is","options":[{"k":"A","text":"Physiological needs"},{"k":"B","text":"Self-esteem"},{"k":"C","text":"Love and belonging"},{"k":"D","text":"Safety and security"}],"key":"A"},{"id":"c3q5","n":5,"type":"mcq","text":"The highest level of the hierarchy is","options":[{"k":"A","text":"Self-esteem"},{"k":"B","text":"Love and belonging"},{"k":"C","text":"Safety"},{"k":"D","text":"Self-actualization"}],"key":"D"},{"id":"c3q6","n":6,"type":"mcq","text":"The second level of Maslow's hierarchy is","options":[{"k":"A","text":"Self-esteem"},{"k":"B","text":"Physiological needs"},{"k":"C","text":"Love and belonging"},{"k":"D","text":"Safety and security"}],"key":"D"},{"id":"c3q7","n":7,"type":"mcq","text":"Which is a physiological need?","options":[{"k":"A","text":"Friendship"},{"k":"B","text":"Oxygen"},{"k":"C","text":"Creativity"},{"k":"D","text":"Recognition"}],"key":"B"},{"id":"c3q8","n":8,"type":"mcq","text":"Which of these is NOT a physiological need?","options":[{"k":"A","text":"Elimination"},{"k":"B","text":"Achievement at work"},{"k":"C","text":"Water"},{"k":"D","text":"Rest and sleep"}],"key":"B"},{"id":"c3q9","n":9,"type":"mcq","text":"Shelter and freedom from undue anxiety belong to","options":[{"k":"A","text":"Belonging needs"},{"k":"B","text":"Esteem needs"},{"k":"C","text":"Self-actualization"},{"k":"D","text":"Safety needs"}],"key":"D"},{"id":"c3q10","n":10,"type":"mcq","text":"Safety needs include","options":[{"k":"A","text":"Physical aspects only"},{"k":"B","text":"Financial aspects only"},{"k":"C","text":"Both physical and emotional aspects"},{"k":"D","text":"Emotional aspects only"}],"key":"C"},{"id":"c3q11","n":11,"type":"mcq","text":"Illness is often a threat to safety because it","options":[{"k":"A","text":"Removes all physiological needs"},{"k":"B","text":"Increases self-esteem"},{"k":"C","text":"Improves relationships"},{"k":"D","text":"Disrupts the stability of life"}],"key":"D"},{"id":"c3q12","n":12,"type":"mcq","text":"Love and belonging includes","options":[{"k":"A","text":"Giving affection only"},{"k":"B","text":"Receiving affection only"},{"k":"C","text":"Giving and receiving affection"},{"k":"D","text":"Having shelter"}],"key":"C"},{"id":"c3q13","n":13,"type":"mcq","text":"Participating in groups and organizations helps meet which need?","options":[{"k":"A","text":"Safety"},{"k":"B","text":"Elimination"},{"k":"C","text":"Love and belonging"},{"k":"D","text":"Physiological"}],"key":"C"},{"id":"c3q14","n":14,"type":"mcq","text":"Meeting love and belonging needs is extremely important for","options":[{"k":"A","text":"Kidney function"},{"k":"B","text":"Body temperature"},{"k":"C","text":"Mental health"},{"k":"D","text":"Blood volume"}],"key":"C"},{"id":"c3q15","n":15,"type":"mcq","text":"Success in work and recognition from others meet the need for","options":[{"k":"A","text":"Safety"},{"k":"B","text":"Self-esteem"},{"k":"C","text":"Rest"},{"k":"D","text":"Physiological survival"}],"key":"B"},{"id":"c3q16","n":16,"type":"mcq","text":"A confident, creative person who looks for challenges and sees beauty in the world has reached","options":[{"k":"A","text":"Self-actualization"},{"k":"B","text":"Physiological stability"},{"k":"C","text":"Safety and security"},{"k":"D","text":"Love and belonging"}],"key":"A"},{"id":"c3q17","n":17,"type":"mcq","text":"According to Maslow, lower-level needs","options":[{"k":"A","text":"Must be met before higher needs motivate the person"},{"k":"B","text":"Are less important than higher ones"},{"k":"C","text":"Can always be ignored"},{"k":"D","text":"Are met only after self-actualization"}],"key":"A"},{"id":"c3q18","n":18,"type":"mcq","text":"Which need should the nurse address FIRST?","options":[{"k":"A","text":"Desire to learn a new skill"},{"k":"B","text":"Difficulty breathing"},{"k":"C","text":"Low self-confidence"},{"k":"D","text":"Feeling lonely"}],"key":"B"},{"id":"c3q19","n":19,"type":"mcq","text":"A patient who is hungry and also wants recognition will usually be motivated first by","options":[{"k":"A","text":"Recognition"},{"k":"B","text":"Self-fulfilment"},{"k":"C","text":"Hunger"},{"k":"D","text":"Creativity"}],"key":"C"},{"id":"c3q20","n":20,"type":"mcq","text":"Many nursing programs use Maslow's hierarchy as a basis for","options":[{"k":"A","text":"Making medical diagnoses"},{"k":"B","text":"Planning client care"},{"k":"C","text":"Calculating drug doses"},{"k":"D","text":"Designing hospital buildings"}],"key":"B"},{"id":"c3q21","n":21,"type":"mcq","text":"Most people are less than satisfied at the higher levels because","options":[{"k":"A","text":"Much energy is spent meeting lower needs"},{"k":"B","text":"Lower needs are never met by anyone"},{"k":"C","text":"Higher needs do not exist"},{"k":"D","text":"Only children have higher needs"}],"key":"A"},{"id":"c3q22","n":22,"type":"mcq","text":"The first step in providing quality client care is to","options":[{"k":"A","text":"Give medications"},{"k":"B","text":"Write the discharge plan"},{"k":"C","text":"Call the family"},{"k":"D","text":"Be aware of yourself"}],"key":"D"},{"id":"c3q23","n":23,"type":"mcq","text":"After self-awareness, the next step for the nurse is to","options":[{"k":"A","text":"Take care of his or her own needs"},{"k":"B","text":"Ignore personal needs"},{"k":"C","text":"Focus only on technical skills"},{"k":"D","text":"Avoid talking to clients"}],"key":"A"},{"id":"c3q24","n":24,"type":"mcq","text":"A nurse's example of self-care helps clients to","options":[{"k":"A","text":"Have confidence in receiving quality care"},{"k":"B","text":"Stop needing nursing care"},{"k":"C","text":"Depend completely on the nurse"},{"k":"D","text":"Ignore their own needs"}],"key":"A"},{"id":"c3q25","n":25,"type":"mcq","text":"Which question helps the nurse build self-awareness?","options":[{"k":"A","text":"What is the drug half-life?"},{"k":"B","text":"What are my beliefs and attitudes?"},{"k":"C","text":"What is the ward bed number?"},{"k":"D","text":"Who is the ward manager?"}],"key":"B"},{"id":"c3q26","n":26,"type":"tf","text":"Self-care is a factor in the nurse's effectiveness as a caregiver.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c3q27","n":27,"type":"tf","text":"Levels above the physiological needs are related to quality of life.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c3q28","n":28,"type":"tf","text":"Self-esteem needs come before safety needs in Maslow's hierarchy.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c3q29","n":29,"type":"tf","text":"Physiological needs must be met to maintain life.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c3q30","n":30,"type":"tf","text":"When the lower two levels are met, every person easily meets the three higher levels.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"}]},{"n":4,"title":"Nursing Process","questions":[{"id":"c4q1","n":1,"type":"mcq","text":"The nursing process is best defined as","options":[{"k":"A","text":"A systematic, rational method of planning and providing care"},{"k":"B","text":"A method of medical diagnosis"},{"k":"C","text":"A list of medical orders"},{"k":"D","text":"A hospital billing system"}],"key":"A"},{"id":"c4q2","n":2,"type":"mcq","text":"The correct order of the nursing process is","options":[{"k":"A","text":"Assessment, Diagnosis, Planning, Implementation, Evaluation"},{"k":"B","text":"Assessment, Planning, Diagnosis, Evaluation, Implementation"},{"k":"C","text":"Planning, Assessment, Diagnosis, Implementation, Evaluation"},{"k":"D","text":"Diagnosis, Assessment, Planning, Evaluation, Implementation"}],"key":"A"},{"id":"c4q3","n":3,"type":"mcq","text":"The first step of the nursing process is","options":[{"k":"A","text":"Planning"},{"k":"B","text":"Diagnosis"},{"k":"C","text":"Evaluation"},{"k":"D","text":"Assessment"}],"key":"D"},{"id":"c4q4","n":4,"type":"mcq","text":"The final step of the nursing process is","options":[{"k":"A","text":"Planning"},{"k":"B","text":"Evaluation"},{"k":"C","text":"Assessment"},{"k":"D","text":"Implementation"}],"key":"B"},{"id":"c4q5","n":5,"type":"mcq","text":"The nursing process is based on standards established by the","options":[{"k":"A","text":"NANDA only"},{"k":"B","text":"Red Cross"},{"k":"C","text":"World Health Organization"},{"k":"D","text":"American Nurses Association (ANA)"}],"key":"D"},{"id":"c4q6","n":6,"type":"mcq","text":"\"Each phase interacts with and influences the others\" describes which characteristic?","options":[{"k":"A","text":"Dynamic and cyclical"},{"k":"B","text":"Interpersonal"},{"k":"C","text":"Universally applicable"},{"k":"D","text":"Patient-centered"}],"key":"A"},{"id":"c4q7","n":7,"type":"mcq","text":"Using the nursing process in all types of health care settings shows it is","options":[{"k":"A","text":"Interpersonal"},{"k":"B","text":"Universally applicable"},{"k":"C","text":"Subjective"},{"k":"D","text":"Collaborative"}],"key":"B"},{"id":"c4q8","n":8,"type":"mcq","text":"Which is an example of OBJECTIVE data?","options":[{"k":"A","text":"Nausea"},{"k":"B","text":"Blood pressure reading"},{"k":"C","text":"Numbness"},{"k":"D","text":"Pain"}],"key":"B"},{"id":"c4q9","n":9,"type":"mcq","text":"Which is an example of SUBJECTIVE data?","options":[{"k":"A","text":"Vomiting"},{"k":"B","text":"Edema"},{"k":"C","text":"Itching (pruritus)"},{"k":"D","text":"Body weight"}],"key":"C"},{"id":"c4q10","n":10,"type":"mcq","text":"Body language and facial expressions are","options":[{"k":"A","text":"Laboratory data"},{"k":"B","text":"Medical diagnoses"},{"k":"C","text":"Verbal data"},{"k":"D","text":"Nonverbal data"}],"key":"D"},{"id":"c4q11","n":11,"type":"mcq","text":"The primary source of data is the","options":[{"k":"A","text":"Family"},{"k":"B","text":"Client"},{"k":"C","text":"Nursing team"},{"k":"D","text":"Medical record"}],"key":"B"},{"id":"c4q12","n":12,"type":"mcq","text":"Which is a main method of data collection?","options":[{"k":"A","text":"Goal setting"},{"k":"B","text":"Drug calculation"},{"k":"C","text":"Health interview and physical examination"},{"k":"D","text":"Discharge planning"}],"key":"C"},{"id":"c4q13","n":13,"type":"mcq","text":"Which is a NURSING diagnosis?","options":[{"k":"A","text":"Myocardial infarction"},{"k":"B","text":"Pneumonia"},{"k":"C","text":"Diabetes mellitus"},{"k":"D","text":"Knowledge deficit"}],"key":"D"},{"id":"c4q14","n":14,"type":"mcq","text":"Which statement about medical diagnosis is correct?","options":[{"k":"A","text":"It identifies disease and the physician directs treatment"},{"k":"B","text":"It focuses on the human response to illness"},{"k":"C","text":"The nurse treats it independently"},{"k":"D","text":"It is written in PES format"}],"key":"A"},{"id":"c4q15","n":15,"type":"mcq","text":"In the PES format, the letter E stands for","options":[{"k":"A","text":"Evidence only"},{"k":"B","text":"Evaluation"},{"k":"C","text":"Etiology"},{"k":"D","text":"Examination"}],"key":"C"},{"id":"c4q16","n":16,"type":"mcq","text":"In \"Disturbed self-esteem related to altered body image as manifested by crying\", the etiology is","options":[{"k":"A","text":"Disturbed self-esteem"},{"k":"B","text":"The nursing care plan"},{"k":"C","text":"Altered body image"},{"k":"D","text":"Crying"}],"key":"C"},{"id":"c4q17","n":17,"type":"mcq","text":"In the same PES statement, \"crying\" represents the","options":[{"k":"A","text":"Goal"},{"k":"B","text":"Problem"},{"k":"C","text":"Etiology"},{"k":"D","text":"Sign or symptom"}],"key":"D"},{"id":"c4q18","n":18,"type":"mcq","text":"The organization first responsible for developing the taxonomy of nursing diagnoses is","options":[{"k":"A","text":"WHO"},{"k":"B","text":"NANDA International"},{"k":"C","text":"ANA"},{"k":"D","text":"UNICEF"}],"key":"B"},{"id":"c4q19","n":19,"type":"mcq","text":"Planning for the patient's needs after leaving hospital is","options":[{"k":"A","text":"Initial planning"},{"k":"B","text":"Discharge planning"},{"k":"C","text":"Emergency planning"},{"k":"D","text":"Ongoing planning"}],"key":"B"},{"id":"c4q20","n":20,"type":"mcq","text":"In SMART goals, the letter M stands for","options":[{"k":"A","text":"Medical"},{"k":"B","text":"Manual"},{"k":"C","text":"Mandatory"},{"k":"D","text":"Measurable"}],"key":"D"},{"id":"c4q21","n":21,"type":"mcq","text":"\"Ambulates independently 1 to 2 miles each day\" is a","options":[{"k":"A","text":"Long-term goal"},{"k":"B","text":"Intermediate goal"},{"k":"C","text":"Nursing diagnosis"},{"k":"D","text":"Immediate goal"}],"key":"A"},{"id":"c4q22","n":22,"type":"mcq","text":"An activity the nurse is licensed to start based on own knowledge and skills is","options":[{"k":"A","text":"Independent intervention"},{"k":"B","text":"Medical intervention"},{"k":"C","text":"Collaborative intervention"},{"k":"D","text":"Dependent intervention"}],"key":"A"},{"id":"c4q23","n":23,"type":"mcq","text":"Giving a drug according to a physician's order is","options":[{"k":"A","text":"Independent intervention"},{"k":"B","text":"Assessment"},{"k":"C","text":"Dependent intervention"},{"k":"D","text":"Collaborative planning"}],"key":"C"},{"id":"c4q24","n":24,"type":"mcq","text":"The FIRST step of evaluation is","options":[{"k":"A","text":"Analyzing outcomes"},{"k":"B","text":"Modifying the care plan"},{"k":"C","text":"Establishing evaluation criteria"},{"k":"D","text":"Writing a new diagnosis"}],"key":"C"},{"id":"c4q25","n":25,"type":"mcq","text":"A nursing care plan is","options":[{"k":"A","text":"A list of hospital rules"},{"k":"B","text":"A medical prescription"},{"k":"C","text":"A private note of the nurse"},{"k":"D","text":"A legal document containing information about patient care"}],"key":"D"},{"id":"c4q26","n":26,"type":"tf","text":"The nurse stops assessing the patient once implementation begins.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c4q27","n":27,"type":"tf","text":"Implementation means carrying out the plan of care through nursing interventions.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c4q28","n":28,"type":"tf","text":"Nursing diagnoses are different from medical diagnoses.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c4q29","n":29,"type":"tf","text":"Subjective data can be measured and verified by anyone.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c4q30","n":30,"type":"tf","text":"Short-term goals help clients who are frustrated by long-term goals.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"}]},{"n":5,"title":"Vital Signs","questions":[{"id":"c5q1","n":1,"type":"mcq","text":"Which set represents the four traditional vital signs?","options":[{"k":"A","text":"Temperature, weight, height, pulse"},{"k":"B","text":"Blood pressure, urine output, weight, height"},{"k":"C","text":"Pulse, blood sugar, weight, pain"},{"k":"D","text":"Temperature, pulse, respiration, blood pressure"}],"key":"D"},{"id":"c5q2","n":2,"type":"mcq","text":"The heat regulation centre is located in the","options":[{"k":"A","text":"Medulla of the kidney"},{"k":"B","text":"Hypothalamus"},{"k":"C","text":"Pituitary stalk"},{"k":"D","text":"Cerebellum"}],"key":"B"},{"id":"c5q3","n":3,"type":"mcq","text":"The normal range of body temperature is about","options":[{"k":"A","text":"35.0 to 36.0 °C"},{"k":"B","text":"34.5 to 35.5 °C"},{"k":"C","text":"37.8 to 38.8 °C"},{"k":"D","text":"36.4 to 37.4 °C"}],"key":"D"},{"id":"c5q4","n":4,"type":"mcq","text":"The temperature of the deep tissues of the body is the","options":[{"k":"A","text":"Axillary temperature"},{"k":"B","text":"Skin temperature"},{"k":"C","text":"Core temperature"},{"k":"D","text":"Surface temperature"}],"key":"C"},{"id":"c5q5","n":5,"type":"mcq","text":"The most accurate site in the lecture for temperature measurement among these is the","options":[{"k":"A","text":"Forehead skin tape"},{"k":"B","text":"Rectum"},{"k":"C","text":"Axilla"},{"k":"D","text":"Mouth"}],"key":"B"},{"id":"c5q6","n":6,"type":"mcq","text":"The safest and most non-invasive site is the","options":[{"k":"A","text":"Rectal"},{"k":"B","text":"Oral"},{"k":"C","text":"Esophageal"},{"k":"D","text":"Axillary"}],"key":"D"},{"id":"c5q7","n":7,"type":"mcq","text":"Oral temperature is contraindicated in","options":[{"k":"A","text":"Alert adults"},{"k":"B","text":"Patients with a headache"},{"k":"C","text":"Unconscious patients"},{"k":"D","text":"Patients with a leg fracture"}],"key":"C"},{"id":"c5q8","n":8,"type":"mcq","text":"A very high fever of 41 °C or above is called","options":[{"k":"A","text":"Hypothermia"},{"k":"B","text":"Heat balance"},{"k":"C","text":"Low-grade fever"},{"k":"D","text":"Hyperpyrexia"}],"key":"D"},{"id":"c5q9","n":9,"type":"mcq","text":"Which nursing intervention is appropriate for fever?","options":[{"k":"A","text":"Reduce physical activity"},{"k":"B","text":"Cover with extra blankets when the client feels hot"},{"k":"C","text":"Encourage vigorous exercise"},{"k":"D","text":"Restrict all fluids"}],"key":"A"},{"id":"c5q10","n":10,"type":"mcq","text":"The normal adult respiratory rate is","options":[{"k":"A","text":"40 to 60 breaths/min"},{"k":"B","text":"12 to 20 breaths/min"},{"k":"C","text":"6 to 10 breaths/min"},{"k":"D","text":"25 to 35 breaths/min"}],"key":"B"},{"id":"c5q11","n":11,"type":"mcq","text":"The movement of oxygen and carbon dioxide between alveoli and blood is","options":[{"k":"A","text":"Ventilation"},{"k":"B","text":"Expiration"},{"k":"C","text":"Perfusion"},{"k":"D","text":"Diffusion"}],"key":"D"},{"id":"c5q12","n":12,"type":"mcq","text":"The main muscle of breathing, a dome-shaped muscle, is the","options":[{"k":"A","text":"Rectus abdominis"},{"k":"B","text":"Biceps"},{"k":"C","text":"Diaphragm"},{"k":"D","text":"Trapezius"}],"key":"C"},{"id":"c5q13","n":13,"type":"mcq","text":"Which factor DECREASES the respiratory rate?","options":[{"k":"A","text":"Fever"},{"k":"B","text":"Pain"},{"k":"C","text":"Narcotic medications"},{"k":"D","text":"Exercise"}],"key":"C"},{"id":"c5q14","n":14,"type":"mcq","text":"Cessation of breathing is called","options":[{"k":"A","text":"Dyspnea"},{"k":"B","text":"Apnea"},{"k":"C","text":"Orthopnea"},{"k":"D","text":"Tachypnea"}],"key":"B"},{"id":"c5q15","n":15,"type":"mcq","text":"Difficulty breathing while lying down is","options":[{"k":"A","text":"Stertor"},{"k":"B","text":"Orthopnea"},{"k":"C","text":"Bradypnea"},{"k":"D","text":"Apnea"}],"key":"B"},{"id":"c5q16","n":16,"type":"mcq","text":"Rhythmic waxing and waning of breathing with periods of apnea is","options":[{"k":"A","text":"Hyperventilation"},{"k":"B","text":"Cheyne-Stokes breathing"},{"k":"C","text":"Stridor"},{"k":"D","text":"Wheeze"}],"key":"B"},{"id":"c5q17","n":17,"type":"mcq","text":"A shrill harsh sound during inspiration due to laryngeal obstruction is","options":[{"k":"A","text":"Wheeze"},{"k":"B","text":"Sigh"},{"k":"C","text":"Stridor"},{"k":"D","text":"Stertor"}],"key":"C"},{"id":"c5q18","n":18,"type":"mcq","text":"The normal adult pulse rate according to the lecture is","options":[{"k":"A","text":"60 to 90 beats/min"},{"k":"B","text":"40 to 50 beats/min"},{"k":"C","text":"20 to 40 beats/min"},{"k":"D","text":"110 to 130 beats/min"}],"key":"A"},{"id":"c5q19","n":19,"type":"mcq","text":"A pulse of 120 beats/min is called","options":[{"k":"A","text":"Bradycardia"},{"k":"B","text":"Dysrhythmia only"},{"k":"C","text":"Pulse deficit"},{"k":"D","text":"Tachycardia"}],"key":"D"},{"id":"c5q20","n":20,"type":"mcq","text":"Pulse deficit is calculated as","options":[{"k":"A","text":"Apical pulse minus radial pulse"},{"k":"B","text":"Radial pulse plus apical pulse"},{"k":"C","text":"Systolic minus diastolic"},{"k":"D","text":"Stroke volume times heart rate"}],"key":"A"},{"id":"c5q21","n":21,"type":"mcq","text":"Cardiac output equals","options":[{"k":"A","text":"Pulse pressure × heart rate"},{"k":"B","text":"Systolic − diastolic pressure"},{"k":"C","text":"Heart rate ÷ stroke volume"},{"k":"D","text":"Stroke volume × heart rate"}],"key":"D"},{"id":"c5q22","n":22,"type":"mcq","text":"For a blood pressure of 120/80 mmHg, the pulse pressure is","options":[{"k":"A","text":"80 mmHg"},{"k":"B","text":"100 mmHg"},{"k":"C","text":"40 mmHg"},{"k":"D","text":"200 mmHg"}],"key":"C"},{"id":"c5q23","n":23,"type":"mcq","text":"Orthostatic hypotension (vital signs lecture) is a drop on standing of at least","options":[{"k":"A","text":"20 mmHg systolic or diastolic pressure"},{"k":"B","text":"5 mmHg systolic pressure"},{"k":"C","text":"50 mmHg diastolic pressure"},{"k":"D","text":"2 mmHg mean pressure"}],"key":"A"},{"id":"c5q24","n":24,"type":"mcq","text":"Before measuring blood pressure, the patient should rest for","options":[{"k":"A","text":"5 minutes"},{"k":"B","text":"2 hours"},{"k":"C","text":"30 seconds"},{"k":"D","text":"1 hour"}],"key":"A"},{"id":"c5q25","n":25,"type":"mcq","text":"When measuring blood pressure, the first clear tapping Korotkoff sound indicates","options":[{"k":"A","text":"Systolic pressure"},{"k":"B","text":"Diastolic pressure"},{"k":"C","text":"Pulse deficit"},{"k":"D","text":"Mean pressure"}],"key":"A"},{"id":"c5q26","n":26,"type":"tf","text":"Blood pressure may be taken on the arm on the side of a mastectomy.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c5q27","n":27,"type":"tf","text":"The arm should be supported at heart level during blood pressure measurement.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c5q28","n":28,"type":"tf","text":"Hemorrhage and dehydration can decrease blood pressure.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c5q29","n":29,"type":"tf","text":"Vital signs should be assessed on admission to obtain baseline data.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c5q30","n":30,"type":"tf","text":"The apical pulse is a peripheral pulse located at the wrist.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"}]},{"n":6,"title":"Mobility and Immobility","questions":[{"id":"c6q1","n":1,"type":"mcq","text":"A joint that has not been moved sufficiently can begin to stiffen within","options":[{"k":"A","text":"24 hours"},{"k":"B","text":"2 weeks"},{"k":"C","text":"1 hour"},{"k":"D","text":"1 month"}],"key":"A"},{"id":"c6q2","n":2,"type":"mcq","text":"Purposeful coordinated movement requires the integrated function of the","options":[{"k":"A","text":"Digestive and urinary systems"},{"k":"B","text":"Musculoskeletal and nervous systems"},{"k":"C","text":"Respiratory and urinary systems"},{"k":"D","text":"Endocrine and immune systems"}],"key":"B"},{"id":"c6q3","n":3,"type":"mcq","text":"How many bones are in the human body?","options":[{"k":"A","text":"180"},{"k":"B","text":"250"},{"k":"C","text":"312"},{"k":"D","text":"206"}],"key":"D"},{"id":"c6q4","n":4,"type":"mcq","text":"The humerus and femur are examples of","options":[{"k":"A","text":"Irregular bones"},{"k":"B","text":"Long bones"},{"k":"C","text":"Flat bones"},{"k":"D","text":"Short bones"}],"key":"B"},{"id":"c6q5","n":5,"type":"mcq","text":"Short bones are located in the","options":[{"k":"A","text":"Spine and jaw"},{"k":"B","text":"Wrist and ankle"},{"k":"C","text":"Skull and ribs"},{"k":"D","text":"Arm and thigh"}],"key":"B"},{"id":"c6q6","n":6,"type":"mcq","text":"Bones of the spinal column and jaw are","options":[{"k":"A","text":"Short bones"},{"k":"B","text":"Irregular bones"},{"k":"C","text":"Long bones"},{"k":"D","text":"Flat bones"}],"key":"B"},{"id":"c6q7","n":7,"type":"mcq","text":"Bone rigidity results mainly from","options":[{"k":"A","text":"Fat stored in the marrow"},{"k":"B","text":"Synovial fluid"},{"k":"C","text":"Inorganic salts such as calcium and phosphate"},{"k":"D","text":"Elastic cartilage only"}],"key":"C"},{"id":"c6q8","n":8,"type":"mcq","text":"The sacral vertebrae are an example of which joint?","options":[{"k":"A","text":"Fibrous"},{"k":"B","text":"Synostotic"},{"k":"C","text":"Cartilaginous"},{"k":"D","text":"Synovial"}],"key":"B"},{"id":"c6q9","n":9,"type":"mcq","text":"The freely movable joint is the","options":[{"k":"A","text":"Synostotic joint"},{"k":"B","text":"Fibrous joint"},{"k":"C","text":"Cartilaginous joint"},{"k":"D","text":"Synovial joint"}],"key":"D"},{"id":"c6q10","n":10,"type":"mcq","text":"The joint between the distal tibia and fibula is","options":[{"k":"A","text":"Fibrous"},{"k":"B","text":"Synovial"},{"k":"C","text":"Cartilaginous"},{"k":"D","text":"Synostotic"}],"key":"A"},{"id":"c6q11","n":11,"type":"mcq","text":"Structures that connect muscle to bone are","options":[{"k":"A","text":"Bursae"},{"k":"B","text":"Tendons"},{"k":"C","text":"Ligaments"},{"k":"D","text":"Cartilages"}],"key":"B"},{"id":"c6q12","n":12,"type":"mcq","text":"Structures that bind joints and connect bones and cartilage are","options":[{"k":"A","text":"Muscles"},{"k":"B","text":"Discs"},{"k":"C","text":"Tendons"},{"k":"D","text":"Ligaments"}],"key":"D"},{"id":"c6q13","n":13,"type":"mcq","text":"Cartilage is a connective tissue that is","options":[{"k":"A","text":"Non-vascular"},{"k":"B","text":"Contractile"},{"k":"C","text":"Highly vascular"},{"k":"D","text":"Made of muscle fibres"}],"key":"A"},{"id":"c6q14","n":14,"type":"mcq","text":"Which is NOT a type of muscle?","options":[{"k":"A","text":"Skeletal"},{"k":"B","text":"Cardiac"},{"k":"C","text":"Smooth"},{"k":"D","text":"Synovial"}],"key":"D"},{"id":"c6q15","n":15,"type":"mcq","text":"Muscle contraction with shortening of the muscle is","options":[{"k":"A","text":"Isotonic"},{"k":"B","text":"Spastic only"},{"k":"C","text":"Isometric"},{"k":"D","text":"Passive"}],"key":"A"},{"id":"c6q16","n":16,"type":"mcq","text":"Increased muscle tension without shortening is","options":[{"k":"A","text":"Isometric"},{"k":"B","text":"Eversion"},{"k":"C","text":"Flaccid"},{"k":"D","text":"Isotonic"}],"key":"A"},{"id":"c6q17","n":17,"type":"mcq","text":"The attachment of a muscle to the more stationary bone is the","options":[{"k":"A","text":"Insertion"},{"k":"B","text":"Belly"},{"k":"C","text":"Origin"},{"k":"D","text":"Fulcrum"}],"key":"C"},{"id":"c6q18","n":18,"type":"mcq","text":"Which is a function of skeletal muscles?","options":[{"k":"A","text":"Blood cell production"},{"k":"B","text":"Storage of mineral salts"},{"k":"C","text":"Urine formation"},{"k":"D","text":"Heat production"}],"key":"D"},{"id":"c6q19","n":19,"type":"mcq","text":"Body balance is greatest when the centre of gravity is","options":[{"k":"A","text":"Outside the base of support"},{"k":"B","text":"Away from the line of gravity"},{"k":"C","text":"Over a wide base of support and low"},{"k":"D","text":"High over a narrow base"}],"key":"C"},{"id":"c6q20","n":20,"type":"mcq","text":"When standing, the centre of gravity is located","options":[{"k":"A","text":"At the knees"},{"k":"B","text":"In the middle of the chest"},{"k":"C","text":"In the centre of the pelvis"},{"k":"D","text":"At the base of the skull"}],"key":"C"},{"id":"c6q21","n":21,"type":"mcq","text":"When lifting or moving patients, the nurse should use","options":[{"k":"A","text":"Back muscles with knees straight"},{"k":"B","text":"One hand only"},{"k":"C","text":"Small weak muscles"},{"k":"D","text":"Major muscle groups"}],"key":"D"},{"id":"c6q22","n":22,"type":"mcq","text":"In the immobility lecture, orthostatic hypotension is a drop on standing of at least","options":[{"k":"A","text":"60 mmHg"},{"k":"B","text":"15 mmHg"},{"k":"C","text":"2 mmHg"},{"k":"D","text":"5 mmHg"}],"key":"B"},{"id":"c6q23","n":23,"type":"mcq","text":"Compared with sitting, the heart of a person lying down works about","options":[{"k":"A","text":"The same"},{"k":"B","text":"30% less"},{"k":"C","text":"30% harder"},{"k":"D","text":"Twice as slowly"}],"key":"C"},{"id":"c6q24","n":24,"type":"mcq","text":"Bone resorption and less dense bone due to immobility is","options":[{"k":"A","text":"Osteoporosis"},{"k":"B","text":"Decubitus ulcer"},{"k":"C","text":"Contracture"},{"k":"D","text":"Atelectasis"}],"key":"A"},{"id":"c6q25","n":25,"type":"mcq","text":"Which effect of immobility on metabolism is expected?","options":[{"k":"A","text":"Increased bone mineralization"},{"k":"B","text":"Muscle hypertrophy"},{"k":"C","text":"Reduced metabolic rate"},{"k":"D","text":"Increased protein building"}],"key":"C"},{"id":"c6q26","n":26,"type":"tf","text":"Immobility decreases the risk of thrombus formation.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c6q27","n":27,"type":"tf","text":"The skeletal system takes part in blood cell production.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c6q28","n":28,"type":"tf","text":"Muscles and bones cannot produce purposeful movement without a functioning nervous system.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c6q29","n":29,"type":"tf","text":"Atrophy is wasting of muscle tissue caused by disuse.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c6q30","n":30,"type":"tf","text":"Tendons are elastic structures that connect bone to bone.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"}]},{"n":7,"title":"Fluids, Electrolytes and Acid-Base Balance","questions":[{"id":"c7q1","n":1,"type":"mcq","text":"Body fluid makes up approximately what percentage of a typical adult's weight?","options":[{"k":"A","text":"90%"},{"k":"B","text":"40%"},{"k":"C","text":"20%"},{"k":"D","text":"60%"}],"key":"D"},{"id":"c7q2","n":2,"type":"mcq","text":"Which person usually has the highest percentage of body fluid?","options":[{"k":"A","text":"A young man"},{"k":"B","text":"An elderly man"},{"k":"C","text":"An elderly woman"},{"k":"D","text":"An older obese woman"}],"key":"A"},{"id":"c7q3","n":3,"type":"mcq","text":"The fluid inside the cells is called","options":[{"k":"A","text":"Intravascular fluid"},{"k":"B","text":"Extracellular fluid"},{"k":"C","text":"Intracellular fluid"},{"k":"D","text":"Interstitial fluid"}],"key":"C"},{"id":"c7q4","n":4,"type":"mcq","text":"Intracellular fluid is about what fraction of total body fluid?","options":[{"k":"A","text":"One-third"},{"k":"B","text":"Two-thirds"},{"k":"C","text":"One-half"},{"k":"D","text":"One-tenth"}],"key":"B"},{"id":"c7q5","n":5,"type":"mcq","text":"Interstitial fluid represents about what part of the ECF?","options":[{"k":"A","text":"80%"},{"k":"B","text":"50%"},{"k":"C","text":"5%"},{"k":"D","text":"20%"}],"key":"A"},{"id":"c7q6","n":6,"type":"mcq","text":"Positively charged ions are called","options":[{"k":"A","text":"Buffers"},{"k":"B","text":"Cations"},{"k":"C","text":"Anions"},{"k":"D","text":"Solvents"}],"key":"B"},{"id":"c7q7","n":7,"type":"mcq","text":"Which is an anion?","options":[{"k":"A","text":"Sodium"},{"k":"B","text":"Magnesium"},{"k":"C","text":"Potassium"},{"k":"D","text":"Chloride"}],"key":"D"},{"id":"c7q8","n":8,"type":"mcq","text":"Which is an insensible fluid loss?","options":[{"k":"A","text":"Urine"},{"k":"B","text":"Wound drainage"},{"k":"C","text":"Vomiting"},{"k":"D","text":"Evaporation through the skin"}],"key":"D"},{"id":"c7q9","n":9,"type":"mcq","text":"Movement of water across a semipermeable membrane is","options":[{"k":"A","text":"Active transport"},{"k":"B","text":"Filtration by pressure"},{"k":"C","text":"Osmosis"},{"k":"D","text":"Diffusion of solutes"}],"key":"C"},{"id":"c7q10","n":10,"type":"mcq","text":"Movement of water and solutes together due to fluid pressure is","options":[{"k":"A","text":"Osmosis"},{"k":"B","text":"Phagocytosis"},{"k":"C","text":"Filtration"},{"k":"D","text":"Diffusion"}],"key":"C"},{"id":"c7q11","n":11,"type":"mcq","text":"The sodium-potassium pump moves","options":[{"k":"A","text":"Potassium out and sodium into the cell"},{"k":"B","text":"Water only into the cell"},{"k":"C","text":"Both ions out of the cell"},{"k":"D","text":"Sodium out of the cell and potassium into it"}],"key":"D"},{"id":"c7q12","n":12,"type":"mcq","text":"Which solution is hypertonic?","options":[{"k":"A","text":"3% sodium chloride"},{"k":"B","text":"Ringer's solution"},{"k":"C","text":"Normal saline 0.9%"},{"k":"D","text":"0.45% saline"}],"key":"A"},{"id":"c7q13","n":13,"type":"mcq","text":"Which solution is hypotonic?","options":[{"k":"A","text":"Ringer's solution"},{"k":"B","text":"0.9% saline"},{"k":"C","text":"0.45% saline"},{"k":"D","text":"3% saline"}],"key":"C"},{"id":"c7q14","n":14,"type":"mcq","text":"The thirst centre is located in the","options":[{"k":"A","text":"Adrenal cortex"},{"k":"B","text":"Lungs"},{"k":"C","text":"Kidney tubules"},{"k":"D","text":"Hypothalamus"}],"key":"D"},{"id":"c7q15","n":15,"type":"mcq","text":"Antidiuretic hormone (ADH) is released from the","options":[{"k":"A","text":"Adrenal cortex"},{"k":"B","text":"Thyroid gland"},{"k":"C","text":"Pancreas"},{"k":"D","text":"Posterior pituitary gland"}],"key":"D"},{"id":"c7q16","n":16,"type":"mcq","text":"Aldosterone causes the kidneys to","options":[{"k":"A","text":"Stop filtering blood"},{"k":"B","text":"Reabsorb sodium and excrete potassium"},{"k":"C","text":"Lose water only"},{"k":"D","text":"Excrete sodium and retain potassium"}],"key":"B"},{"id":"c7q17","n":17,"type":"mcq","text":"Rapid weight gain is most associated with","options":[{"k":"A","text":"Fluid volume deficit"},{"k":"B","text":"Respiratory alkalosis"},{"k":"C","text":"Fluid volume excess"},{"k":"D","text":"Hypocalcemia"}],"key":"C"},{"id":"c7q18","n":18,"type":"mcq","text":"A positive Chvostek or Trousseau sign usually indicates","options":[{"k":"A","text":"Hypercalcemia"},{"k":"B","text":"Hypernatremia"},{"k":"C","text":"Hypocalcemia"},{"k":"D","text":"Hyperkalemia"}],"key":"C"},{"id":"c7q19","n":19,"type":"mcq","text":"The normal arterial blood pH range is","options":[{"k":"A","text":"7.35 to 7.45"},{"k":"B","text":"7.50 to 7.70"},{"k":"C","text":"6.80 to 7.00"},{"k":"D","text":"7.00 to 7.20"}],"key":"A"},{"id":"c7q20","n":20,"type":"mcq","text":"The main buffer in the extracellular fluid is the","options":[{"k":"A","text":"Urea buffer"},{"k":"B","text":"Bicarbonate buffer"},{"k":"C","text":"Phosphate buffer"},{"k":"D","text":"Fat buffer"}],"key":"B"},{"id":"c7q21","n":21,"type":"mcq","text":"The normal ratio of bicarbonate to carbonic acid is","options":[{"k":"A","text":"1:20"},{"k":"B","text":"20:1"},{"k":"C","text":"2:1"},{"k":"D","text":"10:10"}],"key":"B"},{"id":"c7q22","n":22,"type":"mcq","text":"The second line of defence against pH change is the","options":[{"k":"A","text":"Respiratory system"},{"k":"B","text":"Digestive system"},{"k":"C","text":"Renal system"},{"k":"D","text":"Chemical buffers"}],"key":"A"},{"id":"c7q23","n":23,"type":"mcq","text":"Respiratory acidosis is characterized by","options":[{"k":"A","text":"pH below 7.35 and PaCO2 above 45 mmHg"},{"k":"B","text":"pH above 7.45 and PaCO2 below 35 mmHg"},{"k":"C","text":"pH above 7.45 and high bicarbonate"},{"k":"D","text":"Normal pH and low PaCO2"}],"key":"A"},{"id":"c7q24","n":24,"type":"mcq","text":"Hyperventilation from anxiety most likely causes","options":[{"k":"A","text":"Respiratory acidosis"},{"k":"B","text":"Respiratory alkalosis"},{"k":"C","text":"Metabolic alkalosis"},{"k":"D","text":"Metabolic acidosis"}],"key":"B"},{"id":"c7q25","n":25,"type":"mcq","text":"Persistent vomiting most commonly leads to","options":[{"k":"A","text":"Metabolic acidosis"},{"k":"B","text":"Metabolic alkalosis"},{"k":"C","text":"Respiratory acidosis"},{"k":"D","text":"Hypercalcemia"}],"key":"B"},{"id":"c7q26","n":26,"type":"tf","text":"Full renal compensation occurs within one to three minutes.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c7q27","n":27,"type":"tf","text":"An isotonic solution causes a large shift of fluid out of the cells.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c7q28","n":28,"type":"tf","text":"Men generally have a higher proportion of body fluid than women.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c7q29","n":29,"type":"tf","text":"Daily weighing helps the nurse measure fluid gains or losses.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c7q30","n":30,"type":"tf","text":"Hemoglobin acts as a buffer inside red blood cells.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"}]},{"n":8,"title":"Documentation and Reporting","questions":[{"id":"c8q1","n":1,"type":"mcq","text":"Nursing documentation is best defined as","options":[{"k":"A","text":"A comprehensive, accurate and timely record of nursing care"},{"k":"B","text":"The hospital's financial record"},{"k":"C","text":"A verbal chat between nurses"},{"k":"D","text":"The doctor's prescriptions only"}],"key":"A"},{"id":"c8q2","n":2,"type":"mcq","text":"Nursing documentation should be","options":[{"k":"A","text":"Written days later"},{"k":"B","text":"Vague and general"},{"k":"C","text":"Based on the nurse's opinions"},{"k":"D","text":"Factual, current and comprehensive"}],"key":"D"},{"id":"c8q3","n":3,"type":"mcq","text":"Which is an importance of documentation?","options":[{"k":"A","text":"Replaces nursing care"},{"k":"B","text":"Provides legal protection"},{"k":"C","text":"Makes assessment unnecessary"},{"k":"D","text":"Reduces the need for communication"}],"key":"B"},{"id":"c8q4","n":4,"type":"mcq","text":"Which is a characteristic of good documentation?","options":[{"k":"A","text":"Subjective and assumed"},{"k":"B","text":"Lengthy and repetitive"},{"k":"C","text":"Accurate and objective"},{"k":"D","text":"Delayed and undated"}],"key":"C"},{"id":"c8q5","n":5,"type":"mcq","text":"A permanent written communication about a client's health care management is a","options":[{"k":"A","text":"Record"},{"k":"B","text":"Rumour"},{"k":"C","text":"Verbal report"},{"k":"D","text":"Telephone report"}],"key":"A"},{"id":"c8q6","n":6,"type":"mcq","text":"Which is a type of record?","options":[{"k":"A","text":"Bedside conversation"},{"k":"B","text":"Telephone call"},{"k":"C","text":"Patient's census record"},{"k":"D","text":"Change of shift talk"}],"key":"C"},{"id":"c8q7","n":7,"type":"mcq","text":"The patient's chart is mainly a tool for","options":[{"k":"A","text":"Recording staff salaries"},{"k":"B","text":"Advertising the hospital"},{"k":"C","text":"Communication among health care team members"},{"k":"D","text":"Entertaining the patient"}],"key":"C"},{"id":"c8q8","n":8,"type":"mcq","text":"Which is a purpose of the patient's chart?","options":[{"k":"A","text":"To reduce continuity of care"},{"k":"B","text":"To replace the physician"},{"k":"C","text":"To aid in diagnosis and treatment"},{"k":"D","text":"To hide patient response"}],"key":"C"},{"id":"c8q9","n":9,"type":"mcq","text":"The admission sheet contains","options":[{"k":"A","text":"Client's name, sex, occupation and admitting diagnosis"},{"k":"B","text":"Nurse's discharge vital signs only"},{"k":"C","text":"Daily temperature graph"},{"k":"D","text":"X-ray films only"}],"key":"A"},{"id":"c8q10","n":10,"type":"mcq","text":"Specific orders for medications and tests are written on the","options":[{"k":"A","text":"Graph sheet"},{"k":"B","text":"Assignment record"},{"k":"C","text":"Admission sheet"},{"k":"D","text":"Physician's order sheet"}],"key":"D"},{"id":"c8q11","n":11,"type":"mcq","text":"Temperature, pulse, respiration and blood pressure are plotted on the","options":[{"k":"A","text":"Census record"},{"k":"B","text":"Admission sheet"},{"k":"C","text":"Graph sheet"},{"k":"D","text":"Physician's order sheet"}],"key":"C"},{"id":"c8q12","n":12,"type":"mcq","text":"The progress notes are filled by the","options":[{"k":"A","text":"Patient"},{"k":"B","text":"Visitor"},{"k":"C","text":"Doctor"},{"k":"D","text":"Clerk"}],"key":"C"},{"id":"c8q13","n":13,"type":"mcq","text":"The nurse's bedside sheet records","options":[{"k":"A","text":"The staff time schedule"},{"k":"B","text":"Hospital inventory"},{"k":"C","text":"Only the medical history of relatives"},{"k":"D","text":"What the nurse actually does for the patient"}],"key":"D"},{"id":"c8q14","n":14,"type":"mcq","text":"The fluid intake and output sheet is especially important in","options":[{"k":"A","text":"Mild headache"},{"k":"B","text":"Toothache"},{"k":"C","text":"A simple finger cut"},{"k":"D","text":"Ascites, edema and kidney disease"}],"key":"D"},{"id":"c8q15","n":15,"type":"mcq","text":"The medication sheet includes the","options":[{"k":"A","text":"Name, dose, time, route and nurse's signature"},{"k":"B","text":"Visitor names"},{"k":"C","text":"Patient's religion only"},{"k":"D","text":"Bed linen count"}],"key":"A"},{"id":"c8q16","n":16,"type":"mcq","text":"The discharge summary is filled by the","options":[{"k":"A","text":"Pharmacist only"},{"k":"B","text":"Doctor"},{"k":"C","text":"Security staff"},{"k":"D","text":"Patient's family"}],"key":"B"},{"id":"c8q17","n":17,"type":"mcq","text":"Which is a characteristic of a chart?","options":[{"k":"A","text":"Illegibility"},{"k":"B","text":"Public access"},{"k":"C","text":"Disorganization"},{"k":"D","text":"Confidentiality"}],"key":"D"},{"id":"c8q18","n":18,"type":"mcq","text":"Reports are","options":[{"k":"A","text":"Only printed laboratory results"},{"k":"B","text":"Oral or written exchanges of information between caregivers"},{"k":"C","text":"Medical prescriptions"},{"k":"D","text":"Permanent financial records"}],"key":"B"},{"id":"c8q19","n":19,"type":"mcq","text":"An informal report should be","options":[{"k":"A","text":"Written in unclear language"},{"k":"B","text":"Clear, concise and to the point"},{"k":"C","text":"Based on guesses"},{"k":"D","text":"Long and unrelated"}],"key":"B"},{"id":"c8q20","n":20,"type":"mcq","text":"The report given from one nurse to another about client status and care plans is the","options":[{"k":"A","text":"Incident report"},{"k":"B","text":"Census record"},{"k":"C","text":"Change-of-shift report"},{"k":"D","text":"Discharge summary"}],"key":"C"},{"id":"c8q21","n":21,"type":"mcq","text":"A client fall should be documented in","options":[{"k":"A","text":"An incident report"},{"k":"B","text":"An inventory record"},{"k":"C","text":"A time schedule record"},{"k":"D","text":"A graph sheet"}],"key":"A"},{"id":"c8q22","n":22,"type":"mcq","text":"Which belongs in a transfer report?","options":[{"k":"A","text":"Ward salaries"},{"k":"B","text":"Names of other patients"},{"k":"C","text":"The nurse's home address"},{"k":"D","text":"Reason for transfer and equipment needed"}],"key":"D"},{"id":"c8q23","n":23,"type":"mcq","text":"Which event requires an incident report?","options":[{"k":"A","text":"A needle-stick injury"},{"k":"B","text":"A normal meal"},{"k":"C","text":"A routine bath"},{"k":"D","text":"A scheduled dressing"}],"key":"A"},{"id":"c8q24","n":24,"type":"mcq","text":"A secured digital record of a client's health status is","options":[{"k":"A","text":"A paper census"},{"k":"B","text":"Computerized documentation"},{"k":"C","text":"A bedside conversation"},{"k":"D","text":"An oral report"}],"key":"B"},{"id":"c8q25","n":25,"type":"mcq","text":"A benefit of electronic health records is","options":[{"k":"A","text":"Allowing anyone to access data"},{"k":"B","text":"Comparing data with previous visits"},{"k":"C","text":"Preventing updates at the bedside"},{"k":"D","text":"Increasing repeated data collection"}],"key":"B"},{"id":"c8q26","n":26,"type":"tf","text":"The patient's chart is not considered a legal document.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c8q27","n":27,"type":"tf","text":"Only unauthorized visitors may access computerized records.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c8q28","n":28,"type":"tf","text":"Documentation helps ensure continuity of care.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c8q29","n":29,"type":"tf","text":"Telephone reports can be used when transferring a client to another unit.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c8q30","n":30,"type":"tf","text":"Incident reports are part of a unit's quality improvement programme.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"}]},{"n":9,"title":"Body Mechanics, Range of Motion and Immobility","questions":[{"id":"c9q1","n":1,"type":"mcq","text":"Body mechanics is","options":[{"k":"A","text":"The correct use of bones, muscles and nerves to perform tasks safely"},{"k":"B","text":"A type of drug therapy"},{"k":"C","text":"The study of medical machines"},{"k":"D","text":"The repair of hospital beds"}],"key":"A"},{"id":"c9q2","n":2,"type":"mcq","text":"Using correct body mechanics helps the nurse to","options":[{"k":"A","text":"Lift heavy loads with the back only"},{"k":"B","text":"Increase fatigue"},{"k":"C","text":"Reduce work-related musculoskeletal injuries"},{"k":"D","text":"Twist the spine freely"}],"key":"C"},{"id":"c9q3","n":3,"type":"mcq","text":"The three key concepts of body mechanics are","options":[{"k":"A","text":"Assessment, diagnosis, planning"},{"k":"B","text":"Strength, speed, weight"},{"k":"C","text":"Flexion, extension, rotation"},{"k":"D","text":"Alignment, balance, coordinated movement"}],"key":"D"},{"id":"c9q4","n":4,"type":"mcq","text":"In proper standing alignment, the","options":[{"k":"A","text":"Back is bent"},{"k":"B","text":"Shoulders are rounded"},{"k":"C","text":"Head is upright and face forward"},{"k":"D","text":"Feet point backward"}],"key":"C"},{"id":"c9q5","n":5,"type":"mcq","text":"In proper sitting alignment","options":[{"k":"A","text":"Both feet are supported on the floor"},{"k":"B","text":"Knees press against the seat edge"},{"k":"C","text":"Weight rests on one thigh"},{"k":"D","text":"The head is bent down"}],"key":"A"},{"id":"c9q6","n":6,"type":"mcq","text":"The imaginary vertical line through the centre of gravity is the","options":[{"k":"A","text":"Fulcrum"},{"k":"B","text":"Midline of rotation"},{"k":"C","text":"Line of gravity"},{"k":"D","text":"Base of support"}],"key":"C"},{"id":"c9q7","n":7,"type":"mcq","text":"To lift an object below your centre of gravity you should","options":[{"k":"A","text":"Twist the trunk"},{"k":"B","text":"Stand on tiptoes"},{"k":"C","text":"Bend from the waist with straight legs"},{"k":"D","text":"Bend the knees or squat"}],"key":"D"},{"id":"c9q8","n":8,"type":"mcq","text":"When moving heavy objects, the nurse should","options":[{"k":"A","text":"Increase friction"},{"k":"B","text":"Face the direction of movement"},{"k":"C","text":"Twist toward the object"},{"k":"D","text":"Look the opposite way"}],"key":"B"},{"id":"c9q9","n":9,"type":"mcq","text":"Adjusting the bed to a comfortable height helps to","options":[{"k":"A","text":"Narrow the base of support"},{"k":"B","text":"Twist the spine safely"},{"k":"C","text":"Avoid bending and straining"},{"k":"D","text":"Increase friction"}],"key":"C"},{"id":"c9q10","n":10,"type":"mcq","text":"Tightening the abdominal and pelvic muscles before lifting is called engaging the","options":[{"k":"A","text":"Venous pump"},{"k":"B","text":"Line of gravity"},{"k":"C","text":"Internal abdominal girdle"},{"k":"D","text":"Rotator cuff"}],"key":"C"},{"id":"c9q11","n":11,"type":"mcq","text":"The movement of a joint to the extent possible without pain is","options":[{"k":"A","text":"Coordination"},{"k":"B","text":"Range of motion"},{"k":"C","text":"Body alignment"},{"k":"D","text":"Isometric contraction"}],"key":"B"},{"id":"c9q12","n":12,"type":"mcq","text":"A purpose of ROM exercises is to","options":[{"k":"A","text":"Prevent contractures"},{"k":"B","text":"Decrease circulation"},{"k":"C","text":"Immobilize joints"},{"k":"D","text":"Cause muscle shortening"}],"key":"A"},{"id":"c9q13","n":13,"type":"mcq","text":"In which case are ROM exercises contraindicated?","options":[{"k":"A","text":"A client with good muscle tone"},{"k":"B","text":"A client on routine bed rest"},{"k":"C","text":"A healthy elderly client"},{"k":"D","text":"Myocardial infarction"}],"key":"D"},{"id":"c9q14","n":14,"type":"mcq","text":"Exercises performed for the client by someone else are","options":[{"k":"A","text":"Active ROM"},{"k":"B","text":"Active-assisted ROM"},{"k":"C","text":"Passive ROM"},{"k":"D","text":"Isometric exercise"}],"key":"C"},{"id":"c9q15","n":15,"type":"mcq","text":"When the client moves a limb partially and needs help to complete it, this is","options":[{"k":"A","text":"Active-assisted ROM"},{"k":"B","text":"Active ROM"},{"k":"C","text":"Resistive ROM"},{"k":"D","text":"Passive ROM"}],"key":"A"},{"id":"c9q16","n":16,"type":"mcq","text":"When performing ROM, you should start","options":[{"k":"A","text":"With the painful joint"},{"k":"B","text":"With the hands only"},{"k":"C","text":"With the feet and move upward"},{"k":"D","text":"With the head and move downward"}],"key":"D"},{"id":"c9q17","n":17,"type":"mcq","text":"During ROM, each joint should be moved","options":[{"k":"A","text":"Until the client feels severe pain"},{"k":"B","text":"To the point of resistance, not pain"},{"k":"C","text":"Very fast and forcefully"},{"k":"D","text":"Only halfway"}],"key":"B"},{"id":"c9q18","n":18,"type":"mcq","text":"Moving a body part away from the midline is","options":[{"k":"A","text":"Inversion"},{"k":"B","text":"Abduction"},{"k":"C","text":"Flexion"},{"k":"D","text":"Adduction"}],"key":"B"},{"id":"c9q19","n":19,"type":"mcq","text":"Bending a body part is","options":[{"k":"A","text":"Abduction"},{"k":"B","text":"Rotation"},{"k":"C","text":"Extension"},{"k":"D","text":"Flexion"}],"key":"D"},{"id":"c9q20","n":20,"type":"mcq","text":"Turning the hand so the palm faces up is","options":[{"k":"A","text":"Pronation"},{"k":"B","text":"Eversion"},{"k":"C","text":"Adduction"},{"k":"D","text":"Supination"}],"key":"D"},{"id":"c9q21","n":21,"type":"mcq","text":"Turning the sole of the foot away from the midline is","options":[{"k":"A","text":"Inversion"},{"k":"B","text":"Eversion"},{"k":"C","text":"Plantar flexion"},{"k":"D","text":"Dorsiflexion"}],"key":"B"},{"id":"c9q22","n":22,"type":"mcq","text":"Moving the foot so the toes point upward is","options":[{"k":"A","text":"Dorsiflexion"},{"k":"B","text":"Circumduction"},{"k":"C","text":"Plantar flexion"},{"k":"D","text":"Pronation"}],"key":"A"},{"id":"c9q23","n":23,"type":"mcq","text":"Permanent shortening of a muscle that restricts joint movement is a","options":[{"k":"A","text":"Thrombus"},{"k":"B","text":"Contracture"},{"k":"C","text":"Renal calculus"},{"k":"D","text":"Pressure ulcer"}],"key":"B"},{"id":"c9q24","n":24,"type":"mcq","text":"Why are renal stones more likely with immobility?","options":[{"k":"A","text":"Excess calcium in the urine precipitates"},{"k":"B","text":"Urine contains no salts"},{"k":"C","text":"The bladder empties too quickly"},{"k":"D","text":"Bones absorb more calcium"}],"key":"A"},{"id":"c9q25","n":25,"type":"mcq","text":"Constipation in immobile patients occurs due to","options":[{"k":"A","text":"Strong abdominal muscles"},{"k":"B","text":"Increased colon movement"},{"k":"C","text":"Increased physical activity"},{"k":"D","text":"Decreased peristalsis and colon motility"}],"key":"D"},{"id":"c9q26","n":26,"type":"tf","text":"Immobility can lead to stasis of respiratory secretions and pneumonia.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c9q27","n":27,"type":"tf","text":"During ROM exercises the limb should be dragged across the bed.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"},{"id":"c9q28","n":28,"type":"tf","text":"The nurse should support the distal and proximal ends of a limb during ROM.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c9q29","n":29,"type":"tf","text":"Twisting while lifting should be avoided because it causes spinal torsion.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"A"},{"id":"c9q30","n":30,"type":"tf","text":"Immobility increases cardiac reserve.","options":[{"k":"A","text":"True"},{"k":"B","text":"False"}],"key":"B"}]}]};
+</script>
+<script>
+/* ---------- core: state, storage, small helpers ---------- */
+var KEY = 'fundquiz_v1_270';
+var S = null;            /* live state */
+var undoStack = [];      /* JSON snapshots, newest last */
+var saveWarned = false;
+var saveOK = true;
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+function blankState(){
+  return {v:1, picks:{}, keys:{}, deleted:{}, auto:true, pos:{}, lastPart:0};
+}
+
+function load(){
+  var raw = null;
+  try { raw = localStorage.getItem(KEY); } catch(e){ saveOK = false; }
+  if(!raw){ S = blankState(); return; }
+  try {
+    var d = JSON.parse(raw);
+    S = blankState();
+    if(d && typeof d === 'object'){
+      S.picks = d.picks || {};
+      S.keys = d.keys || {};
+      S.deleted = d.deleted || {};
+      S.auto = (d.auto === undefined) ? true : !!d.auto;
+      S.pos = d.pos || {};
+      S.lastPart = d.lastPart || 0;
+    }
+  } catch(e){ S = blankState(); }
+}
+
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch(e){
+    saveOK = false;
+    if(!saveWarned){ saveWarned = true; toast('Saving is blocked in this browser. Use Chrome to keep progress.', null, 6000); }
+  }
+}
+
+/* snapshot before every change so anything can be undone */
+function snapshot(){
+  undoStack.push(JSON.stringify(S));
+  if(undoStack.length > 40) undoStack.shift();
+}
+
+function undoLast(){
+  if(!undoStack.length) return false;
+  var prev = undoStack.pop();
+  try { S = JSON.parse(prev); } catch(e){ return false; }
+  save();
+  return true;
+}
+
+/* ---------- question index ---------- */
+var ALL = [];         /* flat list of every question, with chapter info */
+var BY_ID = {};
+
+function buildIndex(){
+  QUIZ.chapters.forEach(function(ch){
+    ch.questions.forEach(function(q){
+      q.ch = ch.n;
+      q.chTitle = ch.title;
+      q.pdfKey = q.key;
+      ALL.push(q);
+      BY_ID[q.id] = q;
+    });
+  });
+}
+
+function keyOf(q){ return S.keys[q.id] || q.key; }
+function isDeleted(q){ return !!S.deleted[q.id]; }
+function myPick(q){ return S.picks[q.id] || null; }
+function isRight(q){
+  var p = myPick(q);
+  return p !== null && p === keyOf(q);
+}
+function activeOf(ch){ return ch.questions.filter(function(q){ return !isDeleted(q); }); }
+
+function partStats(ch){
+  var qs = activeOf(ch), done = 0, right = 0, wrong = 0;
+  qs.forEach(function(q){
+    var p = myPick(q);
+    if(p !== null){ done++; if(p === keyOf(q)) right++; else wrong++; }
+  });
+  return {total:qs.length, done:done, right:right, wrong:wrong,
+          pct: qs.length ? Math.round(right / qs.length * 100) : 0,
+          complete: qs.length > 0 && done === qs.length};
+}
+
+function globalStats(){
+  var done = 0, right = 0, total = 0;
+  ALL.forEach(function(q){
+    if(isDeleted(q)) return;
+    total++;
+    var p = myPick(q);
+    if(p !== null){ done++; if(p === keyOf(q)) right++; }
+  });
+  return {total:total, done:done, right:right, pct: total ? Math.round(right / total * 100) : 0};
+}
+
+/* ---------- tiny dom helpers ---------- */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function on(el, ev, fn){ if(el) el.addEventListener(ev, fn); }
+function optText(q, k){
+  for(var i=0;i<q.options.length;i++){ if(q.options[i].k === k) return q.options[i].text; }
+  return '';
+}
+function qLabel(q){ return 'Q' + q.n; }
+
+</script>
+<script>
+/* ---------- screens ---------- */
+var screen = 'home';
+var run = {part:1, pos:0, order:[]};
+var advanceTimer = null;
+
+function showScreen(name){
+  clearTimeout(advanceTimer);
+  screen = name;
+  ['home','part','result','panel'].forEach(function(n){
+    var el = document.getElementById('scr-' + n);
+    if(el) el.classList.toggle('on', n === name);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  var g = globalStats();
+  var changed = Object.keys(S.keys).filter(function(id){ return S.keys[id] && S.keys[id] !== BY_ID[id].pdfKey; }).length;
+  var del = Object.keys(S.deleted).filter(function(id){ return S.deleted[id]; }).length;
+
+  var html = '';
+  html += '<div class="hero">'
+        +   '<h2>' + QUIZ.chapters.length + ' parts &middot; ' + ALL.length + ' questions</h2>'
+        +   '<p>25 multiple choice + 5 true/false in each part</p>'
+        + '</div>';
+
+  html += '<div class="overall">'
+        +   '<div class="orow"><b>' + g.right + ' <span style="font-size:14px;font-weight:600;color:#64748b">correct</span></b>'
+        +     '<span>' + g.done + ' of ' + g.total + ' answered</span></div>'
+        +   '<div class="meter' + (g.pct >= 70 ? ' ok' : '') + '"><i style="width:' + g.pct + '%"></i></div>'
+        +   '<div class="orow" style="margin-top:7px"><span>' + (g.pct === 0 && g.right > 0 ? 'Under 1%' : g.pct + '%') + ' of the bank correct</span>'
+        +     '<span>' + (del ? del + ' removed &middot; ' : '') + (changed ? changed + ' key' + (changed===1?'':'s') + ' changed' : '') + '</span></div>'
+        + '</div>';
+
+  html += '<div class="parts">';
+  QUIZ.chapters.forEach(function(ch){
+    var st = partStats(ch);
+    var stateTxt = st.complete ? (st.right + '/' + st.total) : (st.done ? 'In progress' : 'Not started');
+    html += '<button class="part" data-part="' + ch.n + '">'
+          +   '<div class="top">'
+          +     '<div class="idx">' + ch.n + '</div>'
+          +     '<div class="ttl"><b>' + esc(ch.title) + '</b>'
+          +       '<small>' + st.total + ' questions' + (st.total !== ch.questions.length ? ' (' + (ch.questions.length - st.total) + ' removed)' : '') + '</small></div>'
+          +     '<div class="state' + (st.complete ? ' done' : '') + '">' + stateTxt + '</div>'
+          +   '</div>'
+          +   '<div class="meter' + (st.pct >= 70 && st.complete ? ' ok' : '') + '"><i style="width:' + (st.done ? Math.round(st.done / st.total * 100) : 0) + '%"></i></div>'
+          +   '<div class="foot"><span><b>' + st.right + '</b> right</span><span><b>' + st.wrong + '</b> wrong</span>'
+          +     '<span><b>' + (st.total - st.done) + '</b> left</span></div>'
+          + '</button>';
+  });
+  html += '</div>';
+  html += '<div class="footnote">Progress, answer-key changes and removed questions are saved in this file on this device.<br>Nothing leaves the page.</div>';
+  $('#home-body').innerHTML = html;
+
+  $$('#home-body .part').forEach(function(b){
+    on(b, 'click', function(){ openPart(parseInt(b.getAttribute('data-part'), 10)); });
+  });
+  on($('#btn-panel'), 'click', openPanel);
+}
+
+/* ---------- part ---------- */
+function openPart(partNum, pos){
+  var ch = QUIZ.chapters[partNum - 1];
+  run.part = partNum;
+  run.order = activeOf(ch).map(function(q){ return q.id; });
+  var st = partStats(ch);
+  if(pos === undefined){
+    if(st.complete){ showResult(partNum); return; }
+    pos = S.pos[partNum] || 0;
+  }
+  run.pos = Math.min(Math.max(pos, 0), Math.max(run.order.length - 1, 0));
+  showScreen('part');
+  renderPart();
+}
+
+function renderPart(){
+  var ch = QUIZ.chapters[run.part - 1];
+  if(!run.order.length){ showScreen('home'); renderHome(); return; }
+  var q = BY_ID[run.order[run.pos]];
+  var st = partStats(ch);
+  var picked = myPick(q);
+  var answered = picked !== null;
+  var correctKey = keyOf(q);
+  var changedKey = correctKey !== q.pdfKey;
+
+  $('#part-title').innerHTML = 'Part ' + ch.n + ' &middot; ' + esc(ch.title);
+  $('#part-sub').textContent = (run.pos + 1) + ' of ' + run.order.length + '  \u00b7  ' + st.right + ' right';
+
+  var pct = run.order.length ? Math.round((run.pos) / run.order.length * 100) : 0;
+  $('#part-meter').style.width = Math.max(pct, 2) + '%';
+
+  var h = '';
+  h += '<div class="qmeta">'
+    +    '<span class="qnum">Q' + q.n + '</span>'
+    +    '<span class="qtype">' + (q.type === 'tf' ? 'True / False' : 'Multiple choice') + '</span>'
+    +    (changedKey ? '<span class="qtype" style="color:#b45309;border-color:#f2d9a8;background:#fdf3e3">your key</span>' : '')
+    +    '<span class="spacer"></span>'
+    +    '<span class="score">' + st.right + ' \u2713 / ' + st.wrong + ' \u2717</span>'
+    +  '</div>';
+  h += '<h2 class="qtext">' + esc(q.text) + '</h2>';
+
+  h += '<div class="opts" id="opts">';
+  q.options.forEach(function(o){
+    var cls = 'opt';
+    var mark = '';
+    if(answered){
+      if(o.k === picked && o.k === correctKey){ cls += ' right'; mark = '\u2713'; }
+      else if(o.k === picked){ cls += ' wrong'; mark = '\u2717'; }
+      else if(o.k === correctKey){ cls += ' keyonly'; mark = '\u2713'; }
+      else { cls += ' dim'; }
+    }
+    h += '<button class="' + cls + '" data-k="' + o.k + '"' + (answered ? ' disabled' : '') + '>'
+      +    '<span class="k">' + o.k + '</span>'
+      +    '<span class="t">' + esc(o.text) + '</span>'
+      +    (mark ? '<span class="mark">' + mark + '</span>' : '')
+      +  '</button>';
+  });
+  h += '</div>';
+
+  if(answered){
+    if(picked === correctKey){
+      h += '<div class="fb good"><span class="em">\u2713</span><div><b>Correct.</b> ' + esc(correctKey) + ') ' + esc(optText(q, correctKey)) + '</div></div>';
+    } else {
+      h += '<div class="fb bad"><span class="em">\u2717</span><div>You chose <b>' + esc(picked) + ') ' + esc(optText(q, picked))
+        +  '</b>. The answer is <b>' + esc(correctKey) + ') ' + esc(optText(q, correctKey)) + '</b>.</div></div>';
+    }
+  }
+
+  $('#part-body').innerHTML = h;
+
+  $$('#opts .opt').forEach(function(b){
+    on(b, 'click', function(){
+      if(myPick(q) !== null) return;
+      answer(q, b.getAttribute('data-k'));
+    });
+  });
+  window.scrollTo(0, 0);
+
+  $('#btn-prev').disabled = run.pos === 0;
+  $('#btn-next').innerHTML = (run.pos === run.order.length - 1) ? 'Finish \u2713' : 'Next \u203a';
+}
+
+function answer(q, k){
+  snapshot();
+  S.picks[q.id] = k;
+  S.pos[run.part] = run.pos;
+  save();
+  renderPart();
+  clearTimeout(advanceTimer);
+  if(S.auto){
+    advanceTimer = setTimeout(function(){
+      if(screen !== 'part') return;
+      if(run.pos >= run.order.length - 1) showResult(run.part);
+      else { run.pos++; S.pos[run.part] = run.pos; save(); renderPart(); }
+    }, 850);
+  }
+}
+
+function stepNext(){
+  clearTimeout(advanceTimer);
+  if(run.pos >= run.order.length - 1){ showResult(run.part); return; }
+  run.pos++; S.pos[run.part] = run.pos; save(); renderPart();
+}
+function stepPrev(){
+  clearTimeout(advanceTimer);
+  if(run.pos <= 0) return;
+  run.pos--; S.pos[run.part] = run.pos; save(); renderPart();
+}
+
+/* ---------- result ---------- */
+function showResult(partNum){
+  clearTimeout(advanceTimer);
+  var ch = QUIZ.chapters[partNum - 1];
+  var st = partStats(ch);
+  var wrong = activeOf(ch).filter(function(q){ return myPick(q) !== null && !isRight(q); });
+  var skipped = activeOf(ch).filter(function(q){ return myPick(q) === null; });
+
+  var h = '<div class="result">'
+    +   '<div class="big">' + st.right + '<span style="font-size:22px;color:#94a3b8"> / ' + st.total + '</span></div>'
+    +   '<div class="lbl">Part ' + ch.n + ' &middot; ' + esc(ch.title) + '</div>'
+    +   '<div class="bar2">'
+    +     '<div class="stat"><b>' + st.pct + '%</b><span>score</span></div>'
+    +     '<div class="stat"><b>' + st.wrong + '</b><span>wrong</span></div>'
+    +     '<div class="stat"><b>' + (st.total - st.done) + '</b><span>left</span></div>'
+    +   '</div>'
+    + '</div>';
+
+  if(wrong.length){
+    h += '<div class="wronglist"><h3>Review these ' + wrong.length + '</h3>';
+    wrong.forEach(function(q){
+      var p = myPick(q);
+      h += '<button class="wcard" data-q="' + q.id + '">'
+        +    '<div class="q">Q' + q.n + '. ' + esc(q.text) + '</div>'
+        +    '<div class="a"><span class="yours">You: ' + esc(p) + ') ' + esc(optText(q, p)) + '</span><br>'
+        +    '<span class="right">Answer: ' + esc(keyOf(q)) + ') ' + esc(optText(q, keyOf(q))) + '</span></div>'
+        +  '</button>';
+    });
+    h += '</div>';
+  } else if(!skipped.length){
+    h += '<div class="wronglist"><div class="empty">Every question in this part is correct.</div></div>';
+  }
+  if(skipped.length){
+    h += '<div class="wronglist"><div class="empty">' + skipped.length + ' question' + (skipped.length===1?'':'s') + ' still unanswered.</div></div>';
+  }
+
+  h += '<div class="bigbtns">'
+    +   '<button class="btn primary" id="res-home">Back to parts</button>'
+    +   (skipped.length ? '<button class="btn" id="res-continue">Continue where I stopped</button>' : '')
+    +   '<button class="btn" id="res-panel">Open control panel</button>'
+    +   '<button class="btn danger" id="res-reset">Reset this part</button>'
+    + '</div>';
+
+  $('#result-body').innerHTML = h;
+  showScreen('result');
+
+  on($('#res-home'), 'click', function(){ renderHome(); showScreen('home'); });
+  on($('#res-continue'), 'click', function(){
+    var i = 0;
+    for(var j=0;j<run.order.length;j++){ if(myPick(BY_ID[run.order[j]]) === null){ i = j; break; } }
+    openPart(partNum, i);
+  });
+  on($('#res-panel'), 'click', openPanel);
+  on($('#res-reset'), 'click', function(){
+    if(!confirm('Clear your answers for this part? Your answer-key changes and removed questions stay.')) return;
+    snapshot();
+    ch.questions.forEach(function(q){ delete S.picks[q.id]; });
+    S.pos[partNum] = 0;
+    save(); openPart(partNum, 0);
+  });
+  $$('#result-body .wcard').forEach(function(b){
+    on(b, 'click', function(){
+      var q = BY_ID[b.getAttribute('data-q')];
+      var idx = run.order.indexOf(q.id);
+      openPart(q.ch, idx < 0 ? 0 : idx);
+    });
+  });
+}
+
+</script>
+<script>
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg, undoFn, ms){
+  var t = $('#toast');
+  $('#toast-msg').textContent = msg;
+  var u = $('#toast-undo');
+  u.style.display = undoFn ? '' : 'none';
+  u.onclick = function(){
+    if(undoFn) undoFn();
+    hideToast();
+  };
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, ms || 5000);
+}
+function hideToast(){ $('#toast').classList.remove('on'); }
+
+/* ---------- control panel ---------- */
+var panelFilter = 'all';
+var panelQuery = '';
+
+function openPanel(){
+  showScreen('panel');
+  renderPanel();
+}
+
+function renderPanel(){
+  var g = globalStats();
+  var counts = {all:0, wrong:0, unanswered:0, changed:0, deleted:0};
+  ALL.forEach(function(q){
+    if(isDeleted(q)){ counts.deleted++; return; }
+    counts.all++;
+    var p = myPick(q);
+    if(p === null) counts.unanswered++;
+    else if(p !== keyOf(q)) counts.wrong++;
+    if(S.keys[q.id] && S.keys[q.id] !== q.pdfKey) counts.changed++;
+  });
+
+  var q = panelQuery.trim().toLowerCase();
+  var list = ALL.filter(function(x){
+    if(panelFilter === 'deleted'){ if(!isDeleted(x)) return false; }
+    else {
+      if(isDeleted(x)) return false;
+      var p = myPick(x);
+      if(panelFilter === 'wrong' && !(p !== null && p !== keyOf(x))) return false;
+      if(panelFilter === 'unanswered' && p !== null) return false;
+      if(panelFilter === 'changed' && !(S.keys[x.id] && S.keys[x.id] !== x.pdfKey)) return false;
+    }
+    if(!q) return true;
+    if(x.text.toLowerCase().indexOf(q) >= 0) return true;
+    if(x.chTitle.toLowerCase().indexOf(q) >= 0) return true;
+    if(('q' + x.n) === q) return true;
+    for(var i=0;i<x.options.length;i++){ if(x.options[i].text.toLowerCase().indexOf(q) >= 0) return true; }
+    return false;
+  });
+
+  var chips = [
+    ['all','All', counts.all],
+    ['wrong','Wrong', counts.wrong],
+    ['unanswered','Unanswered', counts.unanswered],
+    ['changed','Key changed', counts.changed],
+    ['deleted','Removed', counts.deleted]
+  ];
+  var h = '<div class="filters">';
+  chips.forEach(function(c){
+    h += '<button class="fchip' + (panelFilter === c[0] ? ' on' : '') + '" data-f="' + c[0] + '">'
+      + esc(c[1]) + ' <span class="c">' + c[2] + '</span></button>';
+  });
+  h += '</div>';
+
+  h += '<p class="hint" style="margin:2px 0 4px">Tap a question to change its answer, jump to it or remove it.</p>';
+
+  if(!list.length){
+    h += '<div class="empty">' + (q ? 'No question matches that.' : 'Nothing here.') + '</div>';
+  } else {
+    var lastCh = 0;
+    list.forEach(function(x){
+      if(x.ch !== lastCh){
+        lastCh = x.ch;
+        h += '<div class="grp"><h4>Part ' + x.ch + ' \u00b7 ' + esc(x.chTitle) + '</h4></div>';
+      }
+      var p = myPick(x);
+      var pill = isDeleted(x) ? '<span class="pill none">\u2715</span>'
+        : (p === null ? '<span class="pill none">\u2013</span>'
+        : (p === keyOf(x) ? '<span class="pill ok">\u2713</span>' : '<span class="pill no">\u2717</span>'));
+      var meta = '<span>Answer ' + esc(keyOf(x)) + '</span>';
+      if(p !== null) meta += '<span>You: ' + esc(p) + '</span>';
+      if(S.keys[x.id] && S.keys[x.id] !== x.pdfKey) meta += '<span class="chg">key changed</span>';
+      if(isDeleted(x)) meta += '<span class="del">removed</span>';
+      h += '<button class="row" data-q="' + x.id + '">'
+        +    '<span class="n">' + x.n + '</span>'
+        +    '<span class="body"><span class="t">' + esc(x.text) + '</span>'
+        +      '<span class="m">' + meta + '</span></span>'
+        +    pill
+        +  '</button>';
+    });
+  }
+  $('#panel-list').innerHTML = h;
+
+  $$('#panel-list .fchip').forEach(function(b){
+    on(b, 'click', function(){ panelFilter = b.getAttribute('data-f'); renderPanel(); });
+  });
+  $$('#panel-list .row').forEach(function(b){
+    on(b, 'click', function(){ openSheet(b.getAttribute('data-q')); });
+  });
+
+  $('#set-auto').classList.toggle('on', !!S.auto);
+  $('#panel-summary').textContent = g.right + ' of ' + g.total + ' correct \u00b7 ' + g.done + ' answered';
+}
+
+/* ---------- question sheet ---------- */
+var sheetQ = null;
+
+function openSheet(qid){
+  var q = BY_ID[qid];
+  if(!q) return;
+  sheetQ = q;
+  renderSheet();
+  $('#sheet').classList.add('on');
+}
+function closeSheet(){ $('#sheet').classList.remove('on'); sheetQ = null; }
+
+function renderSheet(){
+  var q = sheetQ;
+  var k = keyOf(q), p = myPick(q), del = isDeleted(q);
+  var h = '<div class="sh">'
+    +   '<div class="h"><b>Q' + q.n + ' &middot; Part ' + q.ch + '</b>'
+    +     '<small>' + esc(q.chTitle) + ' &middot; ' + (q.type === 'tf' ? 'True / False' : 'Multiple choice') + '</small></div>'
+    +   '<button class="iconbtn" id="sheet-x">\u2715</button>'
+    + '</div>';
+
+  h += '<div class="body">';
+  h += '<p class="qt">' + esc(q.text) + '</p>';
+
+  if(del){
+    h += '<div class="deletenote">This question is removed from the part. It is still here, so you can put it back.</div>';
+  }
+
+  h += '<div class="keylist">';
+  q.options.forEach(function(o){
+    h += '<button class="keyopt' + (o.k === k ? ' is-key' : '') + '" data-k="' + o.k + '">'
+      +    '<span class="k">' + o.k + '</span>'
+      +    '<span class="t">' + esc(o.text) + '</span>'
+      +    (o.k === k ? '<span class="tag">ANSWER</span>' : '')
+      +  '</button>';
+  });
+  h += '</div>';
+
+  h += '<p class="hint">Tap an option to make it the correct answer. The quiz uses your answer from here on, and it is saved in this file.</p>';
+
+  var status = del ? 'Removed' : (p === null ? 'You have not answered it yet.' : ('Your answer: ' + p + (p === k ? ' (correct)' : ' (counted wrong)')));
+  h += '<p class="hint" style="color:#334155"><b>' + esc(status) + '</b></p>';
+
+  h += '<div class="sheetbtns">';
+  if(!del) h += '<button class="btn primary" id="sh-go">Go to this question</button>';
+  if(del) h += '<button class="btn primary" id="sh-restore">Put the question back</button>';
+  if(S.keys[q.id] && S.keys[q.id] !== q.pdfKey) h += '<button class="btn" id="sh-pdfkey">Restore the PDF answer (' + q.pdfKey + ')</button>';
+  if(p !== null) h += '<button class="btn" id="sh-clear">Clear my answer</button>';
+  if(!del) h += '<button class="btn danger" id="sh-del">Remove this question</button>';
+  h += '</div></div>';
+
+  $('#sheet-body').innerHTML = h;
+
+  on($('#sheet-x'), 'click', closeSheet);
+  $$('#sheet-body .keyopt').forEach(function(b){
+    on(b, 'click', function(){
+      var nk = b.getAttribute('data-k');
+      if(nk === keyOf(q)) return;
+      snapshot();
+      S.keys[q.id] = nk;
+      save();
+      renderSheet();
+      toast('Answer changed to ' + nk + ') ' + optText(q, nk), function(){ undoLast(); refreshAll(); });
+      refreshAll();
+    });
+  });
+  on($('#sh-go'), 'click', function(){
+    closeSheet();
+    var ch = QUIZ.chapters[q.ch - 1];
+    var idx = activeOf(ch).map(function(x){ return x.id; }).indexOf(q.id);
+    openPart(q.ch, idx < 0 ? 0 : idx);
+  });
+  on($('#sh-restore'), 'click', function(){
+    snapshot();
+    delete S.deleted[q.id];
+    save();
+    renderSheet();
+    toast('Question ' + q.n + ' put back in Part ' + q.ch, function(){ undoLast(); refreshAll(); });
+    refreshAll();
+  });
+  on($('#sh-pdfkey'), 'click', function(){
+    snapshot();
+    delete S.keys[q.id];
+    save();
+    renderSheet();
+    toast('PDF answer restored (' + q.pdfKey + ')', function(){ undoLast(); refreshAll(); });
+    refreshAll();
+  });
+  on($('#sh-clear'), 'click', function(){
+    snapshot();
+    delete S.picks[q.id];
+    save();
+    renderSheet();
+    toast('Your answer cleared', function(){ undoLast(); refreshAll(); });
+    refreshAll();
+  });
+  on($('#sh-del'), 'click', function(){
+    snapshot();
+    S.deleted[q.id] = 1;
+    save();
+    renderSheet();
+    toast('Q' + q.n + ' removed from Part ' + q.ch, function(){ undoLast(); refreshAll(); });
+    refreshAll();
+  });
+}
+
+/* refresh whatever screen sits behind the sheet */
+function refreshAll(){
+  if(screen === 'panel') renderPanel();
+  if(screen === 'part'){
+    var ch = QUIZ.chapters[run.part - 1];
+    run.order = activeOf(ch).map(function(x){ return x.id; });
+    if(!run.order.length){ renderHome(); showScreen('home'); return; }
+    if(run.pos > run.order.length - 1) run.pos = run.order.length - 1;
+    renderPart();
+  }
+  if(screen === 'home') renderHome();
+}
+
+/* ---------- panel tools ---------- */
+function wirePanel(){
+  var si = $('#panel-search');
+  on(si, 'input', function(){ panelQuery = si.value; renderPanel(); });
+  on($('#panel-back'), 'click', function(){ renderHome(); showScreen('home'); });
+  on($('#btn-close-panel'), 'click', function(){ renderHome(); showScreen('home'); });
+
+  on($('#set-auto'), 'click', function(){
+    snapshot();
+    S.auto = !S.auto; save();
+    $('#set-auto').classList.toggle('on', !!S.auto);
+    toast(S.auto ? 'Next question opens straight after you answer' : 'Questions wait for you after answering', function(){ undoLast(); refreshAll(); });
+  });
+
+  on($('#tool-restorekeys'), 'click', function(){
+    var n = Object.keys(S.keys).length;
+    if(!n){ toast('No answer was changed.'); return; }
+    if(!confirm('Put all ' + n + ' changed answer' + (n===1?'':'s') + ' back to the PDF answer?')) return;
+    snapshot();
+    S.keys = {}; save(); renderPanel();
+    toast('All answers back to the PDF', function(){ undoLast(); refreshAll(); });
+  });
+
+  on($('#tool-restoredeleted'), 'click', function(){
+    var n = Object.keys(S.deleted).length;
+    if(!n){ toast('No question is removed.'); return; }
+    snapshot();
+    S.deleted = {}; save(); renderPanel();
+    toast(n + ' question' + (n===1?'':'s') + ' put back', function(){ undoLast(); refreshAll(); });
+  });
+
+  on($('#tool-resetall'), 'click', function(){
+    if(!confirm('Start the whole quiz again? Answers, answer-key changes and removed questions all go back to the original file.')) return;
+    snapshot();
+    S = blankState(); save();
+    renderPanel(); renderHome();
+    toast('Quiz reset to the original file', function(){ undoLast(); refreshAll(); });
+  });
+
+  on($('#tool-undo'), 'click', function(){
+    if(undoLast()){ renderPanel(); toast('Last change undone'); }
+    else toast('Nothing to undo');
+  });
+}
+
+</script>
+<script>
+/* ---------- boot ---------- */
+function wirePart(){
+  on($('#part-back'), 'click', function(){ renderHome(); showScreen('home'); });
+  on($('#btn-prev'), 'click', stepPrev);
+  on($('#btn-next'), 'click', stepNext);
+  on($('#btn-manage-q'), 'click', function(){
+    var id = run.order[run.pos];
+    if(id) openSheet(id);
+  });
+  on($('#result-back'), 'click', function(){ renderHome(); showScreen('home'); });
+  on($('#sheet-scrim'), 'click', closeSheet);
+  on($('#toast-x'), 'click', hideToast);
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  load();
+  buildIndex();
+  wirePart();
+  wirePanel();
+  renderHome();
+  showScreen('home');
+  if(!saveOK){
+    setTimeout(function(){ toast('This browser is not saving progress. Open the file in Chrome.', null, 7000); }, 700);
+  }
+});
+
+</script>
+</body>
+</html>

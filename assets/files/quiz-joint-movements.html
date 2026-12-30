@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1420">
+<title>Joint Movements Quiz</title>
+<style>:root{--bg:#0f1420;--card:#1a2233;--card2:#222c40;--line:#2e3a52;--txt:#eef2f8;--dim:#9aa7bd;--acc:#4da3ff;--ok:#31c48d;--bad:#ef5b6b;--warn:#f5b642}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;padding-bottom:28px}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(15,20,32,.97);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+header.top .t{flex:1;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--dim)}
+.pill b{color:var(--txt)}
+h1{font-size:22px;margin:8px 0 4px}
+h2{font-size:18px;margin:18px 0 8px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 14px}
+.bar{height:7px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#4da3ff,#31c48d);width:0;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.part{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.part .info{flex:1;min-width:0}
+.part .nm{font-weight:700;font-size:16px}
+.part .meta{font-size:13px;color:var(--dim);margin-top:2px}
+.btn{background:var(--acc);color:#04121f;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);font-weight:600}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.qnum{font-size:13px;color:var(--dim);letter-spacing:.3px;text-transform:uppercase}
+.q{font-size:18px;font-weight:650;margin:6px 0 6px;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);border:1.5px solid var(--line);color:var(--txt);border-radius:13px;padding:13px 14px;margin-bottom:9px;font-size:16px;font-family:inherit;line-height:1.4}
+.opt .k{display:inline-block;width:22px;height:22px;border-radius:6px;background:#2f3b52;color:var(--dim);font-size:12px;font-weight:700;text-align:center;line-height:22px;margin-right:9px}
+.opt.right{border-color:var(--ok);background:rgba(49,196,141,.14)}
+.opt.right .k{background:var(--ok);color:#04121f}
+.opt.wrong{border-color:var(--bad);background:rgba(239,91,107,.14)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.why{border-left:3px solid var(--ok);background:rgba(49,196,141,.08);border-radius:0 12px 12px 0;padding:10px 12px;font-size:15px;margin:4px 0 12px}
+.why.bad{border-color:var(--bad);background:rgba(239,91,107,.08)}
+.nav{display:flex;gap:8px;margin-top:6px}
+.nav .btn{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.grid button{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:14px;font-weight:700;font-family:inherit}
+.grid button.ok{background:rgba(49,196,141,.25);border-color:var(--ok);color:#b6f2d8}
+.grid button.no{background:rgba(239,91,107,.25);border-color:var(--bad);color:#ffc9cf}
+.grid button.cur{outline:2px solid var(--acc)}
+.score{font-size:40px;font-weight:800;margin:4px 0}
+.wrongitem{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;font-size:15px}
+.wrongitem .qq{font-weight:650;margin-bottom:6px}
+.wrongitem .yours{color:var(--bad);font-size:14px}
+.wrongitem .right{color:var(--ok);font-size:14px;margin-top:3px}
+.wrongitem .ex{color:var(--dim);font-size:14px;margin-top:6px}
+.hide{display:none!important}
+.foot{color:var(--dim);font-size:12px;text-align:center;margin-top:18px}
+</style></head>
+<body>
+<header class="top"><div class="t" id="ht">Joint Movements</div><div id="hp"></div></header>
+<div class="bar" style="margin:0"><i id="bar"></i></div>
+<div class="wrap" id="app"></div>
+<script>var PARTS=[{"id":"neck","name":"Neck & Spine","questions":[{"p":"neck","q":"In the lecture, neck flexion is done by:","o":["Looking at your toes","Looking straight ahead","Looking at the ceiling","Tilting the head to the shoulder"],"a":0,"w":"Neck flexion = look at toes. Looking straight is extension; the ceiling is hyperextension; tilting to the shoulder is lateral flexion."},{"p":"neck","q":"Neck extension is described in the lecture as:","o":["Look at toes","Look straight","Look at ceiling","Tilt head to shoulder"],"a":1,"w":"Extension of the neck = look straight. Looking at the ceiling is hyperextension, not extension."},{"p":"neck","q":"Which neck movement is \"look at the ceiling\"?","o":["Flexion","Extension","Hyperextension","Lateral flexion"],"a":2,"w":"Hyperextension of the neck = look at the ceiling. Extension is only looking straight."},{"p":"neck","q":"\"Look ahead, then tilt the head to the shoulder\" describes which neck movement?","o":["Rotation","Lateral flexion","Hyperextension","Extension"],"a":1,"w":"Lateral flexion of the neck = look ahead and tilt the head to the shoulder."},{"p":"neck","q":"The lecture lists all of these neck movements EXCEPT:","o":["Flexion","Lateral flexion","Rotation","Hyperextension"],"a":2,"w":"The neck list is flexion, extension, hyperextension and lateral flexion. Rotation is listed for the spine (twist from the waist), not for the neck."},{"p":"neck","q":"Spine flexion is done by:","o":["Bending forward from the waist","Bending backward","Bending to the side","Twisting from the waist"],"a":0,"w":"Spine flexion = bend forward from the waist. Backward is hyperextension, to the side is lateral flexion, twisting is rotation."},{"p":"neck","q":"\"Twist from the waist\" is which spine movement?","o":["Lateral flexion","Rotation","Hyperextension","Extension"],"a":1,"w":"Rotation of the spine = twist from the waist."},{"p":"neck","q":"Which spine movement is \"bend backward\"?","o":["Extension","Flexion","Hyperextension","Rotation"],"a":2,"w":"Bending backward is hyperextension; extension is only straightening."},{"p":"neck","q":"According to the lecture, lateral flexion is a movement of which two joints?","o":["Neck and spine","Shoulder and hip","Wrist and fingers","Knee and ankle"],"a":0,"w":"Lateral flexion is listed for the neck (tilt head to shoulder) and the spine (bend to side). No other joint in the lecture has lateral flexion."},{"p":"neck","q":"Spine extension is described as:","o":["Straighten","Bend forward","Bend backward","Bend to side"],"a":0,"w":"Spine extension = straighten (\"adjust yourself\"). Bending forward is flexion, backward is hyperextension."}]},{"id":"shoulder","name":"Shoulder","questions":[{"p":"shoulder","q":"\"Raise the arm forward and overhead\" is which shoulder movement?","o":["Flexion","Extension","Abduction","Adduction"],"a":0,"w":"Shoulder flexion = raise the arm forward and overhead."},{"p":"shoulder","q":"Shoulder extension is done by:","o":["Returning the arm to the side","Raising the arm forward","Raising the arm sideways","Moving the arm in a circle"],"a":0,"w":"Shoulder extension = return the arm to the side."},{"p":"shoulder","q":"\"Raise the arm sideways above the head, palm away from the head\" is:","o":["Flexion","Abduction","Adduction","External rotation"],"a":1,"w":"Shoulder abduction = raise the arm sideways above the head with the palm away from the head."},{"p":"shoulder","q":"\"Return the arm and bring it across the chest\" is:","o":["Extension","Abduction","Adduction","Internal rotation"],"a":2,"w":"Shoulder adduction = return and bring the arm across the chest. Extension only returns it to the side."},{"p":"shoulder","q":"In shoulder internal rotation, with the elbow flexed, the fingers point:","o":["Toward the floor","Toward the ceiling","Toward the head","Toward the opposite shoulder"],"a":0,"w":"Internal rotation: elbow flexed, thumb turned inward and back, fingers to the floor."},{"p":"shoulder","q":"In shoulder external rotation, with the elbow flexed, the thumb is:","o":["Lateral to the head","Pointing to the floor","Behind the back","Across the chest"],"a":0,"w":"External rotation: elbow flexed, thumb lateral to the head, fingers up."},{"p":"shoulder","q":"\"Move the arm in a full circle\" is which shoulder movement?","o":["Rotation","Circumduction","Abduction","Flexion"],"a":1,"w":"Circumduction = a full circle, which combines flexion, extension, abduction and adduction."},{"p":"shoulder","q":"Which two shoulder movements are described with the elbow flexed?","o":["Internal and external rotation","Flexion and extension","Abduction and adduction","Circumduction and extension"],"a":0,"w":"Both internal and external rotation of the shoulder are done with the elbow flexed."},{"p":"shoulder","q":"The lecture lists all of these shoulder movements EXCEPT:","o":["Extension","Hyperextension","Circumduction","Adduction"],"a":1,"w":"The shoulder list is flexion, extension, abduction, adduction, internal and external rotation, and circumduction. Hyperextension is listed for other joints such as the elbow, wrist and hip, not the shoulder."},{"p":"shoulder","q":"Which shoulder movement is done with the palm turned away from the head?","o":["Abduction","Adduction","Flexion","Extension"],"a":0,"w":"Abduction of the shoulder: raise the arm sideways above the head, palm away from the head."}]},{"id":"elbow","name":"Elbow & Forearm","questions":[{"p":"elbow","q":"Elbow flexion is done by:","o":["Bending the elbow","Straightening the elbow","Turning the palm up","Turning the palm down"],"a":0,"w":"Elbow flexion = bend the elbow."},{"p":"elbow","q":"Elbow extension is done by:","o":["Bending the elbow","Straightening the elbow","Bending the lower arm back","Turning the palm up"],"a":1,"w":"Elbow extension = straighten. Bending the lower arm back is hyperextension."},{"p":"elbow","q":"\"Bend the lower arm back as far as possible\" is:","o":["Flexion","Extension","Hyperextension","Pronation"],"a":2,"w":"Elbow hyperextension = bend the lower arm back as far as possible."},{"p":"elbow","q":"Palm up is which movement?","o":["Supination","Pronation","Flexion","Extension"],"a":0,"w":"Supination = palm up (the lecture's trick: hold soup). Pronation = palm down."},{"p":"elbow","q":"Palm down is which movement?","o":["Supination","Pronation","Hyperextension","Adduction"],"a":1,"w":"Pronation = palm down."},{"p":"elbow","q":"Which pair of movements belongs to the elbow and forearm?","o":["Supination and pronation","Inversion and eversion","Dorsiflexion and plantar flexion","Abduction and adduction"],"a":0,"w":"The elbow and forearm list is flexion, extension, hyperextension, supination and pronation. Inversion/eversion belong to the foot, dorsiflexion/plantar flexion to the ankle."},{"p":"elbow","q":"The lecture's memory trick \"hold soup\" is for which movement?","o":["Supination","Pronation","Extension","Circumduction"],"a":0,"w":"Supination = hold soup, palm up."},{"p":"elbow","q":"Which movement turns the palm from up to down?","o":["Pronation","Supination","Hyperextension","Flexion"],"a":0,"w":"Pronation turns the palm downward; supination turns it upward."},{"p":"elbow","q":"The lecture lists all of these elbow movements EXCEPT:","o":["Hyperextension","Supination","Rotation","Pronation"],"a":2,"w":"The elbow list is flexion, extension, hyperextension, supination and pronation. Rotation is described for the shoulder and the spine, not the elbow."},{"p":"elbow","q":"Pronation and supination are described by the position of the:","o":["Palm","Elbow angle","Thumb only","Shoulder"],"a":0,"w":"In the lecture both are described by the palm: supination palm up, pronation palm down."}]},{"id":"wrist","name":"Wrist, Fingers & Thumb","questions":[{"p":"wrist","q":"Wrist flexion is done by:","o":["Bending the wrist forward","Straightening the wrist","Moving the hand toward the thumb","Moving the hand toward the little finger"],"a":0,"w":"Wrist flexion = bend forward."},{"p":"wrist","q":"Which wrist movement puts the fingers, wrist and arm in the same plane?","o":["Flexion","Extension","Hyperextension","Abduction"],"a":1,"w":"Wrist extension = straight, with fingers, wrist and arm in the same plane."},{"p":"wrist","q":"\"The back of the hand as far back as possible\" is which wrist movement?","o":["Flexion","Extension","Hyperextension","Abduction"],"a":2,"w":"Wrist hyperextension = back of the hand as far back as possible."},{"p":"wrist","q":"According to the lecture, wrist abduction moves the hand:","o":["Toward the thumb","Toward the 5th finger","Toward the floor","Toward the elbow"],"a":0,"w":"In this lecture wrist abduction is toward the thumb, and adduction is toward the 5th finger. Use the file's wording."},{"p":"wrist","q":"Wrist adduction moves the hand:","o":["Toward the thumb","Toward the 5th finger","Away from the body","Toward the ceiling"],"a":1,"w":"Wrist adduction = laterally toward the 5th finger."},{"p":"wrist","q":"\"Make a fist\" is which movement of the fingers?","o":["Flexion","Extension","Abduction","Circumduction"],"a":0,"w":"Finger flexion = make a fist."},{"p":"wrist","q":"\"Spread the fingers, thumb out\" is:","o":["Abduction","Adduction","Extension","Hyperextension"],"a":0,"w":"Finger abduction = spread the fingers with the thumb out; adduction brings them together."},{"p":"wrist","q":"Circumduction of the fingers means:","o":["Circles","Making a fist","Spreading the fingers","Bending back"],"a":0,"w":"Finger circumduction = moving them in circles."},{"p":"wrist","q":"In which joint is abduction described as moving toward the thumb?","o":["Wrist","Shoulder","Hip","Fingers"],"a":0,"w":"The wrist: abduction toward the thumb, adduction toward the 5th finger. For the shoulder and hip, abduction is away from the midline."},{"p":"wrist","q":"The lecture lists all of these wrist movements EXCEPT:","o":["Hyperextension","Abduction","Circumduction","Adduction"],"a":2,"w":"The wrist list is flexion, extension, hyperextension, abduction and adduction. Circumduction is listed for the shoulder and the fingers, not the wrist."}]},{"id":"hip","name":"Hip & Knee","questions":[{"p":"hip","q":"Hip flexion is done by moving the leg:","o":["Forward","Backward","Away from the body","Toward the other leg"],"a":0,"w":"Hip flexion = leg forward."},{"p":"hip","q":"\"Back beside the other leg\" is which hip movement?","o":["Flexion","Extension","Hyperextension","Adduction"],"a":1,"w":"Hip extension = back beside the other leg. Leg backwards is hyperextension."},{"p":"hip","q":"\"The leg backwards\" is which hip movement?","o":["Extension","Hyperextension","Flexion","Abduction"],"a":1,"w":"Hip hyperextension = leg backwards. Extension only returns it beside the other leg."},{"p":"hip","q":"\"The leg away from the body\" is:","o":["Abduction","Adduction","Flexion","Extension"],"a":0,"w":"Hip abduction = leg away from the body."},{"p":"hip","q":"\"Back to the middle and beyond if possible\" is:","o":["Abduction","Adduction","Hyperextension","Rotation"],"a":1,"w":"Hip adduction = back to the middle and beyond if possible."},{"p":"hip","q":"Knee flexion is done by moving the heel:","o":["Toward the back of the thigh","Toward the floor","Away from the body","Toward the other knee"],"a":0,"w":"Knee flexion = heel toward the back of the thigh."},{"p":"hip","q":"Knee extension is done by:","o":["Returning the leg to the floor","Bending the knee","Moving the heel to the thigh","Lifting the leg forward"],"a":0,"w":"Knee extension = return the leg to the floor."},{"p":"hip","q":"Which movements does the lecture give for the knee?","o":["Flexion and extension only","Flexion, extension and hyperextension","Flexion, extension and rotation","Flexion, abduction and adduction"],"a":0,"w":"Only flexion (heel toward the back of the thigh) and extension (return the leg to the floor). No hyperextension or rotation is listed for the knee."},{"p":"hip","q":"The lecture lists all of these hip movements EXCEPT:","o":["Hyperextension","Abduction","Rotation","Adduction"],"a":2,"w":"The hip list is flexion, extension, hyperextension, abduction and adduction. Rotation is described for the shoulder and the spine, not the hip."},{"p":"hip","q":"\"Return the leg to the floor\" is the extension of which joint?","o":["Knee","Hip","Ankle","Shoulder"],"a":0,"w":"That is knee extension. Hip extension is back beside the other leg."}]},{"id":"ankle","name":"Ankle & Foot","questions":[{"p":"ankle","q":"Dorsiflexion means the toes move:","o":["Up","Down","Inward","Outward"],"a":0,"w":"Dorsiflexion = toes up (the dorsum of the foot toward the shin)."},{"p":"ankle","q":"Plantar flexion means the toes move:","o":["Up","Down","Toward the midline","Away from the midline"],"a":1,"w":"Plantar flexion = toes down."},{"p":"ankle","q":"\"The sole toward the midline\" is:","o":["Inversion","Eversion","Dorsiflexion","Plantar flexion"],"a":0,"w":"Inversion = sole toward the midline; eversion = sole away from it."},{"p":"ankle","q":"\"The sole away from the midline\" is:","o":["Inversion","Eversion","Abduction","Pronation"],"a":1,"w":"Eversion = sole away from the midline."},{"p":"ankle","q":"\"Curl the toes\" is which movement?","o":["Flexion","Extension","Abduction","Adduction"],"a":0,"w":"Toe flexion = curl the toes."},{"p":"ankle","q":"\"Spread the toes\" is:","o":["Abduction","Adduction","Extension","Eversion"],"a":0,"w":"Toe abduction = spread; adduction = bring together."},{"p":"ankle","q":"The lecture lists all of these ankle and foot movements EXCEPT:","o":["Dorsiflexion","Eversion","Rotation","Plantar flexion"],"a":2,"w":"The ankle and foot list is dorsiflexion, plantar flexion, inversion, eversion, plus toe flexion, extension, abduction and adduction. Rotation is not listed for the ankle."},{"p":"ankle","q":"Dorsiflexion and plantar flexion belong to which joint?","o":["Ankle","Knee","Hip","Wrist"],"a":0,"w":"Both are ankle movements. The knee has only flexion and extension in this lecture."},{"p":"ankle","q":"Inversion and eversion are described by the position of the:","o":["Sole of the foot","Heel","Toes","Ankle bone"],"a":0,"w":"Both describe the sole: inversion toward the midline, eversion away from it."},{"p":"ankle","q":"Which joint's flexion is \"curl the toes\"?","o":["Toes of the foot","Ankle","Knee","Fingers"],"a":0,"w":"Toe flexion. The ankle's own flexion is described as dorsiflexion and plantar flexion (toes up, toes down)."}]},{"id":"mix","name":"Confusions","questions":[{"p":"mix","q":"According to the lecture, circumduction is listed for which joints?","o":["Shoulder and fingers","Hip and knee","Wrist and ankle","Neck and spine"],"a":0,"w":"The shoulder moves the arm in a full circle and the fingers move in circles. No other joint in the lecture has circumduction."},{"p":"mix","q":"Hyperextension is listed for all of these joints EXCEPT:","o":["Neck","Elbow","Hip","Knee"],"a":3,"w":"The knee has only flexion and extension. Hyperextension is listed for the neck, spine, elbow, wrist, fingers and hip."},{"p":"mix","q":"Which movement is listed for the shoulder but NOT for the hip in this lecture?","o":["Circumduction","Abduction","Hyperextension","Adduction"],"a":0,"w":"The hip list stops at flexion, extension, hyperextension, abduction and adduction. Circumduction is a shoulder (and finger) movement here."},{"p":"mix","q":"Which movement does the hip have that the knee does not, according to the lecture?","o":["Hyperextension","Flexion","Extension","Returning the leg to the floor"],"a":0,"w":"Hip: flexion, extension, hyperextension, abduction, adduction. Knee: flexion and extension only."},{"p":"mix","q":"Supination and pronation are movements of which joint?","o":["Elbow and forearm","Wrist","Shoulder","Fingers"],"a":0,"w":"They sit with the elbow and forearm movements: supination palm up, pronation palm down."},{"p":"mix","q":"Which joint's extension puts the fingers, wrist and arm in the same plane?","o":["Wrist","Elbow","Shoulder","Fingers"],"a":0,"w":"That is wrist extension. Elbow extension is just straightening."},{"p":"mix","q":"\"Bend forward from the waist\" is flexion of which joint?","o":["Spine","Neck","Hip","Shoulder"],"a":0,"w":"Spine flexion = bend forward from the waist. Hip flexion is the leg forward."},{"p":"mix","q":"Which movement is listed for the fingers but NOT for the wrist?","o":["Circumduction","Abduction","Adduction","Hyperextension"],"a":0,"w":"The wrist list has no circumduction; the fingers move in circles."},{"p":"mix","q":"\"Toes up\" and \"toes down\" are the flexion movements of which joint?","o":["Ankle","Knee","Hip","Fingers"],"a":0,"w":"Dorsiflexion (toes up) and plantar flexion (toes down) are the ankle's movements."},{"p":"mix","q":"In this lecture, rotation is a movement of which joints?","o":["Shoulder and spine","Neck and knee","Hip and elbow","Wrist and ankle"],"a":0,"w":"Internal and external rotation of the shoulder, and rotation (twist from the waist) of the spine. The neck, elbow, hip, knee, wrist and ankle lists have no rotation."}]}];</script>
+<script>var KEY='romjoints-v2';
+var S;try{S=JSON.parse(localStorage.getItem(KEY))||{ans:{}}}catch(e){S={ans:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function P(id){return PARTS.filter(function(p){return p.id===id})[0]}
+function key(pid,i){return pid+':'+i}
+function ansOf(pid,i){var v=S.ans[key(pid,i)];return (v===undefined||v===null)?null:v}
+function stats(p){var s=0,c=0;p.questions.forEach(function(q,i){var a=ansOf(p.id,i);if(a!==null){s++;if(a===q.a)c++;}});return {solved:s,correct:c,total:p.questions.length}}
+function el(t,c,h){var d=document.createElement(t);if(c)d.className=c;if(h!==undefined)d.innerHTML=h;return d}
+var root=document.getElementById('app'),bar=document.getElementById('bar'),hdr=document.getElementById('ht'),timer=null;
+function clearT(){if(timer){clearTimeout(timer);timer=null}}
+function setHead(t,right){hdr.textContent=t;document.getElementById('hp').innerHTML=right||''}
+
+function home(){
+  clearT();
+  setHead('Body Mechanics · Joint Movements','');
+  root.innerHTML='';
+  var tot=0,sol=0,cor=0;
+  PARTS.forEach(function(p){var s=stats(p);tot+=s.total;sol+=s.solved;cor+=s.correct;});
+  var head=el('div','');
+  head.innerHTML='<h1>Joint by Joint</h1><p class="sub">Dr. Zeinab Gamal · ROM of Each Joint · '+tot+' questions in '+PARTS.length+' parts · answers from the lecture file</p>'
+   +'<div class="card"><div style="display:flex;gap:10px;align-items:baseline"><div style="flex:1"><div class="qnum">Solved</div><div style="font-size:22px;font-weight:800">'+sol+' / '+tot+'</div></div>'
+   +'<div style="text-align:right"><div class="qnum">Correct</div><div style="font-size:22px;font-weight:800;color:var(--ok)">'+cor+'</div></div></div>'
+   +'<div class="bar"><i style="width:'+(tot?sol/tot*100:0)+'%"></i></div></div>';
+  root.appendChild(head);
+  PARTS.forEach(function(p){
+    var s=stats(p),row=el('div','part');
+    row.innerHTML='<div class="info"><div class="nm">'+p.name+'</div>'
+      +'<div class="meta">'+s.solved+' / '+s.total+' solved · <span style="color:var(--ok)">'+s.correct+' correct</span></div></div>';
+    var b=el('button','btn sm',s.solved?'Continue':'Start');
+    b.onclick=function(){start(p.id,firstUnanswered(p.id))};
+    row.appendChild(b);root.appendChild(row);
+  });
+  var rf=el('button','btn ghost','Clear all answers');
+  rf.style.width='100%';rf.style.marginTop='6px';
+  rf.onclick=function(){if(confirm('Clear all answers and scores?')){S={ans:{}};save();home();}};
+  root.appendChild(rf);
+  root.appendChild(el('div','foot','Made for Youssef · works offline · progress saved on this phone'));
+  bar.style.width='0%';
+}
+function firstUnanswered(pid){var p=P(pid);for(var i=0;i<p.questions.length;i++){if(ansOf(pid,i)===null)return i}return 0}
+
+var cur={pid:null,i:0};
+function start(pid,i){cur.pid=pid;cur.i=i;quiz();}
+
+function quiz(){
+  clearT();
+  var p=P(cur.pid),q=p.questions[cur.i],s=stats(p);
+  setHead(p.name,'<span class="pill">'+s.correct+' ✓ · '+(cur.i+1)+'/'+s.total+'</span>');
+  bar.style.width=(s.solved/s.total*100)+'%';
+  root.innerHTML='';
+  var c=el('div','card');
+  var body='<div class="qnum">'+p.name+' · Q'+(cur.i+1)+' of '+s.total+'</div><div class="q">'+q.q+'</div>';
+  c.innerHTML=body;
+  var chosen=ansOf(cur.pid,cur.i);
+  var letters=['A','B','C','D'];
+  q.o.forEach(function(txt,idx){
+    var b=el('button','opt','<span class="k">'+letters[idx]+'</span>'+txt);
+    if(chosen!==null){
+      if(idx===q.a)b.className='opt right';
+      else if(idx===chosen)b.className='opt wrong';
+      else b.className='opt dim';
+    }else{
+      b.onclick=function(){pick(idx)};
+    }
+    c.appendChild(b);
+  });
+  if(chosen!==null){
+    var w=el('div','why'+(chosen===q.a?'':' bad'));
+    w.innerHTML=(chosen===q.a?'<b style="color:var(--ok)">Correct</b>':'<b style="color:var(--bad)">Wrong</b>')+' — '+(chosen===q.a?'':'The correct answer: <b>'+q.o[q.a]+'</b><br>')+q.w;
+    c.appendChild(w);
+  }
+  root.appendChild(c);
+  var nav=el('div','nav');
+  var prev=el('button','btn ghost','← Previous');
+  prev.onclick=function(){clearT();if(cur.i>0){cur.i--;quiz();}};
+  if(cur.i===0)prev.style.opacity=.4;
+  var panel=el('button','btn ghost','Questions');
+  panel.onclick=function(){clearT();panelView()};
+  var next=el('button','btn','Next →');
+  next.onclick=function(){clearT();go(cur.i+1)};
+  nav.appendChild(prev);nav.appendChild(panel);nav.appendChild(next);
+  root.appendChild(nav);
+  if(chosen!==null){
+    var rr=el('button','btn ghost sm','Reset this question');
+    rr.style.marginTop='10px';rr.style.width='100%';
+    rr.onclick=function(){delete S.ans[key(cur.pid,cur.i)];save();quiz();};
+    root.appendChild(rr);
+  }
+  window.scrollTo(0,0);
+}
+function go(i){var p=P(cur.pid);if(i>=p.questions.length){result(cur.pid);}else{cur.i=i;quiz();}}
+function pick(idx){
+  var p=P(cur.pid),q=p.questions[cur.i];
+  if(ansOf(cur.pid,cur.i)!==null)return;
+  S.ans[key(cur.pid,cur.i)]=idx;save();
+  quiz();
+  var ok=idx===q.a;
+  timer=setTimeout(function(){timer=null;go(cur.i+1)},ok?1300:2600);
+}
+function panelView(){
+  var p=P(cur.pid);
+  setHead(p.name+' · All questions','<span class="pill">'+stats(p).correct+' ✓</span>');
+  root.innerHTML='';
+  var c=el('div','card');
+  c.innerHTML='<div class="qnum" style="margin-bottom:10px">Tap a number to jump · green correct, red wrong</div>';
+  var g=el('div','grid');
+  p.questions.forEach(function(q,i){
+    var a=ansOf(p.id,i);
+    var b=el('button',a===null?'':(a===q.a?'ok':'no'),''+(i+1));
+    if(i===cur.i)b.className+=' cur';
+    b.onclick=function(){cur.i=i;quiz();};
+    g.appendChild(b);
+  });
+  c.appendChild(g);root.appendChild(c);
+  var back=el('button','btn ghost','Back to the question');
+  back.style.width='100%';back.onclick=function(){quiz()};
+  root.appendChild(back);
+  var res=el('button','btn','Finish and see the score');
+  res.style.width='100%';res.style.marginTop='8px';res.onclick=function(){result(cur.pid)};
+  root.appendChild(res);
+}
+function result(pid){
+  clearT();
+  var p=P(pid),s=stats(p);
+  setHead(p.name+' · Result','<span class="pill">'+s.correct+'/'+s.total+'</span>');
+  root.innerHTML='';
+  var pc=s.total?Math.round(s.correct/s.total*100):0;
+  var c=el('div','card');
+  c.innerHTML='<div class="qnum">'+p.name+'</div><div class="score" style="color:'+(pc>=70?'var(--ok)':pc>=50?'var(--warn)':'var(--bad)')+'">'+s.correct+' / '+s.total+'</div>'
+   +'<div class="sub" style="margin:0">'+pc+'% · '+s.solved+' answered</div>';
+  root.appendChild(c);
+  var wrongs=[];
+  p.questions.forEach(function(q,i){var a=ansOf(pid,i);if(a!==null&&a!==q.a)wrongs.push({i:i,q:q,a:a});});
+  if(wrongs.length){
+    root.appendChild(el('h2','','Wrong ('+wrongs.length+')'));
+    wrongs.forEach(function(w){
+      var d=el('div','wrongitem');
+      d.innerHTML='<div class="qq">Q'+(w.i+1)+'. '+w.q.q+'</div><div class="yours">Your answer: '+w.q.o[w.a]+'</div>'
+        +'<div class="right">Correct: '+w.q.o[w.q.a]+'</div><div class="ex">'+w.q.w+'</div>';
+      root.appendChild(d);
+    });
+    var again=el('button','btn','Redo only the wrong ones ('+wrongs.length+')');
+    again.style.width='100%';
+    again.onclick=function(){
+      wrongs.forEach(function(w){delete S.ans[key(pid,w.i)];});
+      save();cur.pid=pid;cur.i=wrongs[0].i;quiz();
+    };
+    root.appendChild(again);
+  }else{
+    root.appendChild(el('div','card','<div style="color:var(--ok);font-weight:700">All correct in this part 👏</div>'));
+  }
+  var row=el('div','nav');row.style.marginTop='10px';
+  var rs=el('button','btn ghost','Reset the part');
+  rs.onclick=function(){if(confirm('Reset the answers of this part?')){p.questions.forEach(function(q,i){delete S.ans[key(pid,i)]});save();home();}};
+  var bh=el('button','btn','All parts');
+  bh.onclick=home;
+  row.appendChild(rs);row.appendChild(bh);root.appendChild(row);
+  window.scrollTo(0,0);
+}
+home();
+</script>
+</body></html>
