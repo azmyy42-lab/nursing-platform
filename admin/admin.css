@@ -27,3 +27,13 @@
 .seg{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;font-size:13px;color:var(--text);font-family:inherit;cursor:pointer}
 .seg.on{background:#e8f4f5;border-color:#cfe7e9;color:var(--teal);font-weight:700}
 .muted{color:var(--muted);font-size:12.5px}
+
+/* inline add/edit form */
+.formrow{background:#f7fbfb;border:1px dashed #bfe0e2;border-radius:12px;padding:12px;margin:8px 0}
+.formrow .rowline{margin-bottom:8px}
+.formrow .field{margin-bottom:8px}
+.addbtn{background:#e8f4f5;border:1px solid #cfe7e9;color:var(--teal);font-family:inherit;font-weight:700;
+  font-size:13px;border-radius:10px;padding:6px 11px;cursor:pointer}
+.addbtn:active{background:#d9edef}
+.sechead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sechead h2{margin:0}

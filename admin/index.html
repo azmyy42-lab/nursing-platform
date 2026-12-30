@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#076973">
 <title data-i18n="admin_title">لوحة التحكم</title>
-<link rel="stylesheet" href="../assets/site.css?v=7">
+<link rel="stylesheet" href="../assets/site.css?v=8">
 <link rel="stylesheet" href="admin.css">
-<script src="../assets/i18n.js?v=7"></script>
+<script src="../assets/i18n.js?v=8"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -25,11 +25,11 @@
   <div class="empty" data-i18n="loading">بيحمّل…</div>
 </main>
 
-<script src="../assets/sb.js?v=7"></script>
+<script src="../assets/sb.js?v=8"></script>
 <script>
 (function(){
   var APP = document.getElementById("app");
-  var state = { user: null, subjects: [], items: [], accounts: [], open: true, view: "semesters", sem: 4, subject: null, msg: null, msgType: "", mode: "signin" };
+  var state = { user: null, subjects: [], items: [], accounts: [], open: true, view: "semesters", sem: 4, subject: null, msg: null, msgType: "", mode: "signin", edit: null, editSubject: null };
   var KINDS = ["lecture","handout","exam"];
 
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
@@ -124,7 +124,7 @@
     var out = '<div class="adm-head"><h1>' + esc(t("admin_title","Admin")) + '</h1>' +
       '<button class="btn sm ghost2" id="out">' + esc(t("admin_signout","Sign out")) + '</button></div>' +
       '<p class="muted" style="margin:-6px 0 12px">' + esc(t("admin_signed_as","")) + ' ' + esc(state.user.email) + '</p>';
-    out += '<div class="card"><h2>' + esc(t("admin_content_open","Content")) + '</h2>' +
+    out += '<div class="card"><h2>' + esc(t("admin_content","Content")) + '</h2>' +
       '<div class="rowline"><button class="seg ' + (state.open ? "on" : "") + '" id="lock">' +
       esc(state.open ? t("admin_content_open","Open") : t("admin_content_locked","Locked")) + '</button>' +
       '<span class="muted" style="flex:1">' + esc(t("admin_content_hint","")) + '</span></div></div>';
@@ -147,6 +147,13 @@
       '<button class="btn sm ghost2" id="back">' + esc(t("admin_back","Back")) + '</button></div>';
     out += '<div class="card"><h2>' + esc(t("admin_subjects","Subjects")) + '</h2>';
     list.forEach(function(s){
+      if (state.editSubject && state.editSubject.id === s.id) {
+        out += '<div class="formrow"><label class="field"><span>' + esc(t("admin_code","Code")) + '</span><input id="s-code" value="' + esc(s.code) + '"></label>' +
+          '<label class="field"><span>' + esc(t("admin_name","Name")) + '</span><input id="s-name" value="' + esc(s.name) + '"></label>' +
+          '<div class="rowline"><button class="btn sm" id="s-save">' + esc(t("admin_save_item","Save")) + '</button>' +
+          '<button class="btn sm ghost2" id="s-cancel">' + esc(t("admin_cancel_item","Cancel")) + '</button></div></div>';
+        return;
+      }
       out += '<div class="item" data-sid="' + s.id + '"><span class="chip small code">' + esc(s.code) + '</span>' +
         '<span class="grow"><span class="t">' + esc(s.name) + '</span><span class="s">' + esc(s.slug) + '</span></span>' +
         '<span class="acts"><button class="btn xs ghost2" data-open="' + s.id + '">' + esc(t("admin_items","Content")) + '</button>' +
@@ -176,6 +183,17 @@
     return out;
   }
 
+  function itemForm(kind){
+    var ed = state.edit;
+    var isEdit = ed && ed.id;
+    return '<div class="formrow" data-form="' + kind + '">' +
+      '<label class="field"><span>' + esc(t("admin_item_title","Title")) + '</span><input id="f-title" value="' + esc(isEdit ? ed.title : "") + '"></label>' +
+      '<label class="field"><span>' + esc(t("admin_link","Link")) + '</span><input id="f-url" type="url" inputmode="url" placeholder="https://…" value="' + esc(isEdit ? (ed.url || "") : "") + '"></label>' +
+      (isEdit ? '' : '<label class="field"><span>' + esc(t("admin_file","File")) + '</span><input id="f-file" type="file"></label>') +
+      '<div class="rowline"><button class="btn sm" id="f-save">' + esc(t("admin_save_item","Save")) + '</button>' +
+      '<button class="btn sm ghost2" id="f-cancel">' + esc(t("admin_cancel_item","Cancel")) + '</button></div></div>';
+  }
+
   function itemsView(){
     var s = state.subject;
     var out = '<div class="adm-head"><h1>' + esc(s.name) + '</h1>' +
@@ -183,8 +201,9 @@
       '<div class="pill-row"><span class="chip teal"><b>' + esc(s.code) + '</b></span><span class="chip">' + esc(t("sem" + s.semester, "")) + '</span></div>';
     KINDS.forEach(function(kind){
       var list = state.items.filter(function(x){ return x.kind === kind; });
-      out += '<div class="card"><h2>' + esc(t("kind_" + kind, kind)) + ' · ' + toArDigits(list.length) + '</h2>';
-      list.forEach(function(it, i){
+      out += '<div class="card"><div class="sechead"><h2>' + esc(t("kind_" + kind, kind)) + ' · ' + toArDigits(list.length) + '</h2>' +
+        '<button class="addbtn" data-addkind="' + kind + '">+ ' + esc(t("admin_add_item","Add")) + '</button></div>';
+      list.forEach(function(it){
         var link = it.url || (it.file_path ? sbFileUrl(it.file_path) : "");
         out += '<div class="item"><span class="grow"><span class="t">' + esc(it.title) + '</span>' +
           '<span class="s">' + esc(it.file_path || it.url || "") + '</span></span><span class="acts">' +
@@ -195,16 +214,9 @@
           '<button class="btn xs danger" data-idel="' + it.id + '">' + esc(t("admin_delete","Delete")) + '</button>' +
           '</span></div>';
       });
+      if (state.edit && state.edit.kind === kind) out += itemForm(kind);
       out += '</div>';
     });
-    out += '<div class="card"><h2>' + esc(t("admin_new_item","Add item")) + '</h2>' +
-      '<label class="field"><span>' + esc(t("admin_kind","Kind")) + '</span><select id="ik">' +
-      KINDS.map(function(k){ return '<option value="' + k + '">' + esc(t("kind_" + k, k)) + '</option>'; }).join("") + '</select></label>' +
-      '<label class="field"><span>' + esc(t("admin_item_title","Title")) + '</span><input id="it" placeholder="' + esc(t("admin_item_title","Title")) + '"></label>' +
-      '<label class="field"><span>' + esc(t("admin_link","Link")) + '</span><input id="iu" type="url" inputmode="url" placeholder="https://…"></label>' +
-      '<label class="field"><span>' + esc(t("admin_file","File")) + '</span><input id="if" type="file"></label>' +
-      '<button class="btn" id="additem">' + esc(t("admin_add","Add")) + '</button>' +
-      '<p class="muted" style="margin-top:8px">' + esc(t("admin_or","or")) + '</p></div>';
     return out;
   }
 
@@ -236,15 +248,25 @@
       });
     });
     document.querySelectorAll("[data-edit]").forEach(function(el){
-      el.addEventListener("click", async function(){
+      el.addEventListener("click", function(){
         var s = state.subjects.filter(function(x){ return x.id === el.getAttribute("data-edit"); })[0];
-        var code = prompt(t("admin_code","Code"), s.code); if (code === null) return;
-        var name = prompt(t("admin_name","Name"), s.name); if (name === null) return;
-        var r = await window.SB.from("subjects").update({ code: code.trim(), name: name.trim() }).eq("id", s.id);
-        if (r.error) { flash("err", r.error.message); } else { flash("ok", t("admin_saved","Saved")); }
-        await loadAll(); render();
+        state.editSubject = { id: s.id };
+        state.msg = null;
+        render();
       });
     });
+    var ss = document.getElementById("s-save");
+    if (ss) ss.addEventListener("click", async function(){
+      var code = document.getElementById("s-code").value.trim();
+      var name = document.getElementById("s-name").value.trim();
+      if (!code || !name) return;
+      var r = await window.SB.from("subjects").update({ code: code, name: name }).eq("id", state.editSubject.id);
+      if (r.error) flash("err", r.error.message); else flash("ok", t("admin_saved","Saved"));
+      state.editSubject = null;
+      await loadAll(); render();
+    });
+    var sc = document.getElementById("s-cancel");
+    if (sc) sc.addEventListener("click", function(){ state.editSubject = null; state.msg = null; render(); });
     document.querySelectorAll("[data-del]").forEach(function(el){
       el.addEventListener("click", async function(){
         if (!confirm(t("admin_confirm_delete","Delete?"))) return;
@@ -273,15 +295,53 @@
       });
     });
     document.querySelectorAll("[data-iedit]").forEach(function(el){
-      el.addEventListener("click", async function(){
+      el.addEventListener("click", function(){
         var it = state.items.filter(function(x){ return x.id === el.getAttribute("data-iedit"); })[0];
-        var title = prompt(t("admin_item_title","Title"), it.title); if (title === null) return;
-        var url = prompt(t("admin_link","Link"), it.url || ""); if (url === null) return;
-        var r = await window.SB.from("content_items").update({ title: title.trim(), url: url.trim() || null }).eq("id", it.id);
-        if (r.error) flash("err", r.error.message); else flash("ok", t("admin_saved","Saved"));
-        await loadAll(); render();
+        state.edit = { kind: it.kind, id: it.id, title: it.title, url: it.url || "" };
+        state.msg = null;
+        render();
       });
     });
+    document.querySelectorAll("[data-addkind]").forEach(function(el){
+      el.addEventListener("click", function(){
+        state.edit = { kind: el.getAttribute("data-addkind"), id: null, title: "", url: "" };
+        state.msg = null;
+        render();
+      });
+    });
+    var fsave = document.getElementById("f-save");
+    if (fsave) fsave.addEventListener("click", async function(){
+      var ed = state.edit; if (!ed) return;
+      var title = document.getElementById("f-title").value.trim();
+      var url = document.getElementById("f-url").value.trim();
+      if (!title) return;
+      fsave.disabled = true;
+      try {
+        if (ed.id) {
+          var r = await window.SB.from("content_items").update({ title: title, url: url || null }).eq("id", ed.id);
+          if (r.error) throw r.error;
+        } else {
+          var file_path = null;
+          var fileEl = document.getElementById("f-file");
+          if (fileEl && fileEl.files && fileEl.files[0]) {
+            var f = fileEl.files[0];
+            var safe = f.name.replace(/[^A-Za-z0-9._-]+/g, "_");
+            file_path = state.subject.slug + "/" + Date.now() + "-" + safe;
+            var up = await window.SB.storage.from("files").upload(file_path, f, { upsert: false });
+            if (up.error) throw up.error;
+          }
+          var pos = state.items.filter(function(x){ return x.kind === ed.kind; }).length;
+          var ins = await window.SB.from("content_items").insert({ subject_id: state.subject.id, kind: ed.kind, title: title, url: url || null, file_path: file_path, position: pos });
+          if (ins.error) throw ins.error;
+        }
+        flash("ok", t("admin_saved","Saved"));
+        state.edit = null;
+      } catch (e) { flash("err", (e && e.message) ? e.message : t("admin_error","Error")); }
+      fsave.disabled = false;
+      await loadAll(); render();
+    });
+    var fcancel = document.getElementById("f-cancel");
+    if (fcancel) fcancel.addEventListener("click", function(){ state.edit = null; state.msg = null; render(); });
     document.querySelectorAll("[data-iup]").forEach(function(el){
       el.addEventListener("click", async function(){
         var dir = parseInt(el.getAttribute("data-dir"),10);
@@ -296,31 +356,7 @@
         await loadAll(); render();
       });
     });
-    var additem = document.getElementById("additem");
-    if (additem) additem.addEventListener("click", async function(){
-      var kind = document.getElementById("ik").value;
-      var title = document.getElementById("it").value.trim();
-      var url = document.getElementById("iu").value.trim();
-      var fileEl = document.getElementById("if");
-      if (!title) return;
-      additem.disabled = true; additem.textContent = t("admin_uploading","…");
-      var file_path = null;
-      try {
-        if (fileEl.files && fileEl.files[0]) {
-          var f = fileEl.files[0];
-          var safe = f.name.replace(/[^A-Za-z0-9._-]+/g, "_");
-          file_path = state.subject.slug + "/" + Date.now() + "-" + safe;
-          var up = await window.SB.storage.from("files").upload(file_path, f, { upsert: false });
-          if (up.error) throw up.error;
-        }
-        var pos = state.items.filter(function(x){ return x.kind === kind; }).length;
-        var r = await window.SB.from("content_items").insert({ subject_id: state.subject.id, kind: kind, title: title, url: url || null, file_path: file_path, position: pos });
-        if (r.error) throw r.error;
-        flash("ok", t("admin_saved","Saved"));
-      } catch (e) { flash("err", (e && e.message) ? e.message : t("admin_error","Error")); }
-      additem.disabled = false;
-      await loadAll(); render();
-    });
+  });
   }
 
   document.addEventListener("DOMContentLoaded", function(){
