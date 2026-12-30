@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#076973">
 <title data-i18n="admin_title">لوحة التحكم</title>
-<link rel="stylesheet" href="../assets/site.css?v=5">
+<link rel="stylesheet" href="../assets/site.css?v=7">
 <link rel="stylesheet" href="admin.css">
-<script src="../assets/i18n.js?v=5"></script>
+<script src="../assets/i18n.js?v=7"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -25,11 +25,11 @@
   <div class="empty" data-i18n="loading">بيحمّل…</div>
 </main>
 
-<script src="../assets/sb.js?v=5"></script>
+<script src="../assets/sb.js?v=7"></script>
 <script>
 (function(){
   var APP = document.getElementById("app");
-  var state = { user: null, subjects: [], items: [], view: "semesters", sem: 4, subject: null, msg: null, msgType: "", mode: "signin" };
+  var state = { user: null, subjects: [], items: [], accounts: [], open: true, view: "semesters", sem: 4, subject: null, msg: null, msgType: "", mode: "signin" };
   var KINDS = ["lecture","handout","exam"];
 
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
@@ -63,6 +63,10 @@
       var it = await c.from("content_items").select("id,subject_id,kind,title,url,file_path,position").eq("subject_id", state.subject.id).order("position");
       state.items = it.data || [];
     }
+    var st = await c.from("settings").select("key,value").eq("key","content_open").maybeSingle();
+    state.open = !st.error && st.data ? st.data.value === "true" : true;
+    var ac = await c.from("profiles").select("id,email,created_at,last_sign_in_at").order("created_at", { ascending: false });
+    state.accounts = ac.error ? [] : (ac.data || []);
   }
 
   /* ---------- render ---------- */
@@ -71,6 +75,7 @@
     if (!state.user) { APP.innerHTML = signInView(); bindSignIn(); return; }
     if (state.view === "semesters") APP.innerHTML = msg + semestersView();
     else if (state.view === "subjects") APP.innerHTML = msg + subjectsView();
+    else if (state.view === "accounts") APP.innerHTML = msg + accountsView();
     else APP.innerHTML = msg + itemsView();
     bind();
   }
@@ -119,6 +124,13 @@
     var out = '<div class="adm-head"><h1>' + esc(t("admin_title","Admin")) + '</h1>' +
       '<button class="btn sm ghost2" id="out">' + esc(t("admin_signout","Sign out")) + '</button></div>' +
       '<p class="muted" style="margin:-6px 0 12px">' + esc(t("admin_signed_as","")) + ' ' + esc(state.user.email) + '</p>';
+    out += '<div class="card"><h2>' + esc(t("admin_content_open","Content")) + '</h2>' +
+      '<div class="rowline"><button class="seg ' + (state.open ? "on" : "") + '" id="lock">' +
+      esc(state.open ? t("admin_content_open","Open") : t("admin_content_locked","Locked")) + '</button>' +
+      '<span class="muted" style="flex:1">' + esc(t("admin_content_hint","")) + '</span></div></div>';
+    out += '<div class="card"><h2>' + esc(t("admin_accounts","Accounts")) + '</h2>' +
+      '<div class="rowline"><span class="muted" style="flex:1">' + esc(t("admin_accounts_title","All accounts")) + ' · ' + toArDigits(state.accounts.length) + '</span>' +
+      '<button class="btn xs ghost2" id="accs">' + esc(t("admin_accounts","Accounts")) + '</button></div></div>';
     out += '<div class="card"><h2>' + esc(t("admin_pick_semester","Pick a semester")) + '</h2>';
     for (var s = 4; s <= 8; s++) {
       var n = state.subjects.filter(function(x){ return x.semester === s; }).length;
@@ -146,6 +158,21 @@
       '<label class="field"><span>' + esc(t("admin_code","Code")) + '</span><input id="nc" placeholder="NUR 203"></label>' +
       '<label class="field"><span>' + esc(t("admin_name","Name")) + '</span><input id="nn" placeholder="Nursing Concept"></label>' +
       '<button class="btn" id="addsubj">' + esc(t("admin_add","Add")) + '</button></div>';
+    return out;
+  }
+
+  function accountsView(){
+    var out = '<div class="adm-head"><h1>' + esc(t("admin_accounts_title","All accounts")) + '</h1>' +
+      '<button class="btn sm ghost2" id="back">' + esc(t("admin_back","Back")) + '</button></div>';
+    out += '<div class="card">';
+    if (!state.accounts.length) out += '<p class="muted">' + esc(t("admin_no_accounts","No accounts yet.")) + '</p>';
+    state.accounts.forEach(function(a){
+      var created = a.created_at ? new Date(a.created_at).toLocaleDateString() : "—";
+      var last = a.last_sign_in_at ? new Date(a.last_sign_in_at).toLocaleString() : t("admin_never","—");
+      out += '<div class="item"><span class="grow"><span class="t">' + esc(a.email || a.id) + '</span>' +
+        '<span class="s">' + esc(t("admin_created","Created")) + ': ' + esc(created) + ' · ' + esc(t("admin_last_seen","Last sign-in")) + ': ' + esc(last) + '</span></span></div>';
+    });
+    out += '</div>';
     return out;
   }
 
@@ -188,6 +215,15 @@
     document.querySelectorAll("[data-sem]").forEach(function(el){
       el.addEventListener("click", async function(e){ e.preventDefault(); state.sem = parseInt(el.getAttribute("data-sem"),10); state.view = "subjects"; await loadAll(); render(); });
     });
+    var lock = document.getElementById("lock");
+    if (lock) lock.addEventListener("click", async function(){
+      var next = state.open ? "false" : "true";
+      var r = await window.SB.from("settings").update({ value: next, updated_at: new Date().toISOString() }).eq("key", "content_open");
+      if (r.error) flash("err", r.error.message); else { state.open = (next === "true"); flash("ok", t("admin_saved","Saved")); }
+      await loadAll(); render();
+    });
+    var accs = document.getElementById("accs");
+    if (accs) accs.addEventListener("click", async function(){ state.view = "accounts"; await loadAll(); render(); });
     var back = document.getElementById("back");
     if (back) back.addEventListener("click", async function(){
       if (state.view === "items") { state.view = "subjects"; state.subject = null; state.items = []; render(); }

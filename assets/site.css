@@ -301,3 +301,18 @@ html.lang-en body{
 html.lang-en .en{text-align:left}
 html.lang-en .row .go,
 html.lang-en .sep{display:inline-block;transform:scaleX(-1)}
+
+/* ---------- cards, fields, messages (account + lock + admin) ---------- */
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--strong)}
+.field{display:block;margin-bottom:10px}
+.field span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--text)}
+.msg{font-size:12.5px;padding:9px 11px;border-radius:10px;margin-bottom:10px}
+.msg.ok{background:#eef8ef;color:#1d7a3a;border:1px solid #bfe3c6}
+.msg.err{background:#fdecec;color:#c0392b;border:1px solid #f3c6c6}
+.muted{color:var(--muted);font-size:12.5px}
+.lockbox{text-align:center;padding:26px 16px}
+.lockbox .lockicon{font-size:30px;line-height:1}
+.lockbox h2{font-size:17px;margin:10px 0 6px;color:var(--strong)}
+.lockbox p{color:var(--muted);font-size:13.5px;margin:0 0 16px;line-height:1.6}
