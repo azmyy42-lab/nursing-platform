@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#076973">
 <title data-i18n="admin_title">لوحة التحكم</title>
-<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="../assets/site.css?v=4">
 <link rel="stylesheet" href="admin.css">
-<script src="../assets/i18n.js?v=3"></script>
+<script src="../assets/i18n.js?v=4"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -25,11 +25,11 @@
   <div class="empty" data-i18n="loading">بيحمّل…</div>
 </main>
 
-<script src="../assets/sb.js?v=3"></script>
+<script src="../assets/sb.js?v=4"></script>
 <script>
 (function(){
   var APP = document.getElementById("app");
-  var state = { user: null, subjects: [], items: [], view: "semesters", sem: 4, subject: null, msg: null, msgType: "" };
+  var state = { user: null, subjects: [], items: [], view: "semesters", sem: 4, subject: null, msg: null, msgType: "", mode: "signin" };
   var KINDS = ["lecture","handout","exam"];
 
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
@@ -70,18 +70,38 @@
   }
 
   function signInView(){
+    var su = state.mode === "signup";
     return '<div class="adm-head"><h1>' + esc(t("admin_title","Admin")) + '</h1></div>' +
-      '<div class="card"><h2>' + esc(t("admin_signin","Sign in")) + '</h2>' +
-      '<label class="field"><span>' + esc(t("admin_email","Email")) + '</span><input id="em" type="email" autocomplete="username" inputmode="email"></label>' +
-      '<label class="field"><span>' + esc(t("admin_password","Password")) + '</span><input id="pw" type="password" autocomplete="current-password"></label>' +
-      '<button class="btn" id="go">' + esc(t("admin_signin_btn","Sign in")) + '</button>' +
-      '<p class="muted" style="margin-top:10px">' + esc(t("admin_owner_note","")) + '</p></div>';
+      '<div class="card"><h2>' + esc(su ? t("admin_signup","Create account") : t("admin_signin","Sign in")) + '</h2>' +
+      '<p class="muted" style="margin:-4px 0 10px">' + esc(t("admin_must_email","")) + '</p>' +
+      '<label class="field"><span>' + esc(t("admin_email","Email")) + '</span><input id="em" type="email" autocomplete="username" inputmode="email" placeholder="azmyy42@gmail.com"></label>' +
+      '<label class="field"><span>' + esc(t("admin_password","Password")) + '</span><input id="pw" type="password" autocomplete="' + (su ? "new-password" : "current-password") + '"></label>' +
+      '<button class="btn" id="go">' + esc(su ? t("admin_create_btn","Create account") : t("admin_signin_btn","Sign in")) + '</button>' +
+      '<p class="muted" style="margin-top:12px;text-align:center"><button type="button" id="mode" style="background:none;border:0;color:var(--teal);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:4px">' +
+      esc(su ? t("admin_have_account","Sign in") : t("admin_first_time","Create an account")) + '</button></p></div>';
   }
   function bindSignIn(){
+    var modeBtn = document.getElementById("mode");
+    if (modeBtn) modeBtn.addEventListener("click", function(){
+      state.mode = (state.mode === "signup") ? "signin" : "signup";
+      state.msg = null; render();
+    });
     var go = document.getElementById("go");
     go.addEventListener("click", async function(){
       var em = document.getElementById("em").value.trim(), pw = document.getElementById("pw").value;
+      if (!em || !pw) return;
       go.disabled = true;
+      if (state.mode === "signup") {
+        go.textContent = t("admin_signing_up","…");
+        var su = await window.SB.auth.signUp({ email: em, password: pw });
+        go.disabled = false;
+        if (su.error) { flash("err", su.error.message); render(); return; }
+        if (su.data && su.data.session) {
+          state.user = su.data.session.user; state.msg = null; state.view = "semesters"; state.mode = "signin";
+          await loadAll(); render(); return;
+        }
+        flash("ok", t("admin_signed_up","Account created, sign in now.")); state.mode = "signin"; render(); return;
+      }
       var r = await window.SB.auth.signInWithPassword({ email: em, password: pw });
       go.disabled = false;
       if (r.error) { flash("err", t("admin_wrong","Wrong email or password.")); render(); return; }
