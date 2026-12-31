@@ -305,9 +305,15 @@
     var foot = document.querySelector("footer.foot");
     if (foot && !foot.dataset.done) { foot.innerHTML = footer(); foot.dataset.done = "1"; }
 
-    document.querySelectorAll("[data-lang]").forEach(function (b) {
-      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
-    });
+    if (!document.__langBound) {
+      document.__langBound = true;
+      document.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("[data-lang]") : null;
+        if (!b) return;
+        e.preventDefault();
+        setLang(b.getAttribute("data-lang"));
+      });
+    }
     reveal();
 
     window.SBReady(async function (c) {
