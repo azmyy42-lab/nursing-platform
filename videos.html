@@ -146,13 +146,13 @@
     if (!list.length) { box.innerHTML = '<div class="card center muted">' + t("no_items") + '</div>'; return; }
     box.innerHTML = list.map(function(v, i){
       var on = current && current.id === v.id;
-      return '<button class="vrow ' + (on ? "on" : "") + '" data-vid="' + v.id + '">' +
+      return '<div class="vrow ' + (on ? "on" : "") + '" data-vid="' + v.id + '" role="button" tabindex="0">' +
         '<span class="vthumb"><img src="https://i.ytimg.com/vi/' + v.youtube_id + '/mqdefault.jpg" alt="">' +
         '<span class="pl">▶</span></span>' +
         '<span class="grow"><span class="t">' + YA.esc(v.title) + '</span>' +
         '<span class="s">' + fmtDate(v.published_at) + (i === 0 ? " · " + t("vids_newest") : "") + '</span></span>' +
-        (isAdmin ? '<span class="acts"><span class="btn xs danger" data-del="' + v.id + '">✕</span></span>' : '') +
-        '</button>';
+        (isAdmin ? '<span class="acts"><button type="button" class="btn xs danger" data-del="' + v.id + '">✕</button></span>' : '') +
+        '</div>';
     }).join("");
     box.querySelectorAll("[data-vid]").forEach(function(b){
       b.onclick = function(e){
