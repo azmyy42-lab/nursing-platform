@@ -3,87 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#076973">
-<title data-i18n="doc_home">مذاكرة التمريض</title>
-<link rel="stylesheet" href="assets/site.css?v=8">
-<script src="assets/i18n.js?v=8"></script>
+<meta name="theme-color" content="#06080f">
+<title>Dr Youssef Azmy · منصة التمريض</title>
+<meta name="description" content="منصة مذاكرة التمريض — محاضرات وملخصات وامتحانات، مرتبة سيمستر ومادة.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2.css?v=2">
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <a class="brand" href="index.html">
-    <span class="brand-mark" data-i18n="brand_mark">ت</span>
-    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
-  </a>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" class="lang-btn on" data-lang-btn="ar" aria-pressed="true">AR</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
-  </div>
-  <nav class="nav"><a href="index.html" data-i18n="nav_home">الرئيسية</a><a href="courses.html" data-i18n="nav_courses">الكورسات</a><a href="videos.html" data-i18n="nav_videos">الفيديوهات</a><a href="account.html" data-i18n="nav_account">حسابي</a></nav>
-</div></header>
+<header class="top"></header>
 
-<section class="hero"><div class="hero-in">
-  <span class="pill" data-i18n="hero_pill">منصة مجانية · من غير تسجيل</span>
-  <h1 data-i18n="hero_title" data-i18n-html>مذاكرة <span class="accent">التمريض</span><br>بقت أسهل</h1>
-  <p data-i18n="hero_sub">المحاضرات وملازمها والامتحانات، مرتبة محاضرة محاضرة.</p>
-  <div class="hero-rule"></div>
-</div></section>
+<section class="hero">
+  <div class="hero-in">
+    <span class="pill"><span class="dot"></span><span data-t="hero_pill"></span></span>
+    <div class="tag-wrap" id="tag"></div>
+    <span class="tag-underline"></span>
+    <h1 style="margin-top:18px" data-t="hero_title"></h1>
+    <p data-t="hero_sub"></p>
+    <div class="hero-cta">
+      <a class="btn" href="courses.html"><span data-t="cta_courses"></span></a>
+      <a class="btn ghost" href="videos.html"><span data-t="cta_videos"></span></a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<div class="band"><div class="band-track" id="band"></div></div>
+
 <main class="wrap">
-  <section class="sec">
-    <div class="sec-head"><h2><span class="ico">▤</span> <span data-i18n="sec_courses">الكورسات</span></h2>
-      <a class="link-more" href="courses.html" data-i18n="link_all_courses">كل الكورسات</a></div>
-    <div class="rows" id="sem-rows"><div class="empty" data-i18n="loading">بيحمّل…</div></div>
-    <div class="btn-row"><a class="btn" href="courses.html"><span class="bi">▤</span> <span data-i18n="btn_all_courses">كل الكورسات</span></a></div>
+  <section class="sec rv">
+    <div class="sec-head"><h2><span class="ico">▤</span><span data-t="sec_courses"></span></h2>
+      <a class="link-more" href="courses.html" data-t="all_courses"></a></div>
+    <div class="grid c5" id="sem-grid"><div class="empty" data-t="loading"></div></div>
   </section>
-  <section class="sec">
-    <div class="sec-head"><h2><span class="ico">▶</span> <span data-i18n="sec_videos">فيديوهات</span></h2>
-      <a class="link-more" href="videos.html" data-i18n="link_all_videos">كل الفيديوهات</a></div>
-    <a class="row" href="videos.html"><span class="doc vid">▶</span><span class="grow"><span class="t" data-i18n="videos_row_t">فيديوهات القناة</span><span class="s" data-i18n="videos_row_s">٢٦ فيديو قصير، بالترتيب من الأقدم للأحدث</span></span><span class="go">‹</span></a>
+
+  <section class="sec rv">
+    <div class="sec-head"><h2><span class="ico">▶</span><span data-t="sec_videos"></span></h2>
+      <a class="link-more" href="videos.html" data-t="all_videos"></a></div>
+    <div class="rows">
+      <a class="row" href="videos.html">
+        <span class="doc vid">▶</span>
+        <span class="grow"><span class="t" data-t="sec_videos"></span><span class="s" id="videos-sub"></span></span>
+        <span class="go">‹</span></a>
+    </div>
   </section>
-  <section class="sec">
-    <div class="sec-head"><h2><span class="ico">✎</span> <span data-i18n="sec_ready">ملفات وامتحانات جاهزة</span></h2></div>
-    <a class="row" href="ready.html"><span class="doc note" data-i18n="badge_page">صفحة</span><span class="grow"><span class="t" data-i18n="ready_row_t">ملفات وامتحانات جاهزة</span><span class="s" data-i18n="ready_row_s">٤ امتحانات تفاعلية و٤ صفحات مذاكرة، في مكان واحد</span></span><span class="go">‹</span></a>
+
+  <section class="sec rv">
+    <div class="sec-head"><h2><span class="ico">✎</span><span data-t="sec_files"></span></h2></div>
+    <div class="rows">
+      <a class="row" href="ready.html">
+        <span class="doc quiz">✎</span>
+        <span class="grow"><span class="t" data-t="ready_title"></span><span class="s" data-t="ready_note"></span></span>
+        <span class="go">‹</span></a>
+    </div>
   </section>
 </main>
-<section class="band"><div class="wrap"><span class="dot"></span>
-  <b data-i18n="band_text">المذاكرة مش حفظ… نفهم الأول، وبعدين نحفظ.</b></div></section>
 
-<footer class="foot"><div class="wrap">
-  <div class="brand">
-    <span class="brand-mark" data-i18n="brand_mark">ت</span>
-    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
-  </div>
-  <p data-i18n="footer_desc">محاضرات وملازم وامتحانات التمريض في مكان واحد، مفتوحة من الموبايل أو من الملف على الكمبيوتر.</p>
-  <div class="free" data-i18n="footer_free">✓ مجانية بالكامل، مفيش اشتراك ولا دفع</div>
-  <div class="foot-links">
-    <a href="index.html" data-i18n="nav_home">الرئيسية</a>
-    <a href="courses.html" data-i18n="nav_courses">الكورسات</a>
-    <a href="videos.html" data-i18n="nav_videos">الفيديوهات</a>
-    <a href="https://www.youtube.com/@AlTamreedBasata" target="_blank" rel="noopener" data-i18n="footer_youtube">يوتيوب</a>
-  </div>
-  <div class="foot-bottom" data-i18n="footer_bottom">كل الملفات من محتوى الكلية، ومجمّعة للمذاكرة بس.</div>
-</div></footer>
-<script src="assets/sb.js?v=8"></script>
+<footer class="foot"></footer>
+
+<script src="assets/ui.js?v=2"></script>
+<script src="assets/sb.js?v=2"></script>
 <script>
 (function(){
-  var SUBJ = [];
-  function render(){
-    var box = document.getElementById("sem-rows");
-    if (!box) return;
-    if (!SUBJ.length) { box.innerHTML = '<div class="empty">' + t("loading","…") + '</div>'; return; }
-    var out = "";
-    for (var s = 4; s <= 8; s++) {
-      var n = SUBJ.filter(function(x){ return x.semester === s; }).length;
-      out += '<a class="course-row" href="semester.html?s=' + s + '"><div class="body"><h3>' + t("sem" + s, "Semester " + s) +
-             '</h3><div class="meta"><span>' + t("subjects_count","{n} subjects").replace("{n}", toArDigits(n)) + '</span></div></div>' +
-             '<span class="cover"><span class="cv-in"><span class="cv-title">S' + s + '</span><span class="cv-bar"></span></span></span></a>';
-    }
-    box.innerHTML = out;
+  function paint(){
+    document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.getAttribute("data-t")); });
+    document.title = "Dr Youssef Azmy · " + t("brand_sub");
+    document.getElementById("tag").innerHTML = YA.tag("h1");
+    document.getElementById("band").innerHTML = ("<span>" + t("band") + " <i>✦</i> " + t("tagline") + " <i>✦</i></span>").repeat(6);
   }
-  document.addEventListener("DOMContentLoaded", function(){
-    document.querySelectorAll("[data-lang-btn]").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(render, 0); }); });
-    SBReady(async function(c){
-      if (!c) { render(); return; }
-      if (!(await sbGate(document.querySelector("main.wrap")))) return;
-      sbGetSubjects().then(function(d){ SUBJ = d; render(); }).catch(function(){ render(); });
+  paint();
+
+  var SEMS = [4,5,6,7,8];
+  function semCards(subjects){
+    var box = document.getElementById("sem-grid");
+    box.innerHTML = SEMS.map(function(s){
+      var n = subjects.filter(function(x){ return x.semester === s; }).length;
+      return '<a class="sem-card" href="semester.html?s=' + s + '">' +
+        '<span class="glow"></span>' +
+        '<div class="s-num">S' + YA.num(s) + '</div>' +
+        '<p class="s-title">' + t("sem" + s) + '</p>' +
+        '<div class="s-meta">' + t("subjects_count", {n: YA.num(n)}) + '</div>' +
+        '<span class="arrow">‹</span></a>';
+    }).join("");
+  }
+  function stats(subjects){
+    var box = document.getElementById("stats");
+    box.innerHTML =
+      '<div class="stat"><b>' + YA.num(SEMS.length) + '</b><span>' + t("stat_sems") + '</span></div>' +
+      '<div class="stat"><b>' + YA.num(subjects.length) + '</b><span>' + t("stat_subjects") + '</span></div>' +
+      '<div class="stat"><b>' + YA.num(26) + '</b><span>' + t("stat_videos") + '</span></div>' +
+      '<div class="stat"><b>' + YA.num(8) + '</b><span>' + t("stat_files") + '</span></div>';
+  }
+  document.getElementById("videos-sub").textContent = t("videos_note");
+
+  YA.init({active:"home"});
+  YA.onAuth(function(){
+    semCards([]); stats([]);
+    SBReady(function(c){
+      if (!c) return;
+      sbGetSubjects().then(function(d){ semCards(d); stats(d); }).catch(function(){});
     });
   });
 })();

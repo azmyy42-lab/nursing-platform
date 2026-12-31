@@ -3,108 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#076973">
-<title data-i18n="subjects_title">المادة</title>
-<link rel="stylesheet" href="assets/site.css?v=8">
-<script src="assets/i18n.js?v=8"></script>
+<meta name="theme-color" content="#06080f">
+<title>المادة · Dr Youssef Azmy</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2.css?v=2">
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <a class="brand" href="index.html">
-    <span class="brand-mark" data-i18n="brand_mark">ت</span>
-    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
-  </a>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" class="lang-btn on" data-lang-btn="ar" aria-pressed="true">AR</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
-  </div>
-  <nav class="nav"><a href="index.html" data-i18n="nav_home">الرئيسية</a><a href="courses.html" data-i18n="nav_courses">الكورسات</a><a href="videos.html" data-i18n="nav_videos">الفيديوهات</a><a href="account.html" data-i18n="nav_account">حسابي</a></nav>
-</div></header>
+<header class="top"></header>
+<main class="wrap" id="main">
+  <div class="crumbs"><a href="index.html" id="cr-home"></a> <span class="sep">‹</span> <a href="courses.html" id="cr-courses"></a> <span class="sep">‹</span> <a id="cr-sem"></a> <span class="sep">‹</span> <span class="en" id="cr-name"></span></div>
 
-<main class="wrap">
-  <div class="crumbs"><a href="index.html" data-i18n="nav_home">الرئيسية</a> <span class="sep">‹</span> <a id="cr-back" href="courses.html" data-i18n="nav_courses">الكورسات</a> <span class="sep">‹</span> <span class="en" id="cr-name"></span></div>
-  <div class="course-head">
-    <h1 class="en" id="subj-name"></h1>
-    <div class="chips">
-      <span class="chip teal"><b class="en-inline" id="subj-code"></b></span>
-      <span class="chip" id="subj-sem"></span>
-      <span class="chip" data-i18n="chip_free">مجاني</span>
+  <div class="admin-head">
+    <div>
+      <h1 class="page en" id="subj-name"></h1>
+      <div class="chips">
+        <span class="chip teal"><b class="en" id="subj-code"></b></span>
+        <span class="chip" id="subj-sem"></span>
+        <span class="chip gold" id="subj-total"></span>
+      </div>
+    </div>
+    <div class="tools-row hide" id="subj-admin">
+      <button class="plus" id="edit-subject">✎ <span id="lbl-edit"></span></button>
+      <button class="plus" id="del-subject">🗑 <span id="lbl-del"></span></button>
     </div>
   </div>
-  <section class="sec">
-    <div class="sec-head"><h2><span class="ico">▶</span> <span data-i18n="lectures_title">المحاضرات</span></h2></div>
-    <div class="rows" id="rows-lecture"><div class="empty" data-i18n="loading">بيحمّل…</div></div>
-  </section>
-  <section class="sec" style="padding-top:0">
-    <div class="sec-head"><h2><span class="ico">▤</span> <span data-i18n="notes_title">الملازم</span></h2></div>
-    <div class="rows" id="rows-handout"></div>
-  </section>
-  <section class="sec" style="padding-top:0">
-    <div class="sec-head"><h2><span class="ico">✎</span> <span data-i18n="exams_title">الامتحانات</span></h2></div>
-    <div class="rows" id="rows-exam"></div>
-  </section>
-</main>
 
-<footer class="foot"><div class="wrap">
-  <div class="brand">
-    <span class="brand-mark" data-i18n="brand_mark">ت</span>
-    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
-  </div>
-  <p data-i18n="footer_desc">محاضرات وملازم وامتحانات التمريض في مكان واحد، مفتوحة من الموبايل أو من الملف على الكمبيوتر.</p>
-  <div class="free" data-i18n="footer_free">✓ مجانية بالكامل، مفيش اشتراك ولا دفع</div>
-  <div class="foot-links">
-    <a href="index.html" data-i18n="nav_home">الرئيسية</a>
-    <a href="courses.html" data-i18n="nav_courses">الكورسات</a>
-    <a href="videos.html" data-i18n="nav_videos">الفيديوهات</a>
-    <a href="https://www.youtube.com/@AlTamreedBasata" target="_blank" rel="noopener" data-i18n="footer_youtube">يوتيوب</a>
-  </div>
-  <div class="foot-bottom" data-i18n="footer_bottom">كل الملفات من محتوى الكلية، ومجمّعة للمذاكرة بس.</div>
-</div></footer>
-<script src="assets/sb.js?v=8"></script>
+  <div id="sections"></div>
+</main>
+<footer class="foot"></footer>
+<script src="assets/ui.js?v=2"></script>
+<script src="assets/sb.js?v=2"></script>
 <script>
 (function(){
-  var SLUG = (location.search.match(/[?&]slug=([^&]+)/) || [])[1];
-  if (SLUG) SLUG = decodeURIComponent(SLUG);
-  var SUBJ = null, ITEMS = [];
-  var DOC = { lecture: "vid", handout: "pdf", exam: "quiz" };
-  function render(){
+  var SLUG = decodeURIComponent(((location.search.match(/[?&]slug=([^&]+)/) || [])[1] || ""));
+  var KINDS = ["lecture","handout","exam"];
+  var SUBJ = null, ITEMS = [], isAdmin = false, locked = false, busy = false;
+  var LABEL = { lecture: "lectures", handout: "summaries", exam: "exams" };
+  var ICON  = { lecture: "▶", handout: "▤", exam: "✎" };
+  var DOC   = { lecture: "vid", handout: "pdf", exam: "quiz" };
+
+  function itemHref(it){
+    if (it.url) return it.url;
+    if (it.file_path) return sbFileUrl(it.file_path);
+    return null;
+  }
+  function badge(it){
+    if (it.file_path) {
+      var ext = (it.file_path.split(".").pop() || "").toLowerCase();
+      return ext === "pdf" ? "PDF" : ext.slice(0, 4).toUpperCase();
+    }
+    return it.url ? "LINK" : "+";
+  }
+
+  function paintStatic(){
+    document.getElementById("cr-home").textContent = t("nav_home");
+    document.getElementById("cr-courses").textContent = t("nav_courses");
+    document.getElementById("lbl-edit").textContent = t("edit_item");
+    document.getElementById("lbl-del").textContent = t("delete");
+  }
+
+  function renderHead(){
     if (!SUBJ) return;
-    document.title = SUBJ.name;
+    document.title = SUBJ.name + " · Dr Youssef Azmy";
     document.getElementById("subj-name").textContent = SUBJ.name;
     document.getElementById("subj-code").textContent = SUBJ.code;
+    document.getElementById("subj-sem").textContent = t("sem" + SUBJ.semester);
+    var cr = document.getElementById("cr-sem");
+    cr.textContent = t("sem" + SUBJ.semester);
+    cr.setAttribute("href", "semester.html?s=" + SUBJ.semester);
     document.getElementById("cr-name").textContent = SUBJ.name;
-    document.getElementById("subj-sem").textContent = t("sem" + SUBJ.semester, "Semester " + SUBJ.semester);
-    var back = document.getElementById("cr-back");
-    back.textContent = t("nav_courses", "Courses");
-    back.setAttribute("href", "semester.html?s=" + SUBJ.semester);
-    ["lecture","handout","exam"].forEach(function(kind){
-      var box = document.getElementById("rows-" + kind);
-      var list = ITEMS.filter(function(x){ return x.kind === kind; });
-      if (!list.length) { box.innerHTML = '<div class="empty">' + t("no_items","…") + '</div>'; return; }
-      box.innerHTML = list.map(function(it){
-        var href = it.url ? it.url : (it.file_path ? sbFileUrl(it.file_path) : null);
-        var ext = it.file_path ? (it.file_path.split(".").pop() || "").toLowerCase() : "";
-        var badge = (ext === "pdf") ? "PDF" : (ext ? ext.toUpperCase().slice(0,4) : (kind === "exam" ? "✎" : "▤"));
-        var tag = href ? "a" : "div";
-        var attrs = href ? ' href="' + href + '" target="_blank" rel="noopener"' : ' class="row locked"';
-        var cls = href ? "row" : "row locked";
-        return '<' + tag + ' class="' + cls + '"' + (href ? ' href="' + href + '" target="_blank" rel="noopener"' : '') + '>' +
-               '<span class="doc ' + (DOC[kind] || "note") + '">' + badge + '</span>' +
-               '<span class="grow"><span class="t">' + it.title + '</span><span class="s">' + t("kind_" + kind, kind) + '</span></span>' +
-               '<span class="go">' + (href ? "‹" : "") + '</span></' + tag + '>';
-      }).join("");
+    var filled = ITEMS.filter(function(i){ return i.url || i.file_path; }).length;
+    document.getElementById("subj-total").textContent = YA.num(filled) + " " + t("stat_files");
+  }
+
+  function sectionHTML(kind){
+    var list = ITEMS.filter(function(x){ return x.kind === kind; })
+      .sort(function(a,b){ return (a.position||0) - (b.position||0); });
+    var visible = isAdmin ? list : list.filter(function(i){ return i.url || i.file_path; });
+    var tools = isAdmin
+      ? '<div class="tools-row" style="margin:0">' +
+        '<button class="plus pri" data-up="' + kind + '"><span class="pm">+</span>' + t("upload") + '</button>' +
+        '<button class="plus" data-slot="' + kind + '"><span class="pm">+</span>' + t("new_slot") + '</button>' +
+        '</div>' : '';
+    var rows = visible.map(function(it, idx){
+      var href = itemHref(it);
+      var n = (list.indexOf(it) + 1);
+      var label = it.title || t(kind + "_n", {n: YA.num(n)});
+      var acts = "";
+      if (isAdmin) {
+        acts = '<span class="acts">' +
+          (href ? '' : '<button class="btn xs ghost" data-fill="' + it.id + '">' + t("upload") + '</button>') +
+          '<button class="btn xs ghost" data-up-item="' + it.id + '">▲</button>' +
+          '<button class="btn xs ghost" data-down-item="' + it.id + '">▼</button>' +
+          '<button class="btn xs danger" data-del-item="' + it.id + '">✕</button>' +
+          '</span>';
+      }
+      var inner = '<span class="num">' + YA.num(n) + '</span>' +
+        '<span class="doc ' + (DOC[kind] || "note") + '">' + badge(it) + '</span>' +
+        '<span class="grow"><span class="t">' + YA.esc(label) + '</span>' +
+        '<span class="s">' + (href ? t("kind_" + kind, t(kind)) : t("empty_slot")) + '</span></span>' +
+        (href ? '<span class="go">‹</span>' : '') + acts;
+      if (href) return '<a class="row rv" href="' + YA.esc(href) + '" target="_blank" rel="noopener">' + inner + '</a>';
+      return '<div class="row rv empty-slot" ' + (isAdmin ? 'data-fill="' + it.id + '" style="cursor:pointer"' : '') + '>' + inner + '</div>';
+    }).join("");
+    if (!rows) rows = '<div class="row empty-slot"><span class="grow"><span class="s">' + t("no_items") + '</span></span></div>';
+    return '<section class="sec">' +
+      '<div class="sec-head"><h2><span class="ico">' + ICON[kind] + '</span><span>' + t(LABEL[kind]) + '</span>' +
+      '<span class="chip small teal">' + YA.num(list.filter(function(i){return i.url||i.file_path;}).length) + '</span></h2>' + tools + '</div>' +
+      '<div class="rows">' + rows + '</div></section>';
+  }
+
+  function render(){
+    var box = document.getElementById("sections");
+    if (!SLUG) { box.innerHTML = '<div class="card center muted">' + t("no_results") + '</div>'; return; }
+    if (locked) {
+      box.innerHTML = '<div class="card lockbox"><div class="lockicon">🔒</div><h2>' + t("lock_title") + '</h2><p>' + t("lock_text") + '</p>' +
+        '<div class="btn-row" style="justify-content:center"><a class="btn" href="account.html">' + t("sign_in") + '</a>' +
+        '<a class="btn ghost" href="account.html?mode=signup">' + t("sign_up") + '</a></div></div>';
+      return;
+    }
+    if (!SUBJ) { box.innerHTML = '<div class="card center muted">' + t("no_results") + '</div>'; return; }
+    renderHead();
+    box.innerHTML = KINDS.map(sectionHTML).join("");
+    bindRows();
+    YA.reveal();
+  }
+
+  /* ---------- sheet helper ---------- */
+  function sheet(html){
+    var bg = document.createElement("div");
+    bg.className = "sheet-bg";
+    bg.innerHTML = '<div class="sheet" style="position:relative"><button class="sheet-x">✕</button>' + html + '</div>';
+    document.body.appendChild(bg);
+    bg.querySelector(".sheet-x").onclick = function(){ bg.remove(); };
+    bg.addEventListener("click", function(e){ if (e.target === bg) bg.remove(); });
+    return bg;
+  }
+
+  /* ---------- actions ---------- */
+  async function addSlot(kind){
+    if (busy) return; busy = true;
+    var list = ITEMS.filter(function(x){ return x.kind === kind; });
+    var n = list.length + 1;
+    var title = t(kind + "_n", {n: YA.num(n)});
+    try {
+      var row = await sbAddItem({
+        subject_id: SUBJ.id, kind: kind, title: title,
+        url: null, file_path: null,
+        position: list.length ? Math.max.apply(null, list.map(function(x){ return x.position || 0; })) + 1 : 0
+      });
+      ITEMS.push(row);
+      YA.toast(title + " — " + t("saved"));
+      render();
+      var el = document.querySelector('[data-fill="' + row.id + '"]');
+      if (el) el.scrollIntoView({behavior:"smooth", block:"center"});
+    } catch (e) { YA.toast((e && e.message) || t("error"), "err"); }
+    busy = false;
+  }
+
+  function uploadSheet(kind, item){
+    var isNew = !item;
+    var list = ITEMS.filter(function(x){ return x.kind === kind; });
+    var nextN = list.length + 1;
+    var bg = sheet(
+      '<h3>' + t("upload_title") + ' · ' + t(LABEL[kind]) + '</h3>' +
+      '<p class="sub">' + t("upload_sub") + '</p>' +
+      '<label class="field"><span>' + t("f_title") + '</span><input id="u-title" value="' + YA.esc(item ? item.title : t(kind + "_n", {n: YA.num(nextN)})) + '"></label>' +
+      '<label class="field"><span>' + t("f_file") + '</span><input id="u-file" type="file"></label>' +
+      '<label class="field"><span>' + t("f_link") + '</span><input id="u-url" type="url" placeholder="https://…" value="' + YA.esc(item && item.url ? item.url : "") + '"></label>' +
+      '<button class="btn" id="u-go" style="width:100%">' + t("upload_btn") + '</button>');
+    var go = bg.querySelector("#u-go");
+    go.addEventListener("click", async function(){
+      var title = bg.querySelector("#u-title").value.trim();
+      var url = bg.querySelector("#u-url").value.trim();
+      var fileEl = bg.querySelector("#u-file");
+      var file = fileEl.files && fileEl.files[0];
+      if (!title) { YA.toast(t("f_title"), "err"); return; }
+      if (!file && !url && !(item && item.file_path)) { YA.toast(t("f_file"), "err"); return; }
+      go.disabled = true; go.textContent = t("uploading");
+      try {
+        var file_path = item ? item.file_path : null;
+        if (file) {
+          var safe = file.name.replace(/[^A-Za-z0-9._-]+/g, "_");
+          file_path = SUBJ.slug + "/" + kind + "-" + Date.now() + "-" + safe;
+          await sbUpload(file_path, file);
+        }
+        if (item) {
+          await sbUpdateItem(item.id, { title: title, url: url || null, file_path: file_path });
+        } else {
+          var pos = list.length ? Math.max.apply(null, list.map(function(x){ return x.position || 0; })) + 1 : 0;
+          var row = await sbAddItem({ subject_id: SUBJ.id, kind: kind, title: title, url: url || null, file_path: file_path, position: pos });
+          ITEMS.push(row);
+        }
+        bg.remove();
+        YA.toast(t("saved"));
+        await load();
+      } catch (e) {
+        go.disabled = false; go.textContent = t("upload_btn");
+        YA.toast((e && e.message) || t("error"), "err");
+      }
     });
   }
-  document.addEventListener("DOMContentLoaded", function(){
-    document.querySelectorAll("[data-lang-btn]").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(render, 0); }); });
-    SBReady(async function(c){
-      if (!c || !SLUG) return;
-      if (!(await sbGate(document.querySelector("main.wrap")))) return;
-      sbGetSubject(SLUG).then(function(s){
-        SUBJ = s;
-        if (!s) { document.getElementById("subj-name").textContent = t("no_results","Not found"); return; }
-        return sbGetItems(s.id).then(function(items){ ITEMS = items; render(); });
-      }).catch(function(e){ console.error(e); });
+
+  function bindRows(){
+    document.querySelectorAll("[data-up]").forEach(function(b){
+      b.addEventListener("click", function(){ uploadSheet(b.getAttribute("data-up"), null); });
     });
+    document.querySelectorAll("[data-slot]").forEach(function(b){
+      b.addEventListener("click", function(){ addSlot(b.getAttribute("data-slot")); });
+    });
+    document.querySelectorAll("[data-fill]").forEach(function(b){
+      b.addEventListener("click", function(e){
+        e.preventDefault();
+        var it = ITEMS.filter(function(x){ return x.id === b.getAttribute("data-fill"); })[0];
+        if (it) uploadSheet(it.kind, it);
+      });
+    });
+    document.querySelectorAll("[data-del-item]").forEach(function(b){
+      b.addEventListener("click", async function(e){
+        e.preventDefault(); e.stopPropagation();
+        if (!confirm(t("confirm_delete"))) return;
+        try { await sbDeleteItem(b.getAttribute("data-del-item")); await load(); YA.toast(t("saved")); }
+        catch (err) { YA.toast((err && err.message) || t("error"), "err"); }
+      });
+    });
+    document.querySelectorAll("[data-up-item],[data-down-item]").forEach(function(b){
+      b.addEventListener("click", async function(e){
+        e.preventDefault(); e.stopPropagation();
+        var dir = b.hasAttribute("data-up-item") ? -1 : 1;
+        var id = b.getAttribute("data-up-item") || b.getAttribute("data-down-item");
+        var it = ITEMS.filter(function(x){ return x.id === id; })[0];
+        if (!it) return;
+        var same = ITEMS.filter(function(x){ return x.kind === it.kind; })
+          .sort(function(a,b2){ return (a.position||0) - (b2.position||0); });
+        var idx = same.indexOf(it), other = same[idx + dir];
+        if (!other) return;
+        try {
+          await sbUpdateItem(it.id, { position: other.position });
+          await sbUpdateItem(other.id, { position: it.position });
+          await load();
+        } catch (err) { YA.toast((err && err.message) || t("error"), "err"); }
+      });
+    });
+    var es = document.getElementById("edit-subject");
+    if (es) es.onclick = function(){
+      var bg = sheet('<h3>' + t("edit_item") + '</h3>' +
+        '<label class="field"><span>' + t("code") + '</span><input id="ec" value="' + YA.esc(SUBJ.code) + '"></label>' +
+        '<label class="field"><span>' + t("name") + '</span><input id="en" value="' + YA.esc(SUBJ.name) + '"></label>' +
+        '<button class="btn" id="eg" style="width:100%">' + t("save") + '</button>');
+      bg.querySelector("#eg").onclick = async function(){
+        var code = bg.querySelector("#ec").value.trim(), name = bg.querySelector("#en").value.trim();
+        if (!code || !name) return;
+        this.disabled = true;
+        try { await sbUpdateSubject(SUBJ.id, { code: code, name: name }); bg.remove(); SUBJ.code = code; SUBJ.name = name; renderHead(); YA.toast(t("saved")); }
+        catch (err) { this.disabled = false; YA.toast((err && err.message) || t("error"), "err"); }
+      };
+    };
+    var ds = document.getElementById("del-subject");
+    if (ds) ds.onclick = async function(){
+      if (!confirm(t("confirm_delete"))) return;
+      try { await sbDeleteSubject(SUBJ.id); location.href = "semester.html?s=" + SUBJ.semester; }
+      catch (err) { YA.toast((err && err.message) || t("error"), "err"); }
+    };
+  }
+
+  async function load(){
+    if (!SLUG) { render(); return; }
+    try {
+      var s = await sbGetSubject(SLUG);
+      SUBJ = s;
+      if (s) ITEMS = await sbGetItems(s.id);
+    } catch (e) { console.error(e); }
+    render();
+  }
+
+  paintStatic();
+  YA.init({active:"courses"});
+  YA.onAuth(function(st){
+    isAdmin = !!st.admin;
+    locked = !st.open && !st.user;
+    if (isAdmin) document.getElementById("subj-admin").classList.remove("hide");
+    SBReady(function(c){ if (c) load(); else render(); });
   });
 })();
 </script>

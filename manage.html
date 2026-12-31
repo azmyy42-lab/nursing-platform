@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06080f">
+<title>لوحة التحكم · Dr Youssef Azmy</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2.css?v=2">
+</head>
+<body>
+<header class="top"></header>
+<main class="wrap" id="main">
+  <div class="crumbs"><a href="index.html" id="cr-home"></a> <span class="sep">‹</span> <span id="cr-here"></span></div>
+  <div class="admin-head">
+    <div>
+      <h1 class="page" id="h-title"></h1>
+      <p class="note-line" id="h-sub"></p>
+    </div>
+    <div id="who" class="chips"></div>
+  </div>
+
+  <div id="app"><div class="card center muted">…</div></div>
+</main>
+<footer class="foot"></footer>
+<script src="assets/ui.js?v=2"></script>
+<script src="assets/sb.js?v=2"></script>
+<script>
+(function(){
+  var ACCOUNTS = [], VISITS = [], SUBJECTS = [], OPEN = true;
+  var TAB = "accounts", SEM = 4, Q = "";
+
+  function paint(){
+    document.getElementById("cr-home").textContent = t("nav_home");
+    document.getElementById("cr-here").textContent = t("nav_admin");
+    document.getElementById("h-title").textContent = t("admin_title");
+    document.getElementById("h-sub").textContent = t("admin_hint");
+    document.title = t("admin_title") + " · Dr Youssef Azmy";
+  }
+
+  function fmt(ts){
+    if (!ts) return "—";
+    var d = new Date(ts);
+    if (isNaN(d)) return "—";
+    var p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return YA.num(d.getFullYear()) + "/" + p(YA.digits(d.getMonth()+1)) + "/" + p(YA.digits(d.getDate())) + " · " + p(YA.digits(d.getHours())) + ":" + p(YA.digits(d.getMinutes()));
+  }
+
+  function stats(){
+    var totalVisits = ACCOUNTS.reduce(function(a,b){ return a + (b.visits || 0); }, 0);
+    var banned = ACCOUNTS.filter(function(a){ return a.banned; }).length;
+    return '<div class="stats">' +
+      '<div class="stat"><b>' + YA.num(ACCOUNTS.length) + '</b><span>' + t("accounts_total") + '</span></div>' +
+      '<div class="stat"><b>' + YA.num(totalVisits) + '</b><span>' + t("visits_total") + '</span></div>' +
+      '<div class="stat"><b>' + YA.num(banned) + '</b><span>' + t("banned_count") + '</span></div>' +
+      '<div class="stat"><b>' + YA.num(SUBJECTS.length) + '</b><span>' + t("stat_subjects") + '</span></div>' +
+      '</div>';
+  }
+
+  function tabsHTML(){
+    var T = [["accounts", t("admin_accounts")], ["visits", t("admin_visits")], ["content", t("admin_content")]];
+    return '<div class="tabs">' + T.map(function(x){
+      return '<button class="tab ' + (TAB === x[0] ? "on" : "") + '" data-tab="' + x[0] + '">' + x[1] + '</button>';
+    }).join("") + '</div>';
+  }
+
+  function accountsHTML(){
+    var q = Q.trim().toLowerCase();
+    var list = ACCOUNTS.filter(function(a){ return !q || (a.email || "").toLowerCase().indexOf(q) >= 0; });
+    var rows = list.map(function(a){
+      return '<tr>' +
+        '<td class="em">' + YA.esc(a.email || a.id) + '</td>' +
+        '<td>' + fmt(a.created_at) + '</td>' +
+        '<td>' + fmt(a.last_seen_at || a.last_sign_in_at) + '</td>' +
+        '<td>' + YA.num(a.visits || 0) + '</td>' +
+        '<td>' + (a.banned ? '<span class="chip red">' + t("banned") + '</span>' : '<span class="chip teal">' + t("active") + '</span>') + '</td>' +
+        '<td style="white-space:nowrap"><button class="btn xs ' + (a.banned ? "ok" : "danger") + '" data-ban="' + a.id + '" data-state="' + (a.banned ? "1" : "0") + '">' +
+        (a.banned ? t("unban") : t("ban")) + '</button></td>' +
+        '</tr>';
+    }).join("");
+    if (!rows) rows = '<tr><td colspan="6" class="center muted">' + t("no_accounts") + '</td></tr>';
+    return '<div class="card">' +
+      '<div class="sechead"><h2 style="margin:0">' + t("admin_accounts") + '</h2>' +
+      '<div class="tools-row" style="margin:0">' +
+      '<button class="btn xs ghost" id="csv">⤓ ' + t("export_csv") + '</button>' +
+      '<button class="btn xs ghost" id="copycsv">⧉ ' + t("copy_csv") + '</button>' +
+      '</div></div>' +
+      '<p class="note-line">' + t("accounts_hint") + '</p>' +
+      '<div class="search" style="margin:0 0 10px"><input id="q" type="search" placeholder="' + t("search_ph") + '" value="' + YA.esc(Q) + '"></div>' +
+      '<div style="overflow-x:auto"><table class="tbl"><thead><tr>' +
+      '<th>' + t("email") + '</th><th>' + t("created") + '</th><th>' + t("last_seen") + '</th><th>' + t("visits") + '</th><th></th><th></th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+  }
+
+  function visitsHTML(){
+    var rows = VISITS.map(function(v){
+      return '<tr><td class="em">' + YA.esc(v.email || "—") + '</td><td class="en">' + YA.esc(v.page || "") + '</td><td>' + fmt(v.at) + '</td></tr>';
+    }).join("");
+    if (!rows) rows = '<tr><td colspan="3" class="center muted">' + t("no_items") + '</td></tr>';
+    return '<div class="card"><h2>' + t("admin_visits") + '</h2><p class="note-line">' + t("visits_hint") + '</p>' +
+      '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>' + t("email") + '</th><th>Page</th><th>' + t("created") + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+  }
+
+  function contentHTML(){
+    var semBtns = [4,5,6,7,8].map(function(s){
+      return '<button class="tab ' + (SEM === s ? "on" : "") + '" data-sem="' + s + '">' + t("sem" + s) + '</button>';
+    }).join("");
+    var list = SUBJECTS.filter(function(s){ return s.semester === SEM; });
+    var rows = list.map(function(s){
+      return '<div class="row"><span class="chip small code">' + YA.esc(s.code) + '</span>' +
+        '<span class="grow"><span class="t en">' + YA.esc(s.name) + '</span><span class="s">' + YA.esc(s.slug) + '</span></span>' +
+        '<span class="acts"><a class="btn xs ghost" href="subject.html?slug=' + encodeURIComponent(s.slug) + '">' + t("open_item") + '</a>' +
+        '<button class="btn xs danger" data-delsub="' + s.id + '">✕</button></span></div>';
+    }).join("");
+    if (!rows) rows = '<div class="row empty-slot"><span class="grow"><span class="s">' + t("no_items") + '</span></span></div>';
+    return '<div class="card"><h2>' + t("content_state") + '</h2>' +
+      '<div class="sechead"><span class="chip ' + (OPEN ? "teal" : "red") + '">' + (OPEN ? t("content_open") : t("content_locked")) + '</span>' +
+      '<button class="btn sm ghost" id="toggle-open">' + (OPEN ? "🔒" : "🔓") + ' ' + (OPEN ? t("content_locked") : t("content_open")) + '</button></div>' +
+      '<p class="note-line">' + t("lock_text") + '</p></div>' +
+      '<div class="card" style="margin-top:14px"><h2>' + t("nav_courses") + '</h2>' +
+      '<div class="tabs" style="margin-top:0">' + semBtns + '</div>' + rows +
+      '<div class="btn-row"><a class="btn sm" href="semester.html?s=' + SEM + '">+ ' + t("add_subject") + '</a></div></div>';
+  }
+
+  function render(){
+    var app = document.getElementById("app");
+    var body = TAB === "accounts" ? accountsHTML() : TAB === "visits" ? visitsHTML() : contentHTML();
+    app.innerHTML = stats() + tabsHTML() + body;
+    bind();
+  }
+
+  function csvText(){
+    var head = ["email","created_at","last_sign_in_at","last_seen_at","visits","banned"];
+    var lines = [head.join(",")].concat(ACCOUNTS.map(function(a){
+      return [a.email || "", a.created_at || "", a.last_sign_in_at || "", a.last_seen_at || "", a.visits || 0, a.banned ? "yes" : "no"]
+        .map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
+    }));
+    return "\ufeff" + lines.join("\n");
+  }
+
+  function bind(){
+    document.querySelectorAll("[data-tab]").forEach(function(b){
+      b.onclick = function(){ TAB = b.getAttribute("data-tab"); render(); };
+    });
+    document.querySelectorAll("[data-sem]").forEach(function(b){
+      b.onclick = function(){ SEM = parseInt(b.getAttribute("data-sem"), 10); render(); };
+    });
+    var q = document.getElementById("q");
+    if (q) q.oninput = function(){ Q = q.value; var box = document.getElementById("app"); var st = box.scrollTop; render(); };
+
+    document.querySelectorAll("[data-ban]").forEach(function(b){
+      b.onclick = async function(){
+        var id = b.getAttribute("data-ban");
+        var nowBanned = b.getAttribute("data-state") === "1";
+        var acc = ACCOUNTS.filter(function(a){ return a.id === id; })[0];
+        if (!nowBanned && !confirm(t("ban") + " — " + (acc ? acc.email : ""))) return;
+        b.disabled = true;
+        try {
+          await sbBan(id, !nowBanned);
+          if (acc) acc.banned = !nowBanned;
+          YA.toast(t("saved"));
+          render();
+        } catch (e) { b.disabled = false; YA.toast((e && e.message) || t("error"), "err"); }
+      };
+    });
+
+    var csv = document.getElementById("csv");
+    if (csv) csv.onclick = function(){
+      var blob = new Blob([csvText()], {type:"text/csv;charset=utf-8"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "azmy-accounts-" + new Date().toISOString().slice(0,10) + ".csv";
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+    };
+    var copy = document.getElementById("copycsv");
+    if (copy) copy.onclick = async function(){
+      var txt = csvText().replace(/^\ufeff/, "");
+      try { await navigator.clipboard.writeText(txt); YA.toast(t("saved")); }
+      catch (e) {
+        var ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); YA.toast(t("saved")); } catch (e2) { YA.toast(t("error"), "err"); }
+        ta.remove();
+      }
+    };
+
+    var tog = document.getElementById("toggle-open");
+    if (tog) tog.onclick = async function(){
+      tog.disabled = true;
+      try { await sbSetOpen(!OPEN); OPEN = !OPEN; render(); YA.toast(t("saved")); }
+      catch (e) { tog.disabled = false; YA.toast((e && e.message) || t("error"), "err"); }
+    };
+
+    document.querySelectorAll("[data-delsub]").forEach(function(b){
+      b.onclick = async function(){
+        if (!confirm(t("confirm_delete"))) return;
+        try { await sbDeleteSubject(b.getAttribute("data-delsub")); SUBJECTS = await sbGetSubjects(); render(); YA.toast(t("saved")); }
+        catch (e) { YA.toast((e && e.message) || t("error"), "err"); }
+      };
+    });
+  }
+
+  async function loadAll(){
+    try { ACCOUNTS = await sbAccounts(); } catch (e) { ACCOUNTS = []; }
+    try { VISITS = await sbVisits(60); } catch (e) { VISITS = []; }
+    try { SUBJECTS = await sbGetSubjects(); } catch (e) { SUBJECTS = []; }
+    OPEN = await sbIsOpen();
+    render();
+  }
+
+  paint();
+  YA.init({active:"manage"});
+  YA.onAuth(function(st){
+    if (!st.user) {
+      document.getElementById("app").innerHTML = '<div class="card lockbox"><div class="lockicon">🔐</div><h2>' + t("no_admin") + '</h2>' +
+        '<p>' + t("lock_text") + '</p><div class="btn-row" style="justify-content:center"><a class="btn" href="account.html">' + t("sign_in") + '</a></div></div>';
+      return;
+    }
+    document.getElementById("who").innerHTML = '<span class="chip teal">' + YA.esc(st.user.email || "") + '</span>' +
+      '<button class="btn xs ghost" id="out">' + t("sign_out") + '</button>';
+    document.getElementById("out").onclick = async function(){ await sbSignOut(); location.href = "index.html"; };
+    if (!st.admin) {
+      document.getElementById("app").innerHTML = '<div class="card lockbox"><div class="lockicon">🔐</div><h2>' + t("no_admin") + '</h2>' +
+        '<p>' + t("lock_text") + '</p><div class="btn-row" style="justify-content:center"><a class="btn" href="index.html">' + t("nav_home") + '</a></div></div>';
+      return;
+    }
+    SBReady(function(c){ if (c) loadAll(); });
+  });
+})();
+</script>
+</body>
+</html>

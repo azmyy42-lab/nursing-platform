@@ -3,74 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#076973">
-<title data-i18n="nav_courses">الكورسات</title>
-<link rel="stylesheet" href="assets/site.css?v=8">
-<script src="assets/i18n.js?v=8"></script>
+<meta name="theme-color" content="#06080f">
+<title>الكورسات · Dr Youssef Azmy</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2.css?v=2">
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <a class="brand" href="index.html">
-    <span class="brand-mark" data-i18n="brand_mark">ت</span>
-    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
-  </a>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" class="lang-btn on" data-lang-btn="ar" aria-pressed="true">AR</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
-  </div>
-  <nav class="nav"><a href="index.html" data-i18n="nav_home">الرئيسية</a><a href="courses.html" class="on" data-i18n="nav_courses">الكورسات</a><a href="videos.html" data-i18n="nav_videos">الفيديوهات</a><a href="account.html" data-i18n="nav_account">حسابي</a></nav>
-</div></header>
-
-<main class="wrap">
-  <div class="crumbs"><a href="index.html" data-i18n="nav_home">الرئيسية</a> <span class="sep">‹</span> <span data-i18n="nav_courses">الكورسات</span></div>
-  <h1 style="margin:4px 0 10px" data-i18n="nav_courses">الكورسات</h1>
-  <div class="search"><input id="q" type="search" data-i18n-ph="search_ph" placeholder="ابحث باسم المادة أو الكود…"></div>
-  <div id="all-subjects"><div class="empty" data-i18n="loading">بيحمّل…</div></div>
+<header class="top"></header>
+<main class="wrap" id="main">
+  <div class="crumbs"><a href="index.html" id="cr-home"></a> <span class="sep">‹</span> <span id="cr-here"></span></div>
+  <h1 class="page" id="page-title"></h1>
+  <p class="note-line" id="page-sub"></p>
+  <div class="search"><input id="q" type="search"></div>
+  <div id="all"></div>
 </main>
-
-<footer class="foot"><div class="wrap">
-  <div class="brand">
-    <span class="brand-mark" data-i18n="brand_mark">ت</span>
-    <span class="brand-txt"><b data-i18n="brand_name">التمريض ببساطة</b><span data-i18n="brand_sub">منصة المذاكرة</span></span>
-  </div>
-  <p data-i18n="footer_desc">محاضرات وملازم وامتحانات التمريض في مكان واحد، مفتوحة من الموبايل أو من الملف على الكمبيوتر.</p>
-  <div class="free" data-i18n="footer_free">✓ مجانية بالكامل، مفيش اشتراك ولا دفع</div>
-  <div class="foot-links">
-    <a href="index.html" data-i18n="nav_home">الرئيسية</a>
-    <a href="courses.html" data-i18n="nav_courses">الكورسات</a>
-    <a href="videos.html" data-i18n="nav_videos">الفيديوهات</a>
-    <a href="https://www.youtube.com/@AlTamreedBasata" target="_blank" rel="noopener" data-i18n="footer_youtube">يوتيوب</a>
-  </div>
-  <div class="foot-bottom" data-i18n="footer_bottom">كل الملفات من محتوى الكلية، ومجمّعة للمذاكرة بس.</div>
-</div></footer>
-<script src="assets/sb.js?v=8"></script>
+<footer class="foot"></footer>
+<script src="assets/ui.js?v=2"></script>
+<script src="assets/sb.js?v=2"></script>
 <script>
 (function(){
-  var ALL = [], Q = "";
+  var ALL = [], Q = "", locked = false;
+  function paint(){
+    document.getElementById("cr-home").textContent = t("nav_home");
+    document.getElementById("cr-here").textContent = t("nav_courses");
+    document.getElementById("page-title").textContent = t("nav_courses");
+    document.getElementById("page-sub").textContent = t("hero_sub");
+    document.getElementById("q").placeholder = t("search_ph");
+    document.title = t("nav_courses") + " · Dr Youssef Azmy";
+  }
+  function gate(){
+    document.getElementById("all").innerHTML = '<div class="card lockbox"><div class="lockicon">🔒</div><h2>' + t("lock_title") + '</h2><p>' + t("lock_text") + '</p>' +
+      '<div class="btn-row" style="justify-content:center"><a class="btn" href="account.html">' + t("sign_in") + '</a>' +
+      '<a class="btn ghost" href="account.html?mode=signup">' + t("sign_up") + '</a></div></div>';
+  }
   function render(){
-    var box = document.getElementById("all-subjects");
+    var box = document.getElementById("all");
+    if (locked) return gate();
     var q = Q.trim().toLowerCase();
     var list = ALL.filter(function(s){
       return !q || s.name.toLowerCase().indexOf(q) >= 0 || s.code.toLowerCase().indexOf(q) >= 0;
     });
-    if (!list.length) { box.innerHTML = '<div class="empty">' + (q ? t("no_results","—") : t("loading","…")) + '</div>'; return; }
+    if (!list.length) { box.innerHTML = '<div class="card center muted">' + (q ? t("no_results") : t("no_items")) + '</div>'; return; }
     var out = "";
     [4,5,6,7,8].forEach(function(sem){
-      var group = list.filter(function(s){ return s.semester === sem; });
-      if (!group.length) return;
-      out += '<section class="sec"><div class="sec-head"><h2><span class="ico">▤</span> <span>' + t("sem" + sem, "Semester " + sem) + '</span></h2>' +
-             '<a class="link-more" href="semester.html?s=' + sem + '">' + t("subjects_title","Subjects") + ' (' + toArDigits(group.length) + ')</a></div><div class="rows">';
-      out += group.map(function(s){
-        return '<a class="row subj" href="subject.html?slug=' + encodeURIComponent(s.slug) + '"><span class="chip small code">' + s.code + '</span><span class="grow"><span class="t en">' + s.name + '</span></span><span class="go">‹</span></a>';
+      var g = list.filter(function(s){ return s.semester === sem; });
+      if (!g.length) return;
+      out += '<section class="sec rv"><div class="sec-head"><h2><span class="ico">▤</span><span>' + t("sem" + sem) + '</span></h2>' +
+        '<a class="link-more" href="semester.html?s=' + sem + '">' + t("subjects_count", {n: YA.num(g.length)}) + '</a></div><div class="rows">';
+      out += g.map(function(s){
+        return '<a class="row" href="subject.html?slug=' + encodeURIComponent(s.slug) + '">' +
+          '<span class="chip small code">' + YA.esc(s.code) + '</span>' +
+          '<span class="grow"><span class="t en">' + YA.esc(s.name) + '</span><span class="s">' + t("sem" + s.semester) + '</span></span>' +
+          '<span class="go">‹</span></a>';
       }).join("");
       out += '</div></section>';
     });
     box.innerHTML = out;
+    YA.reveal();
   }
-  document.addEventListener("DOMContentLoaded", function(){
-    document.querySelectorAll("[data-lang-btn]").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(render, 0); }); });
-    var q = document.getElementById("q");
-    q.addEventListener("input", function(){ Q = q.value; render(); });
-    SBReady(async function(c){ if (!c) return; if (!(await sbGate(document.querySelector("main.wrap")))) return; sbGetSubjects().then(function(d){ ALL = d; render(); }).catch(function(){ render(); }); });
+  paint();
+  YA.init({active:"courses"});
+  document.getElementById("q").addEventListener("input", function(){ Q = this.value; render(); });
+  YA.onAuth(function(st){
+    locked = !st.open && !st.user;
+    SBReady(function(c){
+      if (!c) { render(); return; }
+      sbGetSubjects().then(function(d){ ALL = d; render(); }).catch(function(){ render(); });
+    });
   });
 })();
 </script>
