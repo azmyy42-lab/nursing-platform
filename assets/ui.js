@@ -235,6 +235,24 @@
       '<div class="foot-bottom">' + esc(t("footer_bottom")) + "</div></div>";
   }
 
+
+  /* ---------- confirm dialog ---------- */
+  function confirmBox(message, okText, cancelText) {
+    return new Promise(function(resolve){
+      var bg = document.createElement("div");
+      bg.className = "sheet-bg";
+      bg.innerHTML = '<div class="sheet" style="max-width:420px"><h3>' + esc(message) + '</h3>' +
+        '<div class="btn-row" style="margin-top:18px">' +
+        '<button class="btn" id="cy" style="flex:1">' + esc(okText || "OK") + '</button>' +
+        '<button class="btn ghost" id="cn" style="flex:1">' + esc(cancelText || t("cancel")) + '</button></div></div>';
+      document.body.appendChild(bg);
+      function done(v){ bg.remove(); resolve(v); }
+      bg.querySelector("#cy").onclick = function(){ done(true); };
+      bg.querySelector("#cn").onclick = function(){ done(false); };
+      bg.addEventListener("click", function(e){ if (e.target === bg) done(false); });
+    });
+  }
+
   /* ---------- reveal ---------- */
   function reveal() {
     var els = document.querySelectorAll(".rv:not(.in)");
@@ -316,7 +334,7 @@
   window.YA = {
     init: init, onAuth: onAuth, state: state,
     t: t, esc: esc, digits: digits, num: num, lang: lang, setLang: setLang,
-    tag: tag, toast: toast, reveal: reveal
+    tag: tag, toast: toast, reveal: reveal, confirm: confirmBox
   };
   window.t = t;
 })();

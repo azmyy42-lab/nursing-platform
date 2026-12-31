@@ -102,7 +102,7 @@
       var inner = '<span class="num">' + YA.num(n) + '</span>' +
         '<span class="doc ' + (DOC[kind] || "note") + '">' + badge(it) + '</span>' +
         '<span class="grow"><span class="t">' + YA.esc(label) + '</span>' +
-        '<span class="s">' + (href ? t("kind_" + kind, t(kind)) : t("empty_slot")) + '</span></span>' +
+        '<span class="s">' + (href ? t(kind) : t("empty_slot")) + '</span></span>' +
         (href ? '<span class="go">‹</span>' : '') + acts;
       if (href) return '<a class="row rv" href="' + YA.esc(href) + '" target="_blank" rel="noopener">' + inner + '</a>';
       return '<div class="row rv empty-slot" ' + (isAdmin ? 'data-fill="' + it.id + '" style="cursor:pointer"' : '') + '>' + inner + '</div>';
@@ -223,7 +223,7 @@
     document.querySelectorAll("[data-del-item]").forEach(function(b){
       b.addEventListener("click", async function(e){
         e.preventDefault(); e.stopPropagation();
-        if (!confirm(t("confirm_delete"))) return;
+        if (!(await YA.confirm(t("confirm_delete"), t("delete")))) return;
         try { await sbDeleteItem(b.getAttribute("data-del-item")); await load(); YA.toast(t("saved")); }
         catch (err) { YA.toast((err && err.message) || t("error"), "err"); }
       });
@@ -262,7 +262,7 @@
     };
     var ds = document.getElementById("del-subject");
     if (ds) ds.onclick = async function(){
-      if (!confirm(t("confirm_delete"))) return;
+      if (!(await YA.confirm(t("confirm_delete"), t("delete")))) return;
       try { await sbDeleteSubject(SUBJ.id); location.href = "semester.html?s=" + SUBJ.semester; }
       catch (err) { YA.toast((err && err.message) || t("error"), "err"); }
     };

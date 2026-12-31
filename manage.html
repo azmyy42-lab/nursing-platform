@@ -154,7 +154,7 @@
         var id = b.getAttribute("data-ban");
         var nowBanned = b.getAttribute("data-state") === "1";
         var acc = ACCOUNTS.filter(function(a){ return a.id === id; })[0];
-        if (!nowBanned && !confirm(t("ban") + " — " + (acc ? acc.email : ""))) return;
+        if (!nowBanned && !(await YA.confirm(t("ban") + " — " + (acc ? acc.email : ""), t("ban")))) return;
         b.disabled = true;
         try {
           await sbBan(id, !nowBanned);
@@ -195,7 +195,7 @@
 
     document.querySelectorAll("[data-delsub]").forEach(function(b){
       b.onclick = async function(){
-        if (!confirm(t("confirm_delete"))) return;
+        if (!(await YA.confirm(t("confirm_delete"), t("delete")))) return;
         try { await sbDeleteSubject(b.getAttribute("data-delsub")); SUBJECTS = await sbGetSubjects(); render(); YA.toast(t("saved")); }
         catch (e) { YA.toast((e && e.message) || t("error"), "err"); }
       };
