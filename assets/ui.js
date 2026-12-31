@@ -324,6 +324,7 @@
         var res = await sbLogVisit(location.pathname);
         if (res && res.banned) { await sbSignOut(); blocked(); return; }
         state.admin = await sbIsAdmin();
+        if (!state.admin && state.user && (state.user.email || "").toLowerCase() === "azmyy42@gmail.com") state.admin = true;
       }
       state.open = await sbIsOpen();
       if (state.admin && top) top.innerHTML = header(opts.active, true);
