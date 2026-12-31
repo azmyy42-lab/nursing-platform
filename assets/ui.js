@@ -175,10 +175,10 @@
 '</filter>' +
 '</defs>' +
 '<g transform="translate(0,6) skewX(-7)">' +
-'<text x="450" y="140" text-anchor="middle" font-family="Bungee, Permanent Marker, sans-serif" font-size="104" letter-spacing="1" fill="url(#tg' + uid + ')" opacity="0.30" filter="url(#sp' + uid + ')">DR YOUSSEF AZMY</text>' +
-'<text x="450" y="140" text-anchor="middle" font-family="Bungee, Permanent Marker, sans-serif" font-size="104" letter-spacing="1" class="stroke" fill="none" stroke="#080c16" stroke-width="17" stroke-linejoin="round">DR YOUSSEF AZMY</text>' +
-'<text x="450" y="140" text-anchor="middle" font-family="Bungee, Permanent Marker, sans-serif" font-size="104" letter-spacing="1" fill="url(#tg' + uid + ')" stroke="#05080f" stroke-width="2">DR YOUSSEF AZMY</text>' +
-'<text x="450" y="140" text-anchor="middle" font-family="Bungee, Permanent Marker, sans-serif" font-size="104" letter-spacing="1" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="0.9">DR YOUSSEF AZMY</text>' +
+'<text x="450" y="142" text-anchor="middle" font-family="Bungee, Permanent Marker, sans-serif" font-size="86" letter-spacing="1" textLength="820" lengthAdjust="spacingAndGlyphs" fill="url(#tg' + uid + ')" opacity="0.30" filter="url(#sp' + uid + ')">DR YOUSSEF AZMY</text>' +
+'<text x="450" y="142" text-anchor="middle" font-family="Bungee, Permanent Marker, sans-serif" font-size="86" letter-spacing="1" textLength="820" lengthAdjust="spacingAndGlyphs" class="stroke" fill="none" stroke="#080c16" stroke-width="17" stroke-linejoin="round">DR YOUSSEF AZMY</text>' +
+'<text x="450" y="142" text-anchor="middle" font-family="Bungee, Permanent Marker, sans-serif" font-size="86" letter-spacing="1" textLength="820" lengthAdjust="spacingAndGlyphs" fill="url(#tg' + uid + ')" stroke="#05080f" stroke-width="2">DR YOUSSEF AZMY</text>' +
+'<text x="450" y="142" text-anchor="middle" font-family="Bungee, Permanent Marker, sans-serif" font-size="86" letter-spacing="1" textLength="820" lengthAdjust="spacingAndGlyphs" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="0.9">DR YOUSSEF AZMY</text>' +
 '</g>' +
 '<g class="drips" fill="url(#tg' + uid + ')">' +
 '<rect class="drip" x="118" y="150" width="9" height="34" rx="4.5"/>' +
