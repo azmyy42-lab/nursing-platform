@@ -40,6 +40,9 @@
 .typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 .keyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.keyrow input{flex:1 1 100%}
+.keyrow .btn{flex:1 1 auto}
+@media(min-width:680px){.keyrow input{flex:1 1 auto}.keyrow .btn{flex:0 0 auto}}
 </style>
 </head>
 <body>
