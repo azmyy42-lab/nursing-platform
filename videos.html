@@ -4,62 +4,237 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06080f">
-<title>sec_videos · Dr Youssef Azmy</title>
+<title>فيديوهات القناة · Dr Youssef Azmy</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2.css?v=5">
+<link rel="stylesheet" href="assets/v2.css?v=6">
+<style>
+.vhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 16px}
+.vavatar{
+  width:64px;height:64px;border-radius:20px;display:grid;place-items:center;flex:0 0 64px;
+  background:var(--grad);color:#04121a;font-family:var(--fd);font-size:20px;transform:rotate(-4deg);
+  box-shadow:0 16px 40px -18px rgba(46,230,197,.95)
+}
+.vhead .who{flex:1;min-width:180px}
+.vhead .who b{display:block;font-size:17px}
+.vhead .who span{font-size:12.5px;color:var(--muted)}
+.player{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;
+  border:1px solid var(--line-2);background:#0b0f19;box-shadow:var(--shadow);margin-bottom:10px
+}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.facade{position:absolute;inset:0;cursor:pointer;border:0;padding:0;background:#000}
+.facade img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:.3s}
+.facade:hover img{opacity:1;transform:scale(1.02)}
+.facade .playbtn{
+  position:absolute;inset:0;display:grid;place-items:center;
+}
+.facade .playbtn span{
+  width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:26px;color:#04121a;
+  background:var(--grad);box-shadow:0 20px 50px -18px rgba(46,230,197,.95);transition:.25s
+}
+.facade:hover .playbtn span{transform:scale(1.08)}
+.facade .cap{
+  position:absolute;inset-inline:0;bottom:0;padding:34px 16px 12px;text-align:start;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));color:#fff;font-weight:800;font-size:14.5px
+}
+.vrow{display:flex;gap:12px;align-items:center;padding:9px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);transition:.22s;cursor:pointer;text-align:start;width:100%}
+.vrow:hover{background:rgba(255,255,255,.075);border-color:var(--line-2);transform:translateX(-3px)}
+.vrow.on{border-color:rgba(46,230,197,.55);background:rgba(46,230,197,.08)}
+.vthumb{position:relative;width:126px;flex:0 0 126px;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:#0b0f19}
+.vthumb img{width:100%;height:100%;object-fit:cover}
+.vthumb .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;background:rgba(0,0,0,.22)}
+.vrow .grow{min-width:0}
+.vrow .t{display:block;font-weight:700;font-size:14px;line-height:1.45}
+.vrow .s{display:block;font-size:11.8px;color:var(--muted);margin-top:3px}
+.up{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.upc{border:1px dashed var(--line-2);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.025)}
+.upc b{display:block;font-size:13.6px;font-weight:700;line-height:1.45}
+.upc span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.upc .when{color:#ffe4a3;font-weight:800;font-size:11.5px;margin-top:6px;display:flex;gap:6px;align-items:center}
+@media(max-width:520px){.vthumb{width:104px;flex:0 0 104px}.vrow .t{font-size:13.2px}}
+</style>
 </head>
 <body>
 <header class="top"></header>
 <main class="wrap" id="main">
   <div class="crumbs"><a href="index.html" id="cr-home"></a> <span class="sep">‹</span> <span id="cr-here"></span></div>
-  <h1 class="page" id="h-title"></h1>
-  <p class="note-line" id="h-sub"></p>
-  <div id="box"></div>
+
+  <div class="vhead">
+    <div class="vavatar">▶</div>
+    <div class="who">
+      <b id="ch-name">التمريض ببساطة | Nursing Made Simple</b>
+      <span id="ch-meta"></span>
+    </div>
+    <div class="tools-row" style="margin:0">
+      <a class="btn sm ghost" id="ch-link" href="https://www.youtube.com/@AlTamreedBasata" target="_blank" rel="noopener"></a>
+      <button class="btn sm hide" id="add-video">+ </button>
+    </div>
+  </div>
+
+  <div id="player-wrap"></div>
+  <p class="note-line" id="now-title" style="font-weight:700;color:#e9f0ff"></p>
+
+  <section class="sec">
+    <div class="sec-head"><h2><span class="ico">▶</span><span id="lbl-all"></span></h2><span class="chip small teal" id="lbl-count"></span></div>
+    <div class="rows" id="live-list"><div class="empty" data-t="loading"></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2><span class="ico">◷</span><span id="lbl-up"></span></h2></div>
+    <p class="note-line" id="lbl-up-sub"></p>
+    <div class="up" id="soon-list"></div>
+  </section>
 </main>
 <footer class="foot"></footer>
-<script src="assets/ui.js?v=6"></script>
-<script src="assets/sb.js?v=4"></script>
+<script src="assets/ui.js?v=7"></script>
+<script src="assets/sb.js?v=5"></script>
 <script>
-var DATA = [{"n": "١", "title": "ورم الرجلين الاتنين", "chip": "", "sub": "متاح الآن · افتح على يوتيوب", "href": "https://www.youtube.com/shorts/87Wa8nDT7kY"}, {"n": "٢", "title": "قلبك اتكسر من الزعل", "chip": "", "sub": "قريبًا · 30 ديسمبر 2026", "href": ""}, {"n": "٣", "title": "شيتات المستشفى اختصارات", "chip": "", "sub": "قريبًا · 1 يناير 2027", "href": ""}, {"n": "٤", "title": "قد قبضة إيدك", "chip": "قلب ١/٣", "sub": "قريبًا · 3 يناير 2027", "href": ""}, {"n": "٥", "title": "أربع حجرات", "chip": "قلب ٢/٣", "sub": "قريبًا · 5 يناير 2027", "href": ""}, {"n": "٦", "title": "الرقم مش كل الحكاية", "chip": "قلب ٣/٣", "sub": "قريبًا · 7 يناير 2027", "href": ""}, {"n": "٧", "title": "عربية الطوارئ", "chip": "", "sub": "قريبًا · 9 يناير 2027", "href": ""}, {"n": "٨", "title": "أزمة بدون ألم صدر", "chip": "", "sub": "قريبًا · 11 يناير 2027", "href": ""}, {"n": "٩", "title": "Stroke ولا Bell's palsy", "chip": "", "sub": "قريبًا · 13 يناير 2027", "href": ""}, {"n": "١٠", "title": "قطرة دم واحدة", "chip": "رحلة الدم ١/٥", "sub": "قريبًا · 15 يناير 2027", "href": ""}, {"n": "١١", "title": "الدم وصل الرئتين", "chip": "رحلة الدم ٢/٥", "sub": "قريبًا · 17 يناير 2027", "href": ""}, {"n": "١٢", "title": "الصمام المترالي", "chip": "رحلة الدم ٣/٥", "sub": "قريبًا · 19 يناير 2027", "href": ""}, {"n": "١٣", "title": "آخر محطة", "chip": "رحلة الدم ٤/٥", "sub": "قريبًا · 21 يناير 2027", "href": ""}, {"n": "١٤", "title": "دورتين مش واحدة", "chip": "رحلة الدم ٥/٥", "sub": "قريبًا · 23 يناير 2027", "href": ""}, {"n": "١٥", "title": "lipohypertrophy", "chip": "", "sub": "قريبًا · 25 يناير 2027", "href": ""}, {"n": "١٦", "title": "السكر عالي بشكل مزمن", "chip": "السكر ١/٣", "sub": "قريبًا · 27 يناير 2027", "href": ""}, {"n": "١٧", "title": "عطش تبول تعب", "chip": "السكر ٢/٣", "sub": "قريبًا · 29 يناير 2027", "href": ""}, {"n": "١٨", "title": "Type 1 إنسولين", "chip": "السكر ٣/٣", "sub": "قريبًا · 31 يناير 2027", "href": ""}, {"n": "١٩", "title": "aluminium phosphide", "chip": "", "sub": "قريبًا · 2 فبراير 2027", "href": ""}, {"n": "٢٠", "title": "حرق إصابة أنسجة", "chip": "الحروق ١/٥", "sub": "قريبًا · 4 فبراير 2027", "href": ""}, {"n": "٢١", "title": "درجات الحرق", "chip": "الحروق ٢/٥", "sub": "قريبًا · 6 فبراير 2027", "href": ""}, {"n": "٢٢", "title": "متبدأش بالحرق", "chip": "الحروق ٣/٥", "sub": "قريبًا · 8 فبراير 2027", "href": ""}, {"n": "٢٣", "title": "برّد 20 دقيقة", "chip": "الحروق ٤/٥", "sub": "قريبًا · 10 فبراير 2027", "href": ""}, {"n": "٢٤", "title": "الخطر مش في الجلد", "chip": "الحروق ٥/٥", "sub": "قريبًا · 12 فبراير 2027", "href": ""}, {"n": "٢٥", "title": "حالة عزل", "chip": "", "sub": "قريبًا · 14 فبراير 2027", "href": ""}, {"n": "٢٦", "title": "قطب في مكان غلط", "chip": "", "sub": "قريبًا · 16 فبراير 2027", "href": ""}];
 (function(){
+  var ALL = [], isAdmin = false, current = null;
+
   function paint(){
     document.getElementById("cr-home").textContent = t("nav_home");
-    document.getElementById("cr-here").textContent = t("nav_videos");
-    document.getElementById("h-title").textContent = t("sec_videos");
-    document.getElementById("h-sub").textContent = t("videos_note");
-    document.title = t("sec_videos") + " · Dr Youssef Azmy";
+    document.getElementById("cr-here").textContent = t("vids_title");
+    document.getElementById("lbl-all").textContent = t("vids_all");
+    document.getElementById("lbl-up").textContent = t("vids_upcoming");
+    document.getElementById("lbl-up-sub").textContent = t("vids_upcoming_sub");
+    document.getElementById("ch-link").textContent = "↗ " + t("vids_channel");
+    document.getElementById("add-video").textContent = "+ " + t("vids_add");
+    document.title = t("vids_title") + " · Dr Youssef Azmy";
   }
-  function render(){
-    var box = document.getElementById("box");
-    var out = "";
 
-    out += '<section class="sec"><div class="sec-head"><h2><span class="ico">▶</span><span>' + t("sec_videos") + '</span></h2></div><div class="rows">';
-    DATA.forEach(function(v){
-      var soon = !v.href;
-      var inner = '<span class="num">' + v.n + '</span>' +
-        '<span class="grow"><span class="t">' + YA.esc(v.title) +
-        (v.chip ? ' <span class="chip small" style="margin-inline-start:7px">' + YA.esc(v.chip) + '</span>' : '') +
-        '</span><span class="s">' + YA.esc(v.sub) + '</span></span>' +
-        '<span class="go">' + (soon ? '' : '↗') + '</span>';
-      out += soon
-        ? '<div class="row locked rv">' + inner + '</div>'
-        : '<a class="row rv" href="' + v.href + '" target="_blank" rel="noopener">' + inner + '</a>';
+  function fmtDate(iso){
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    var p = function(n){ return (n<10?"0":"")+n; };
+    return YA.digits(d.getDate()) + "/" + YA.digits(p(d.getMonth()+1)) + "/" + YA.digits(d.getFullYear());
+  }
+  function live(){
+    return ALL.filter(function(v){ return v.is_live && v.youtube_id; })
+      .sort(function(a,b){ return new Date(b.published_at||0) - new Date(a.published_at||0); });
+  }
+  function soon(){
+    return ALL.filter(function(v){ return !v.is_live; })
+      .sort(function(a,b){ return String(a.planned_at||"").localeCompare(String(b.planned_at||"")); });
+  }
+
+  function player(v, autoplay){
+    var wrap = document.getElementById("player-wrap");
+    if (!v) { wrap.innerHTML = '<div class="card center muted">' + t("no_items") + '</div>'; return; }
+    current = v;
+    wrap.innerHTML = '<div class="player" id="player">' +
+      (autoplay
+        ? '<iframe src="https://www.youtube.com/embed/' + v.youtube_id + '?autoplay=1&rel=0&playsinline=1" title="' + YA.esc(v.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+        : '<button class="facade" id="facade" aria-label="' + t("vids_play") + '">' +
+            '<img src="https://i.ytimg.com/vi/' + v.youtube_id + '/hqdefault.jpg" alt="' + YA.esc(v.title) + '">' +
+            '<span class="playbtn"><span>▶</span></span>' +
+            '<span class="cap">' + YA.esc(v.title) + '</span></button>') +
+      '</div>';
+    var f = document.getElementById("facade");
+    if (f) f.onclick = function(){ player(v, true); };
+    document.getElementById("now-title").textContent = v.title + (v.published_at ? " · " + fmtDate(v.published_at) : "");
+    renderList();
+  }
+
+  function renderList(){
+    var box = document.getElementById("live-list");
+    var list = live();
+    document.getElementById("lbl-count").textContent = t("vids_count", { n: YA.num(list.length) });
+    if (!list.length) { box.innerHTML = '<div class="card center muted">' + t("no_items") + '</div>'; return; }
+    box.innerHTML = list.map(function(v, i){
+      var on = current && current.id === v.id;
+      return '<button class="vrow ' + (on ? "on" : "") + '" data-vid="' + v.id + '">' +
+        '<span class="vthumb"><img src="https://i.ytimg.com/vi/' + v.youtube_id + '/mqdefault.jpg" alt="">' +
+        '<span class="pl">▶</span></span>' +
+        '<span class="grow"><span class="t">' + YA.esc(v.title) + '</span>' +
+        '<span class="s">' + fmtDate(v.published_at) + (i === 0 ? " · " + t("vids_newest") : "") + '</span></span>' +
+        (isAdmin ? '<span class="acts"><span class="btn xs danger" data-del="' + v.id + '">✕</span></span>' : '') +
+        '</button>';
+    }).join("");
+    box.querySelectorAll("[data-vid]").forEach(function(b){
+      b.onclick = function(e){
+        if (e.target.closest("[data-del]")) return;
+        var v = list.filter(function(x){ return x.id === b.getAttribute("data-vid"); })[0];
+        if (!v) return;
+        player(v, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
     });
-    out += '</div></section>';
+    box.querySelectorAll("[data-del]").forEach(function(b){
+      b.onclick = async function(e){
+        e.stopPropagation();
+        if (!(await YA.confirm(t("confirm_delete"), t("delete")))) return;
+        try { await sbDeleteVideo(b.getAttribute("data-del")); await load(); YA.toast(t("saved")); }
+        catch (err) { YA.toast((err && err.message) || t("error"), "err"); }
+      };
+    });
+  }
 
-    box.innerHTML = out;
+  function renderSoon(){
+    var box = document.getElementById("soon-list");
+    var list = soon();
+    if (!list.length) { box.innerHTML = ""; return; }
+    box.innerHTML = list.map(function(v){
+      return '<div class="upc rv"><b>' + YA.esc(v.title) + '</b>' +
+        (v.series ? '<span>' + YA.esc(v.series) + '</span>' : '') +
+        '<span class="when">◷ ' + fmtDate(v.planned_at) + '</span></div>';
+    }).join("");
     YA.reveal();
   }
+
+  function sheet(html){
+    var bg = document.createElement("div");
+    bg.className = "sheet-bg";
+    bg.innerHTML = '<div class="sheet" style="position:relative"><button class="sheet-x">✕</button>' + html + '</div>';
+    document.body.appendChild(bg);
+    bg.querySelector(".sheet-x").onclick = function(){ bg.remove(); };
+    bg.addEventListener("click", function(e){ if (e.target === bg) bg.remove(); });
+    return bg;
+  }
+
+  function addVideo(){
+    var bg = sheet('<h3>' + t("vids_add_title") + '</h3><p class="sub">' + t("vids_url") + '</p>' +
+      '<label class="field"><span>' + t("vids_url") + '</span><input id="v-url" placeholder="https://youtube.com/shorts/…"></label>' +
+      '<label class="field"><span>' + t("vids_name") + '</span><input id="v-title"></label>' +
+      '<label class="field"><span>' + t("vids_series") + '</span><input id="v-series"></label>' +
+      '<button class="btn" id="v-go" style="width:100%">' + t("add") + '</button>');
+    bg.querySelector("#v-go").onclick = async function(){
+      var url = bg.querySelector("#v-url").value.trim();
+      var title = bg.querySelector("#v-title").value.trim();
+      var series = bg.querySelector("#v-series").value.trim();
+      var m = url.match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+      if (!m) { YA.toast(t("vids_url"), "err"); return; }
+      if (!title) { YA.toast(t("vids_name"), "err"); return; }
+      this.disabled = true;
+      try {
+        await sbAddVideo({ youtube_id: m[1], title: title, series: series || null, is_live: true, published_at: new Date().toISOString(), position: live().length });
+        bg.remove(); await load(); YA.toast(t("saved"));
+      } catch (e) { this.disabled = false; YA.toast((e && e.message) || t("error"), "err"); }
+    };
+  }
+
+  async function load(){
+    try { ALL = await sbGetVideos(); } catch (e) { ALL = []; }
+    var list = live();
+    player(current && list.some(function(v){ return v.id === current.id; }) ? current : list[0], false);
+    renderSoon();
+  }
+
   paint();
   YA.init({active:"videos"});
   YA.onAuth(function(st){
-    if (!st.open && !st.user) {
-      document.getElementById("box").innerHTML = '<div class="card lockbox"><div class="lockicon">🔒</div><h2>' + t("lock_title") + '</h2><p>' + t("lock_text") + '</p>' +
-        '<div class="btn-row" style="justify-content:center"><a class="btn" href="account.html">' + t("sign_in") + '</a></div></div>';
-      return;
+    isAdmin = !!st.admin;
+    if (isAdmin) {
+      var b = document.getElementById("add-video");
+      b.classList.remove("hide");
+      b.onclick = addVideo;
     }
-    render();
+    SBReady(function(c){
+      if (!c) { document.getElementById("player-wrap").innerHTML = '<div class="card center muted">' + t("no_items") + '</div>'; return; }
+      load();
+    });
   });
 })();
 </script>

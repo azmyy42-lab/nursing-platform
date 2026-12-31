@@ -192,4 +192,24 @@ window.SB = null;
     if (r.error) throw r.error;
     return true;
   };
+  /* ---------- videos ---------- */
+  window.sbGetVideos = async function () {
+    var r = await db().from("videos")
+      .select("id,youtube_id,title,description,published_at,planned_at,is_live,series,position")
+      .order("is_live", { ascending: false })
+      .order("published_at", { ascending: false, nullsFirst: false })
+      .order("planned_at", { ascending: true, nullsFirst: false });
+    if (r.error) throw r.error;
+    return r.data || [];
+  };
+  window.sbAddVideo = async function (row) {
+    var r = await db().from("videos").insert(row).select().maybeSingle();
+    if (r.error) throw r.error;
+    return r.data;
+  };
+  window.sbDeleteVideo = async function (id) {
+    var r = await db().from("videos").delete().eq("id", id);
+    if (r.error) throw r.error;
+    return true;
+  };
 })();
