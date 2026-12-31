@@ -171,4 +171,25 @@ window.SB = null;
     if (r.error) throw r.error;
     return r.data || [];
   };
+  /* ---------- admin secrets (AI keys) ---------- */
+  window.sbSecretHas = async function (key) {
+    var r = await db().rpc("admin_secret_has", { p_key: key });
+    if (r.error) return false;
+    return r.data === true;
+  };
+  window.sbSecretSet = async function (key, value) {
+    var r = await db().rpc("admin_secret_set", { p_key: key, p_value: value });
+    if (r.error) throw r.error;
+    return r.data === true;
+  };
+  window.sbSecretGet = async function (key) {
+    var r = await db().rpc("admin_secret_get", { p_key: key });
+    if (r.error) return null;
+    return r.data || null;
+  };
+  window.sbSecretDel = async function (key) {
+    var r = await db().rpc("admin_secret_del", { p_key: key });
+    if (r.error) throw r.error;
+    return true;
+  };
 })();

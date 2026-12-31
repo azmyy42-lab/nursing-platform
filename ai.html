@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06080f">
+<title>تيم AI · Dr Youssef Azmy</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2.css?v=5">
+<style>
+.roles{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin-bottom:12px;scrollbar-width:none}
+.roles::-webkit-scrollbar{display:none}
+.role{
+  flex:0 0 auto;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:#dbe4f5;
+  border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:800;cursor:pointer;transition:.2s;white-space:nowrap
+}
+.role:hover{background:rgba(255,255,255,.1)}
+.role.on{background:var(--grad);color:#04121a;border-color:transparent;box-shadow:0 14px 30px -18px rgba(46,230,197,.95)}
+.role small{display:block;font-size:10.5px;font-weight:600;opacity:.75;margin-top:1px}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:58vh;overflow-y:auto;padding:4px 2px 8px}
+.bubble{max-width:92%;padding:12px 14px;border-radius:16px;font-size:14.3px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.bubble.me{align-self:flex-start;background:linear-gradient(115deg,rgba(46,230,197,.16),rgba(58,210,255,.12));border:1px solid rgba(46,230,197,.3)}
+.bubble.ai{align-self:flex-end;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.bubble.ai h4{margin:10px 0 6px;font-size:14.5px;color:#a9f7e8}
+.bubble.ai code{background:rgba(0,0,0,.45);padding:2px 6px;border-radius:7px;font-size:12.5px;direction:ltr;display:inline-block}
+.bubble.ai pre{background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:12px;padding:11px;overflow-x:auto;direction:ltr;text-align:left;margin:8px 0}
+.bubble.ai pre code{background:none;padding:0;font-size:12.5px;line-height:1.6}
+.bubble .who{display:block;font-size:10.5px;font-weight:800;letter-spacing:.4px;opacity:.65;margin-bottom:4px}
+.bubble .acts{display:flex;gap:6px;margin-top:8px}
+.composer{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+.composer textarea{
+  flex:1;min-height:52px;max-height:140px;resize:vertical;padding:12px 14px;border-radius:14px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-2);color:var(--text);font-family:inherit;font-size:14.5px;outline:none
+}
+.composer textarea:focus{border-color:rgba(46,230,197,.6);box-shadow:0 0 0 4px rgba(46,230,197,.1)}
+.typing{display:inline-flex;gap:4px;align-items:center;color:var(--muted);font-size:13px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.keyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<main class="wrap" id="main">
+  <div class="crumbs"><a href="index.html" id="cr-home"></a> <span class="sep">‹</span> <span id="cr-here"></span></div>
+  <div class="admin-head">
+    <div>
+      <h1 class="page" id="h-title"></h1>
+      <p class="note-line" id="h-sub"></p>
+    </div>
+    <div id="who" class="chips"></div>
+  </div>
+
+  <div id="gate"></div>
+
+  <div id="app" class="hide">
+    <div class="card" id="keycard" style="margin-bottom:14px">
+      <div class="sechead"><h2 id="key-title" style="margin:0"></h2><span class="chip" id="key-state"></span></div>
+      <p class="note-line" id="key-hint"></p>
+      <div class="keyrow">
+        <input id="key-input" type="password" autocomplete="off" spellcheck="false" style="flex:1;min-width:220px" placeholder="AIza...">
+        <button class="btn sm" id="key-save"></button>
+        <button class="btn sm ghost" id="key-test"></button>
+        <button class="btn sm danger" id="key-del"></button>
+      </div>
+      <p class="note-line" id="key-msg" style="margin:10px 0 0"></p>
+    </div>
+
+    <div class="roles" id="roles"></div>
+
+    <div class="card">
+      <div class="chat" id="chat"></div>
+      <div class="composer">
+        <textarea id="order" rows="2"></textarea>
+        <button class="btn" id="send" style="height:52px">↑</button>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="foot"></footer>
+<script src="assets/ui.js?v=6"></script>
+<script src="assets/sb.js?v=4"></script>
+<script>
+(function(){
+  var KEY_NAME = "gemini_api_key";
+  var MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+  var ROLES = [
+    { id:"general", name:"عام", desc:"أي حاجة", icon:"✦" },
+    { id:"dev", name:"تطوير", desc:"أعطال وكود", icon:"⚙" },
+    { id:"content", name:"محتوى", desc:"محاضرات وامتحانات", icon:"▤" },
+    { id:"support", name:"دعم", desc:"الطلبة والحسابات", icon:"☎" },
+    { id:"design", name:"تصميم", desc:"الشكل والهوية", icon:"✎" }
+  ];
+
+  var PLATFORM = "انت عضو في فريق مساعدين داخل منصة مذاكرة التمريض بتاعة د. يوسف عزمي (طالب تمريض في مصر).\n" +
+    "المنصة موقع ثابت HTML/CSS/JS مستضاف مجاناً على GitHub Pages، والبيانات على Supabase (Postgres + Storage).\n" +
+    "جداول البيانات: subjects (المواد: semester من 4 لـ 8، code، name، slug)، content_items (المحتوى: kind = lecture/handout/exam، title، url، file_path، position)، profiles (الحسابات)، visits (الزيارات)، admins (إيميلات الأدمن)، app_secrets (مفاتيح سرية).\n" +
+    "الصفحات: index، courses، semester، subject (فيها لكل قسم زرارين +: واحد يرفع والتاني يضيف خانة محاضرة جديدة)، videos، ready، account، manage (لوحة التحكم: الحسابات والحظر والزيارات وقفل المحتوى)، ai (تيم AI ده).\n" +
+    "الأدمن الوحيد: azmyy42@gmail.com. المنصة كلها مجانية وممنوع أي خدمة مدفوعة.\n" +
+    "قواعد الرد: اشرح بالعربي المصري وبسّط، والأكواد والمصطلحات الطبية بالإنجليزي. اكتب الحل كامل وجاهز للاستخدام من غير اختصار، وقول بالظبط فين يتحط. لو الطلب ناقص معلومة مهمة، اسأل سؤال واحد بس وبعدين كمّل. متخترعش حاجات عن المنصة مش موجودة في المعلومات اللي فوق.";
+
+  var ROLE_PROMPT = {
+    general: "\nدورك: الفريق العام. تستقبل أي طلب، تحدد نوعه، وتدّي حل كامل مرتب خطوة خطوة، ولو الطلب بيخص أكتر من تخصص قسّمه.",
+    dev: "\nدورك: مسؤول التطوير والأعطال. تشخّص المشكلة من وصفه، وتدّي الكود الكامل المعدّل مع اسم الملف وسطر المكان، وتشرح إزاي يتأكد إنه اتصلح. الكود يكون متوافق مع موقع ثابت + Supabase، من غير أي مكتبة مدفوعة.",
+    content: "\nدورك: مسؤول المحتوى. تكتب وتظبط المحاضرات والملخصات وأسئلة الامتحانات بأسلوب د. يوسف: شرح مبسط بالعربي، النقاط المهمة بالإنجليزي، أسئلة MCQ و true/false مع الإجابة والسبب، من غير حشو.",
+    support: "\nدورك: مسؤول الدعم. تتعامل مع مشاكل الطلبة: مفيش حساب، نسي الباسورد، حساب محظور، المحتوى مش ظاهر، رفع ملف مش شغال. تدّي رد جاهز يتبعت للطالب + الخطوات اللي الأدمن يعملها من لوحة التحكم.",
+    design: "\nدورك: مسؤول التصميم والهوية. تدّي أفكار وألوان وخطوط وأنيميشن جاهزة للتنفيذ على المنصة (CSS كامل)، وتلتزم بهوية د. يوسف: جرافيتي، ألوان جرافيت ونيون، إحساس فخم."
+  };
+
+  var state = { user:null, admin:false, role:"general", hasKey:false, busy:false, msgs:{} };
+
+  function el(id){ return document.getElementById(id); }
+  function paint(){
+    el("cr-home").textContent = t("nav_home");
+    el("cr-here").textContent = t("nav_ai");
+    el("h-title").textContent = t("nav_ai");
+    el("h-sub").textContent = "فريق مساعدين بيشتغل لصاحب المنصة بس. تختار التخصص، تكتب الأمر، وتاخد الحل كامل.";
+    el("key-title").textContent = "مفتاح Gemini";
+    el("key-hint").textContent = "المفتاح بيتخزن في قاعدة البيانات ومحدش يقدر يقراه غير حسابك. مجاني بالكامل من Google AI Studio.";
+    el("key-save").textContent = "حفظ";
+    el("key-test").textContent = "جرّب";
+    el("key-del").textContent = "امسح";
+    el("order").placeholder = "اكتب أمرك هنا…";
+    document.title = t("nav_ai") + " · Dr Youssef Azmy";
+  }
+
+  /* ---------- markdown-lite ---------- */
+  function esc(s){ return YA.esc(s); }
+  function md(src){
+    var out = esc(src);
+    out = out.replace(/```([\s\S]*?)```/g, function(_m, code){ return "<pre><code>" + code.replace(/^\n/, "") + "</code></pre>"; });
+    out = out.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    out = out.replace(/^### (.+)$/gm, "<h4>$1</h4>");
+    out = out.replace(/^## (.+)$/gm, "<h4>$1</h4>");
+    out = out.replace(/^# (.+)$/gm, "<h4>$1</h4>");
+    out = out.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    out = out.replace(/^\s*[-*] (.+)$/gm, "• $1");
+    return out;
+  }
+
+  /* ---------- chat rendering ---------- */
+  function keyFor(role){ return "ya_ai_" + role; }
+  function loadMsgs(role){
+    if (state.msgs[role]) return state.msgs[role];
+    var v = [];
+    try { v = JSON.parse(localStorage.getItem(keyFor(role)) || "[]"); } catch(e){ v = []; }
+    state.msgs[role] = Array.isArray(v) ? v : [];
+    return state.msgs[role];
+  }
+  function saveMsgs(role){
+    try { localStorage.setItem(keyFor(role), JSON.stringify(state.msgs[role].slice(-40))); } catch(e){}
+  }
+
+  function renderChat(){
+    var box = el("chat");
+    var list = loadMsgs(state.role);
+    var head = '<div class="bubble ai"><span class="who">' + esc(roleOf(state.role).name) + '</span>' +
+      esc(roleIntro(state.role)) + '</div>';
+    box.innerHTML = head + list.map(function(m, i){
+      if (m.r === "me") return '<div class="bubble me"><span class="who">أنت</span>' + md(m.t) + '</div>';
+      return '<div class="bubble ai"><span class="who">' + esc(roleOf(state.role).name) + '</span>' + md(m.t) +
+        '<span class="acts"><button class="btn xs ghost" data-copy="' + i + '">انسخ الحل</button></span></div>';
+    }).join("");
+    box.scrollTop = box.scrollHeight;
+    box.querySelectorAll("[data-copy]").forEach(function(b){
+      b.onclick = function(){
+        var i = parseInt(b.getAttribute("data-copy"), 10);
+        var txt = list[i] ? list[i].t : "";
+        if (!txt) return;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ YA.toast("اتنسخ"); }, function(){ YA.toast("منسخش", "err"); });
+      };
+    });
+  }
+
+  function roleOf(id){ for (var i=0;i<ROLES.length;i++) if (ROLES[i].id === id) return ROLES[i]; return ROLES[0]; }
+  function roleIntro(id){
+    var r = roleOf(id);
+    return "أنا مساعد " + r.name + " في تيم المنصة. اكتب أمرك وأنا أرد بالحل الكامل.";
+  }
+
+  function renderRoles(){
+    el("roles").innerHTML = ROLES.map(function(r){
+      return '<button class="role ' + (state.role === r.id ? "on" : "") + '" data-role="' + r.id + '">' +
+        r.icon + " " + esc(r.name) + "<small>" + esc(r.desc) + "</small></button>";
+    }).join("");
+    el("roles").querySelectorAll("[data-role]").forEach(function(b){
+      b.onclick = function(){ state.role = b.getAttribute("data-role"); renderRoles(); renderChat(); };
+    });
+  }
+
+  /* ---------- key card ---------- */
+  async function refreshKey(){
+    state.hasKey = await sbSecretHas(KEY_NAME);
+    el("key-state").textContent = state.hasKey ? "متسجل ✓" : "مش متسجل";
+    el("key-state").className = "chip " + (state.hasKey ? "teal" : "red");
+    el("key-input").placeholder = state.hasKey ? "مفتاح جديد لو عايز تغيّره" : "AIza...";
+    el("key-del").classList.toggle("hide", !state.hasKey);
+    if (!state.hasKey) {
+      el("key-msg").innerHTML = 'لسه مفيش مفتاح. افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--teal);font-weight:800">aistudio.google.com/apikey</a>، دوس Create API key، وانسخ المفتاح وحطه هنا مرة واحدة.';
+    }
+  }
+
+  async function saveKey(){
+    var v = el("key-input").value.trim();
+    if (!v) { YA.toast("حط المفتاح الأول", "err"); return; }
+    el("key-save").disabled = true;
+    try {
+      await sbSecretSet(KEY_NAME, v);
+      el("key-input").value = "";
+      await refreshKey();
+      YA.toast("المفتاح اتخزن");
+      el("key-msg").textContent = "";
+    } catch (e) { YA.toast((e && e.message) || "مش اتحفظ", "err"); }
+    el("key-save").disabled = false;
+  }
+
+  async function testKey(){
+    var msg = el("key-msg");
+    msg.textContent = "بنجرب…";
+    var k = el("key-input").value.trim() || await sbSecretGet(KEY_NAME);
+    if (!k) { msg.textContent = "مفيش مفتاح"; return; }
+    try {
+      var r = await callGemini(k, "gemini-3.8-flash", "اكتب كلمة: تمام", null, 20);
+      msg.textContent = "المفتاح شغال ✓ (" + r.model + ")";
+    } catch (e) {
+      msg.textContent = "المفتاح مش شغال: " + e.message;
+    }
+  }
+
+  /* ---------- gemini ---------- */
+  async function callGemini(key, model, text, system, maxTokens){
+    var body = {
+      contents: [{ role: "user", parts: [{ text: text }] }],
+      generationConfig: { temperature: 0.7, maxOutputTokens: maxTokens || 2600 }
+    };
+    if (system) body.systemInstruction = { parts: [{ text: system }] };
+    var res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    var data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok) {
+      var m = (data && data.error && data.error.message) || ("HTTP " + res.status);
+      var err = new Error(m);
+      err.status = res.status;
+      throw err;
+    }
+    var parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+    var txt = parts.filter(function(p){ return p && p.text && !p.thought; }).map(function(p){ return p.text; }).join("\n").trim();
+    if (!txt) txt = parts.map(function(p){ return p.text || ""; }).join("\n").trim();
+    return { text: txt, model: model };
+  }
+
+  async function ask(){
+    if (state.busy) return;
+    var order = el("order").value.trim();
+    if (!order) return;
+    if (!state.hasKey) { YA.toast("حط مفتاح Gemini الأول", "err"); return; }
+    var key = await sbSecretGet(KEY_NAME);
+    if (!key) { YA.toast("مفيش مفتاح محفوظ", "err"); await refreshKey(); return; }
+
+    var role = state.role;
+    var list = loadMsgs(role);
+    list.push({ r:"me", t: order });
+    el("order").value = "";
+    state.busy = true;
+    el("send").disabled = true;
+    renderChat();
+    var chat = el("chat");
+    var typing = document.createElement("div");
+    typing.className = "bubble ai";
+    typing.innerHTML = '<span class="typing"><i></i><i></i><i></i> بيفكر…</span>';
+    chat.appendChild(typing);
+    chat.scrollTop = chat.scrollHeight;
+
+    var system = PLATFORM + (ROLE_PROMPT[role] || "");
+    var history = list.slice(-8).map(function(m){ return (m.r === "me" ? "المستخدم: " : "المساعد: ") + m.t; }).join("\n\n");
+    var prompt = "المحادثة لحد دلوقتي:\n" + history + "\n\nرد على آخر أمر بجواب كامل.";
+
+    var err = null, done = null;
+    for (var i = 0; i < MODELS.length; i++) {
+      try { done = await callGemini(key, MODELS[i], prompt, system); break; }
+      catch (e) {
+        err = e;
+        var s = e.status || 0;
+        if (s === 404 || /not found|not supported/i.test(e.message || "")) continue;
+        break;
+      }
+    }
+    typing.remove();
+    state.busy = false;
+    el("send").disabled = false;
+
+    if (done && done.text) {
+      list.push({ r:"ai", t: done.text });
+      saveMsgs(role);
+      renderChat();
+    } else {
+      var msg = (err && err.message) || "مفيش رد";
+      if (/API key not valid|API_KEY_INVALID|invalid api key/i.test(msg)) msg = "المفتاح غلط أو اتقفل. جرّب تحط مفتاح جديد من aistudio.google.com/apikey";
+      else if (/quota|RESOURCE_EXHAUSTED|429/i.test(msg)) msg = "خلصت حصة اليوم المجانية على المفتاح ده. جرب تاني بعد شوية أو استخدم مفتاح تاني.";
+      else if (/Failed to fetch|NetworkError/i.test(msg)) msg = "مش قادر أوصل لجوجل من المتصفح. اتأكد من النت وجرب تاني.";
+      YA.toast("مش عارف أرد دلوقتي", "err");
+      list.push({ r:"ai", t: "⚠️ " + msg });
+      saveMsgs(role);
+      renderChat();
+    }
+  }
+
+  /* ---------- boot ---------- */
+  paint();
+  YA.init({active:"ai"});
+  YA.onAuth(function(st){
+    state.user = st.user;
+    if (!st.user) {
+      el("gate").innerHTML = '<div class="card lockbox"><div class="lockicon">🔐</div><h2>' + t("no_admin") + '</h2>' +
+        '<p>' + t("lock_text") + '</p><div class="btn-row" style="justify-content:center"><a class="btn" href="account.html">' + t("sign_in") + '</a></div></div>';
+      return;
+    }
+    el("who").innerHTML = '<span class="chip teal">' + YA.esc(st.user.email || "") + '</span>';
+    if (!st.admin) {
+      el("gate").innerHTML = '<div class="card lockbox"><div class="lockicon">🔐</div><h2>' + t("no_admin") + '</h2>' +
+        '<p>الصفحة دي لصاحب المنصة بس.</p><div class="btn-row" style="justify-content:center"><a class="btn" href="index.html">' + t("nav_home") + '</a></div></div>';
+      return;
+    }
+    el("gate").innerHTML = "";
+    el("app").classList.remove("hide");
+    renderRoles();
+    renderChat();
+    SBReady(function(c){ if (c) refreshKey(); });
+    el("key-save").onclick = saveKey;
+    el("key-test").onclick = testKey;
+    el("key-del").onclick = async function(){
+      if (!(await YA.confirm("تمسح المفتاح؟", "امسح"))) return;
+      try { await sbSecretDel(KEY_NAME); await refreshKey(); YA.toast("اتمسح"); } catch (e) { YA.toast("مش اتمسح", "err"); }
+    };
+    el("send").onclick = ask;
+    el("order").addEventListener("keydown", function(e){
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

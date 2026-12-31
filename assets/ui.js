@@ -7,7 +7,7 @@
     ar: {
       brand_name: "د. يوسف عزمي", brand_sub: "منصة التمريض",
       nav_home: "الرئيسية", nav_courses: "الكورسات", nav_videos: "الفيديوهات",
-      nav_files: "الملفات", nav_account: "حسابي", nav_admin: "لوحة التحكم",
+      nav_files: "الملفات", nav_account: "حسابي", nav_admin: "لوحة التحكم", nav_ai: "تيم AI",
       hero_pill: "منصة مجانية · محاضرات وملخصات وامتحانات",
       hero_title: "مذاكرة التمريض بقت أسهل",
       hero_sub: "المحاضرات وملازمها والامتحانات، مرتبة مادة مادة ومحاضرة محاضرة.",
@@ -69,7 +69,7 @@
     en: {
       brand_name: "Dr Youssef Azmy", brand_sub: "Nursing Platform",
       nav_home: "Home", nav_courses: "Courses", nav_videos: "Videos",
-      nav_files: "Files", nav_account: "My account", nav_admin: "Control panel",
+      nav_files: "Files", nav_account: "My account", nav_admin: "Control panel", nav_ai: "AI team",
       hero_pill: "Free platform · lectures, summaries, exams",
       hero_title: "Nursing study, made simple",
       hero_sub: "Lectures, their handouts and exams, arranged subject by subject, lecture by lecture.",
@@ -209,7 +209,10 @@
     var items = NAV.map(function (n) {
       return '<a href="' + n.href + '" class="' + (active === n.id ? "on" : "") + '">' + esc(t(n.k)) + "</a>";
     }).join("");
-    if (isAdmin) items += '<a href="manage.html" class="admin-link ' + (active === "manage" ? "on" : "") + '">⚙ ' + esc(t("nav_admin")) + "</a>";
+    if (isAdmin) {
+      items += '<a href="ai.html" class="admin-link ' + (active === "ai" ? "on" : "") + '">✦ ' + esc(t("nav_ai")) + "</a>";
+      items += '<a href="manage.html" class="admin-link ' + (active === "manage" ? "on" : "") + '">⚙ ' + esc(t("nav_admin")) + "</a>";
+    }
     return '<div class="top-in">' +
       '<a class="brand" href="index.html">' +
       '<span class="brand-badge">YA</span>' +
